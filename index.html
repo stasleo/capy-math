@@ -10,6 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Capy Math">
 <title>Capy Math</title>
 <link rel="manifest" href="manifest.webmanifest">
+<!-- Visitor stats (GoatCounter: no cookies, no personal data). Counting is done from the app code below. -->
+<script id="gcScript" data-goatcounter="https://capy-math.goatcounter.com/count"
+        data-goatcounter-settings='{"no_onload": true}'
+        async src="https://gc.zgo.at/count.js"></script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='14' y='34' width='72' height='60' rx='30' fill='%23B97F52'/%3E%3Ccircle cx='50' cy='22' r='16' fill='%23FF9A1F'/%3E%3Ccircle cx='38' cy='56' r='4' fill='%232A1A10'/%3E%3Ccircle cx='62' cy='56' r='4' fill='%232A1A10'/%3E%3Crect x='40' y='66' width='20' height='9' rx='4' fill='%234E2D1A'/%3E%3C/svg%3E">
 <!-- Rounded font when online; falls back to the phone's system font when offline -->
@@ -938,6 +942,7 @@ function startGame() {
     pm: false, ph: false, pending: null, pendTO: 0, pendAt: 0, lastSec: -1, qStart: 0
   };
   capySig = '';
+  track(`start-${op}-${level}-${count}`, `Game started: ${op} · ${level} · ${count}`);
   show('game');
   $('#timer').classList.toggle('hidden', !G.L.time);
   renderLives();
@@ -1114,6 +1119,7 @@ $('#quitBtn').addEventListener('click', () => { sfx('tap'); openModal(); });
 $('#mNo').addEventListener('click', () => { sfx('tap'); closeModal(); });
 $('#mYes').addEventListener('click', () => {
   sfx('tap'); stopTimer(); if (G) clearTimeout(G.pendTO);
+  if (G) track(`quit-${G.op}-${G.level}`, `Game stopped: ${G.op} · ${G.level}`);
   G = null; closeModal(true); goHome();
 });
 
@@ -1151,6 +1157,8 @@ function finish(completed) {
     correct: G.correct, mistakes: G.mistakes, completed, stars,
     think: Math.round(G.think), best: G.best, ops: G.ops, wrongs: G.wrongs
   };
+  const res = !completed ? 'lost' : stars === 3 ? 'perfect' : 'won';
+  track(`${res}-${e.op}-${e.level}`, `Game ${res}: ${e.op} · ${e.level}`);
   S.history.unshift(e);
   if (S.history.length > 500) S.history.length = 500;
   save();
@@ -1252,15 +1260,33 @@ $('#clearBtn').addEventListener('click', () => {
 });
 
 /* =====================================================================
+   VISITOR STATS (GoatCounter) — only counts, never results or names
+   ===================================================================== */
+const gcQueue = [];
+function track(path, title, event = true) {
+  const gc = window.goatcounter;
+  if (gc && typeof gc.count === 'function') { try { gc.count({ path, title, event }); } catch (e) {} }
+  else gcQueue.push([path, title, event]);
+}
+function flushTrack() { while (gcQueue.length && window.goatcounter && window.goatcounter.count) track(...gcQueue.shift()); }
+if (window.goatcounter && window.goatcounter.count) setTimeout(flushTrack, 0);
+else { const s = $('#gcScript'); if (s) s.addEventListener('load', flushTrack); }
+
+/* =====================================================================
    APP INSTALL (PWA) + OFFLINE
    ===================================================================== */
 let installEvt = null;
 const isStandalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+// one "page view" per launch: /app = opened from the home-screen icon, /browser = opened in a browser tab
+track(isStandalone() ? '/app' : '/browser', isStandalone() ? 'Opened as installed app' : 'Opened in browser', false);
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault(); installEvt = e;
   if (!isStandalone()) $('#installBtn').classList.remove('hidden');
 });
-window.addEventListener('appinstalled', () => { installEvt = null; $('#installBtn').classList.add('hidden'); });
+window.addEventListener('appinstalled', () => {
+  installEvt = null; $('#installBtn').classList.add('hidden');
+  track('app-installed', 'App installed');
+});
 $('#installBtn').addEventListener('click', async () => {
   sfx('tap');
   if (!installEvt) return;
