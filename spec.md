@@ -1,0 +1,130 @@
+# Capy Math: features
+
+The whole app is `index.html`. Version: `VERSION` in `index.html`, shown in
+small grey text at the bottom of the start screen (raise it with every change).
+
+## Practice settings
+
+Chosen on the start screen and remembered between visits. Options a parent
+has switched off are greyed out and cannot be picked.
+
+- **Operation:** addition, subtraction, multiplication, division, or a mix of all four.
+- **Level:**
+  - 🌱 Simple: numbers up to 30
+  - 🌿 Medium: up to 50; + and − always step over a ten
+  - 🔥 Difficult: up to 100, no easy exercises (round numbers, ±1–2, answers ending in 0, ×2, ×10, ×11)
+  - 🌋 Hardcore: up to 200, and × / ÷ always has a two-digit factor
+- **Mistakes allowed:** unlimited (∞), 3 (🍊 3), or none (⚡ 0).
+- **Time for the whole game:** unlimited, or 30 to 150 seconds. One clock for
+  the game, paused while a mistake is explained or a capybara scene plays.
+- A live sample exercise on the start screen shows what the level looks like.
+
+Every game has 10 exercises.
+
+## Parent controls
+
+- **⚙️ gear** in the top right corner of the start screen (and of the rest
+  screen). It opens a "For grown-ups" check: a random sum that is easy for an
+  adult but too hard for a young child, for example `(5 × 5 + 2) × 10 − 250`,
+  `14 × 6 − 7 × 8` or `(17 + 25) × 4 − 139`. A wrong answer gives a new sum.
+- **Allowed options:** the parent switches on or off each operation, level,
+  mistake limit and time limit. At least one option of each stays on. The
+  child can only pick from what is on; if the child's current choice is
+  switched off, the first allowed option is picked instead.
+- **Rest after 3 wrong answers in a row:** Off, 10 min, 30 min, 1 h, 3 h, 6 h,
+  12 h or 24 h (default 30 min). Wrong answers are counted across the normal
+  game, the retry round and "My mistakes", and across games; a right answer
+  resets the count. Running out of time does not count. After the 3rd wrong
+  answer the child sees the explanation for about 3 seconds, then the app
+  shows the rest screen: the capybara sits in the lotus pose, "It's probably
+  time to take some rest", and a countdown. The lock is saved, so reloading
+  or reopening the app does not end it. The game is saved in history as
+  "🧘 rest". A parent can end the rest early with **Unlock now** in the
+  parent settings.
+- "🎯 My mistakes" is always available (it is not limited by these settings).
+
+## Daily streak and magic watermelon
+
+- A day counts when at least one exercise is answered right (any mode).
+- The streak card on the start screen shows 🔥 days in a row (today counts
+  once done; until then it shows "Solve an exercise today!"), the number of
+  🍉 magic watermelons and the progress towards the next one. Tapping it
+  explains the watermelon.
+- **Magic watermelon:** 3 perfect normal games (10/10, ⭐⭐⭐) in a row give one
+  watermelon, at most once a day. A game that is not perfect resets the
+  count. The result screen shows the streak and the new watermelon.
+- When days were missed right before the current streak (up to 30 days) and
+  there are enough watermelons (one per missed day), a button "Save your 🔥N
+  streak: 🍉 ×M" appears. Tapping it fills those days, the capybara eats the
+  watermelon and the streak is whole again.
+
+## Help with mistakes
+
+- After a wrong answer the wrong reply is shown in red and the keypad is
+  replaced by a short explanation of the likely slip (forgot to carry,
+  borrowed but kept the tens, subtracted the digits the wrong way round,
+  swapped digits, wrong sign, a neighbouring times-table fact, ...). The game
+  waits for **Next**.
+- **Show me how** opens a step-by-step solution: splitting through a ten,
+  tens + ones, ×5 split, division by parts, with a check line. + and − are
+  also shown in a column with carries and borrows; × and ÷ show the
+  multiplication table with the row and cell highlighted.
+- **Retry round:** at the end of a game the missed exercises come back, with
+  3 tries each and "Show me how" after every wrong retry. After the 3rd miss
+  the explanation opens by itself.
+- **Tricky exercises come back more often:** every exercise missed in a
+  normal game is remembered (up to 30, `weak` in storage). In new games of the
+  same operation and level, about 2 of the 10 exercises come from that list or
+  are close neighbours of it (7×8 → 6×8, 7×7; 38+7 → 38+6, 39+7). Answering
+  one right the next time it shows up takes it off the list.
+- **🎯 My mistakes:** a separate game from the start screen with the last 10
+  different exercises answered wrong (any operation and level), in random
+  order. No time limit and no mistake limit; 3 tries per exercise with "Show
+  me how" after each wrong one. After the 3rd miss the explanation opens by
+  itself and has to be closed before the next exercise. No retry round.
+
+## Capybara animations
+
+- **Right answers:** after 3, 5 and 7 in a row, and at the end of a game, the
+  capybara plays one of 16 short scenes (jump with a dust puff, a yuzu lands
+  on its head, hot spring, wiggle dance, a bird, confetti, sunglasses,
+  watermelon, roll with a star, baby capybaras, thumbs up, dance, bottom
+  shake, football goal, basketball, yoga).
+- **Mistakes:** after every wrong answer, and at the end of a lost game, one
+  of 13 gentle scenes (never mocking): head tilt with "?", head scratch, the
+  yuzu rolls away, reading glasses, sinks into the water, a rain cloud passes,
+  shrug and thumbs up, notebook, a bird shakes "no", deep breath, facepalm,
+  chin scratch, eyebrows up.
+- Scenes are picked at random; every one plays once before any repeats. ✓ can
+  skip a streak scene after 1.5 seconds. Code: `SCENES` and `playScene()`.
+
+## Results and history
+
+- Result screen with stars, accuracy, time, average time per answer, best
+  streak, day streak, and a list of the mistakes with the right answers.
+- History screen: games played, exercises solved, perfect games, accuracy per
+  operation, the most-missed exercises ("🧠 Tricky ones"), the exercises still
+  being practised more often ("🔁 Still practising"), and the last 60 games.
+  "Clear history" keeps the streak, watermelons and parent settings.
+
+## Other
+
+- Languages: English, Russian, Polish, Belarusian (button "BY"); picked from
+  the phone language, can be switched.
+- Sound effects with an on/off button, capybara facts (tap the capybara).
+- Works offline (service worker `sw.js`) and installs as an app (`manifest.webmanifest`).
+- Everything is kept on the device only (localStorage key `capymath.v1`:
+  settings, history, weak list, `parent`, `daily`, `wrongRow`, `lockUntil`).
+- Anonymous visit counts with [GoatCounter](https://www.goatcounter.com/):
+  app launches, installs, game starts and results, parent settings opened,
+  rest locks, watermelons earned and used. No cookies, no personal data, no
+  scores are sent.
+
+## Files
+
+| File | What it is |
+| --- | --- |
+| `index.html` | The whole app (also works on its own if opened as a file) |
+| `manifest.webmanifest` | App name, colours, icons |
+| `sw.js` | Offline support (service worker) |
+| `icon-*.png`, `apple-touch-icon.png` | App icons |
