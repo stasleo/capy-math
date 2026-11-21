@@ -804,6 +804,9 @@ const HELP_I18N = {
   }
 };
 for (const l in HELP_I18N) Object.assign(I18N[l], HELP_I18N[l]);
+Object.assign(I18N.en, { retryIntro: "Let's fix the tricky ones! 💪", triesLeft: '{n} tries left', tryAgain: 'Try again ➜' });
+Object.assign(I18N.ru, { retryIntro: 'Давай разберём сложные! 💪', triesLeft: 'Осталось попыток: {n}', tryAgain: 'Ещё раз ➜' });
+Object.assign(I18N.pl, { retryIntro: 'Poprawmy trudne zadania! 💪', triesLeft: 'Pozostało prób: {n}', tryAgain: 'Jeszcze raz ➜' });
 const LOCALE = { en: 'en-GB', ru: 'ru-RU', pl: 'pl-PL' };
 
 /* =====================================================================
@@ -1211,7 +1214,7 @@ function startGame() {
     op, diff, mist, time, count: COUNT, lives: mist === 'inf' ? Infinity : +mist,
     list: makeList(op, diff, COUNT),
     i: 0, mistakes: 0, correct: 0, streak: 0, best: 0, wrongs: [], ops: {}, timeOver: false,
-    think: 0, input: '', locked: false, tLeft: 0, tLast: 0, raf: 0,
+    failed: [], phase: 'main', cq: null, lastGiven: null, think: 0, input: '', locked: false, tLeft: 0, tLast: 0, raf: 0,
     pm: false, ph: false, pending: null, pendTO: 0, pendAt: 0, lastSec: -1, qStart: 0
   };
   capySig = '';
@@ -1255,13 +1258,16 @@ function nextQ() {
   if (G.i >= G.count) return finish(true);
   G.input = ''; G.locked = false; G.pending = null;
   $('#wrongPanel').classList.add('hidden'); $('#pad').classList.remove('hidden'); closeHowto();
-  const q = G.list[G.i];
+  showQ(G.list[G.i]);
+  renderProg();
+  G.qStart = performance.now();
+}
+function showQ(q) {
+  G.cq = q;
   $('#q').innerHTML = `<span class="n">${q.a}</span><span class="o">${SYM[q.op]}</span><span class="n">${q.b}</span><span class="o">=</span><span class="ans empty" id="ans"></span>`;
   $('#qFb').innerHTML = '&nbsp;';
   const card = $('#qCard'); card.className = 'q-card'; anim(card, 'anim-pop');
-  renderProg();
   setCapy('normal');
-  G.qStart = performance.now();
 }
 function later(fn, ms) { // ms = null → wait for the child to tap "Next"
   G.pending = () => { clearTimeout(G.pendTO); G.pending = null; fn(); };
@@ -1289,6 +1295,7 @@ function countOp(q, right) {
 }
 function submit() {
   if (G.input === '') { anim($('#qCard'), 'anim-shakex'); return; }
+  if (G.phase === 'retry') return retrySubmit();
   const q = G.list[G.i];
   G.think += performance.now() - G.qStart;
   const right = parseInt(G.input, 10) === q.ans;
@@ -1326,7 +1333,7 @@ function good() {
 function bad(given) {
   const q = G.list[G.i];
   G.mistakes++; G.streak = 0; G.locked = true;
-  G.wrongs.push({ q: qText(q), a: q.ans, g: given });
+  G.wrongs.push({ q: qText(q), a: q.ans, g: given }); G.failed.push(q); G.lastGiven = given;
   const card = $('#qCard');
   card.classList.add('wrong'); anim(card, 'anim-shakex');
   if (given === null) { $('#ans').textContent = '⏰'; $('#ans').classList.remove('empty'); }
@@ -1340,6 +1347,7 @@ function bad(given) {
   else { const bd = $('#badge'); if (bd) anim(bd, 'flash'); }
   const over = G.timeOver || G.mistakes > G.lives;
   $('#wpMsg').textContent = '🧐 ' + diagnose(q, given);
+  $('#nextBtn').textContent = t('next');
   $('#pad').classList.add('hidden'); $('#wrongPanel').classList.remove('hidden');
   later(over ? () => finish(false, G.timeOver ? 'time' : 'mistakes') : () => { G.i++; nextQ(); }, null);
 }
@@ -1515,9 +1523,9 @@ function tableHTML(q) {
 
 function openHowto() {
   if (!G) return;
-  const q = G.list[G.i], w = G.wrongs[G.wrongs.length - 1];
+  const q = G.cq;
   $('#htQ').textContent = `${qText(q)} = ${q.ans}`;
-  $('#htYou').textContent = !w || w.g === null ? '⏰ ' + t('timeout') : t('yourAnswer', { g: w.g });
+  $('#htYou').textContent = G.lastGiven === null || G.lastGiven === undefined ? '⏰ ' + t('timeout') : t('yourAnswer', { g: G.lastGiven });
   $('#htCapy').innerHTML = capy({ mood: 'happy', acc: ['glasses'] });
   const steps = stepsFor(q).map((s, i) => `<li class="${s.cls || ''}" style="animation-delay:${0.25 + i * 0.45}s">${s.t}</li>`).join('');
   let extra = '';
@@ -1608,6 +1616,54 @@ document.addEventListener('keydown', e => {
 });
 
 /* =====================================================================
+   RETRY ROUND: after the game, practise the missed exercises again
+   (3 tries each, "Show me how" after every wrong retry)
+   ===================================================================== */
+const RETRIES = 3;
+function startRetry() {
+  G.phase = 'retry'; G.rq = G.failed.slice(); G.ri = 0;
+  $('#timer').classList.add('hidden'); $('#lives').innerHTML = '';
+  $('#streak').classList.remove('show');
+  retryQ(true);
+}
+function retryQ(first) {
+  if (G.ri >= G.rq.length) return endGame(G.entry);
+  G.input = ''; G.locked = false; G.pending = null; G.tries = 0;
+  $('#wrongPanel').classList.add('hidden'); $('#pad').classList.remove('hidden'); closeHowto();
+  showQ(G.rq[G.ri]);
+  $('#gProgTxt').textContent = `🔁 ${G.ri + 1} / ${G.rq.length}`;
+  $('#gProg').style.width = (G.ri / G.rq.length * 100) + '%';
+  if (first) say(t('retryIntro'), 'good');
+}
+function retrySubmit() {
+  const q = G.cq, right = parseInt(G.input, 10) === q.ans;
+  if (right) {
+    G.locked = true;
+    $('#qCard').classList.add('right'); setCapy('happy');
+    const c = $('#gCapy'); anim(c, 'anim-jump'); sparks(c); plusOne($('#qCard'));
+    say(pick(t('cheers')), 'good'); sfx('ok');
+    $('#gProg').style.width = ((G.ri + 1) / G.rq.length * 100) + '%';
+    later(() => { G.ri++; retryQ(); }, 800);
+    return;
+  }
+  G.tries++; G.locked = true; G.lastGiven = G.input;
+  const last = G.tries >= RETRIES;
+  const card = $('#qCard');
+  card.classList.add('wrong'); anim(card, 'anim-shakex');
+  if (last) $('#qFb').innerHTML = `${t('answer')} <b>${q.ans}</b>`;
+  setCapy('sad'); anim($('#gCapy'), 'anim-shake');
+  say(pick(t('oops')), 'bad'); sfx('bad'); buzz(140);
+  $('#wpMsg').textContent = '🧐 ' + diagnose(q, G.input) + (last ? '' : ' · ' + t('triesLeft', { n: RETRIES - G.tries }));
+  $('#nextBtn').textContent = last ? t('next') : t('tryAgain');
+  $('#pad').classList.add('hidden'); $('#wrongPanel').classList.remove('hidden');
+  later(last ? () => { G.ri++; retryQ(); } : () => {
+    G.input = ''; G.locked = false; G.pending = null;
+    $('#wrongPanel').classList.add('hidden'); $('#pad').classList.remove('hidden');
+    $('#qFb').innerHTML = '&nbsp;'; card.className = 'q-card'; showQ(q); setCapy('normal');
+  }, null);
+}
+
+/* =====================================================================
    RESULT
    ===================================================================== */
 function fmtTime(ms) {
@@ -1629,12 +1685,16 @@ function finish(completed, reason = null) {
   S.history.unshift(e);
   if (S.history.length > 500) S.history.length = 500;
   save();
+  if (e.wrongs.length) { G.entry = e; startRetry(); return; }
+  endGame(e);
+}
+function endGame(e) {
   G = null;
   renderResult(e);
   show('result');
-  if (completed) {
-    sfx('win'); confetti(stars === 3 ? 130 : 80);
-    if (stars === 3) rain(['🍊', '👑', '⭐'], 26);
+  if (e.completed) {
+    sfx('win'); confetti(e.stars === 3 ? 130 : 80);
+    if (e.stars === 3) rain(['🍊', '👑', '⭐'], 26);
   } else {
     sfx('lose'); rain(['💧', '🫧'], 14);
   }
