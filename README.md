@@ -24,7 +24,7 @@ Every game has 10 exercises.
 
 **Help with mistakes**
 
-- After a wrong answer the keypad is replaced by a short explanation of the
+- After a wrong answer the wrong reply is shown in red and the keypad is replaced by a short explanation of the
   likely slip (forgot to carry, borrowed but kept the tens, subtracted the
   digits the wrong way round, swapped digits, wrong sign, a neighbouring
   times-table fact, ...). The game waits for **Next**.
@@ -33,7 +33,8 @@ Every game has 10 exercises.
   also shown in a column with carries and borrows; × and ÷ show the
   multiplication table with the row and cell highlighted.
 - **Retry round:** at the end of a game the missed exercises come back,
-  with 3 tries each and "Show me how" after every wrong retry.
+  with 3 tries each and "Show me how" after every wrong retry. After the 3rd
+  miss the explanation opens by itself.
 - **Tricky exercises come back more often:** every exercise missed in a
   normal game is remembered (up to 30). In new games of the same operation
   and level, about 2 of the 10 exercises come from that list or are close
@@ -57,7 +58,10 @@ Every game has 10 exercises.
 
 **Other**
 
-- Languages: English, Russian, Polish, Belarusian (picked from the phone language, can be switched).
+- Languages: English, Russian, Polish, Belarusian (button "BY"; picked from the phone language, can be switched).
+- The app version is shown in small grey text at the bottom of the start screen
+  (`VERSION` in `index.html`; raise it with every change, so it is easy to see
+  whether the phone already has the new version).
 - Sound effects with an on/off button, animations, capybara facts.
 - Anonymous visit counts with [GoatCounter](https://www.goatcounter.com/):
   app launches, installs, game starts and results. No cookies, no

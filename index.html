@@ -177,6 +177,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 }
 .hist-link small{color:var(--muted);font-size:13px;font-weight:800;text-align:right}
 .hist-link.chip:active{transform:translateY(3px)}
+.ver{margin:14px 0 4px;text-align:center;font-size:11px;color:#B5A796}
 
 /* ---------- game ---------- */
 #game{padding-bottom:max(12px,env(safe-area-inset-bottom))}
@@ -388,7 +389,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
         <button class="chip" data-lang="en">EN</button>
         <button class="chip" data-lang="ru">RU</button>
         <button class="chip" data-lang="pl">PL</button>
-        <button class="chip" data-lang="be">BE</button>
+        <button class="chip" data-lang="be">BY</button>
       </div>
       <div class="top-right">
         <button class="chip install hidden" id="installBtn">📲 <span data-i="install"></span></button>
@@ -439,6 +440,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 
     <div class="start-wrap home-start"><button class="big-btn start" id="startBtn"><span data-i="start"></span></button><button class="big-btn alt mine hidden" id="mineBtn"><span class="ico">🎯</span><span data-i="mistBtn"></span><small id="mineCnt"></small></button></div>
     <button class="chip hist-link" id="histBtn"><span>📒 <span data-i="history"></span></span><small id="lastRes"></small></button>
+    <p class="ver" id="ver"></p>
   </section>
 
   <!-- ===== GAME ===== -->
@@ -1148,6 +1150,7 @@ function plusOne(target) {
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
 const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
+const VERSION = '1.4.1'; // shown at the bottom of the start screen; raise it with every change
 const COUNT = 10; // exercises per game
 const TIMES = [0, 30, 45, 60, 75, 90, 105, 120, 135, 150]; // 0 = no limit
 
@@ -1352,6 +1355,7 @@ function renderHome() {
   const mine = lastMistakes().length;
   $('#mineBtn').classList.toggle('hidden', !mine);
   $('#mineCnt').textContent = mine ? `${mine} ✗` : '';
+  $('#ver').textContent = 'Capy Math v' + VERSION;
   if (!heroDrawn) { $('#heroCapy').innerHTML = capy({ mood: 'happy', acc: ['orange'], water: true }); heroDrawn = true; }
 }
 let heroDrawn = false, sampleText = '', sampleKey = '';
@@ -1543,7 +1547,7 @@ function bad(given) {
   const over = G.timeOver || G.mistakes > G.lives;
   $('#wpMsg').textContent = '🧐 ' + diagnose(q, given);
   $('#nextBtn').textContent = t('next');
-  $('#pad').classList.add('hidden'); $('#wrongPanel').classList.remove('hidden');
+  showPanel();
   later(over ? () => finish(false, G.timeOver ? 'time' : 'mistakes') : () => { G.i++; nextQ(); }, null);
 }
 
@@ -1732,12 +1736,20 @@ function openHowto() {
   sfx('tap');
   track(`howto-${q.op}`, `Show me how: ${q.op}`);
 }
+// The wrong-answer panel takes the keypad's place. On a phone, the same tap on ✓ would also
+// "click" the button that has just appeared under the finger, so panel buttons ignore taps for a moment.
+let panelAt = 0;
+const tooSoon = () => performance.now() - panelAt < 600;
+function showPanel() {
+  $('#pad').classList.add('hidden'); $('#wrongPanel').classList.remove('hidden');
+  panelAt = performance.now();
+}
 function closeHowto() {
   $('#howto').classList.add('hidden'); $('#nextBtn').classList.remove('hidden');
   if (G) G.mustSee = false;
 }
-$('#howBtn').addEventListener('click', openHowto);
-$('#nextBtn').addEventListener('click', () => { sfx('tap'); if (G && G.pending) G.pending(); });
+$('#howBtn').addEventListener('click', () => { if (!tooSoon()) openHowto(); });
+$('#nextBtn').addEventListener('click', () => { if (tooSoon()) return; sfx('tap'); if (G && G.pending) G.pending(); });
 $('#htOk').addEventListener('click', () => { sfx('tap'); closeHowto(); if (G && G.pending) G.pending(); });
 
 /* ---- timer ---- */
@@ -1826,7 +1838,7 @@ function startRetry() {
 }
 function retryQ(first) {
   if (G.ri >= G.rq.length) return endGame(G.entry);
-  G.input = ''; G.locked = false; G.pending = null; G.tries = 0;
+  G.input = ''; G.locked = false; G.pending = null; G.tries = 0; G.mustSee = false;
   $('#wrongPanel').classList.add('hidden'); $('#pad').classList.remove('hidden'); closeHowto();
   showQ(G.rq[G.ri]);
   $('#gProgTxt').textContent = `🔁 ${G.ri + 1} / ${G.rq.length}`;
@@ -1853,7 +1865,9 @@ function retrySubmit() {
   say(pick(t('oops')), 'bad'); sfx('bad'); buzz(140);
   $('#wpMsg').textContent = '🧐 ' + diagnose(q, G.input) + (last ? '' : ' · ' + t('triesLeft', { n: RETRIES - G.tries }));
   $('#nextBtn').textContent = last ? t('next') : t('tryAgain');
-  $('#pad').classList.add('hidden'); $('#wrongPanel').classList.remove('hidden');
+  $('#nextBtn').classList.toggle('hidden', last);
+  showPanel();
+  if (last) { G.mustSee = true; setTimeout(() => { if (G && G.cq === q && G.mustSee) openHowto(); }, 700); }
   later(last ? () => { G.ri++; retryQ(); } : () => {
     G.input = ''; G.locked = false; G.pending = null;
     $('#wrongPanel').classList.add('hidden'); $('#pad').classList.remove('hidden');
@@ -1890,7 +1904,7 @@ function mineSubmit() {
   $('#wpMsg').textContent = '🧐 ' + diagnose(q, G.input) + (last ? '' : ' · ' + t('triesLeft', { n: RETRIES - G.tries }));
   $('#nextBtn').textContent = last ? t('next') : t('tryAgain');
   $('#nextBtn').classList.toggle('hidden', last); // after the last try: first look at the explanation
-  $('#pad').classList.add('hidden'); $('#wrongPanel').classList.remove('hidden');
+  showPanel();
   if (last) {
     G.mustSee = true;
     setTimeout(() => { if (G && G.cq === q && G.mustSee) openHowto(); }, 700);

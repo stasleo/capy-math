@@ -20,6 +20,12 @@
   automatically for `be` phones, `be-BY` dates (with a built-in fallback for
   browsers that have no Belarusian date data).
 
+- **Fixes after testing on a phone** (21 Nov 2026, v1.4.1): a wrong answer
+  no longer jumps straight to the next exercise (the tap on ✓ also hit the
+  "Next" button that appeared in its place); the retry round opens the
+  explanation after the 3rd miss; language button says "BY"; app version
+  shown at the bottom of the start screen.
+
 ## Maybe later
 - Pictures for younger kids (apples, oranges) next to the numbers.
 - Round numbers (e.g. 39−10) are still possible on Medium.
