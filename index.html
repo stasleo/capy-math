@@ -132,7 +132,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .sub{font-size:15px;color:var(--muted);margin-top:6px}
 .tap-hint{font-size:12px;color:var(--teal);margin-top:6px;animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.45}}
-.hero-capy{width:150px;height:170px;flex:none;cursor:pointer}
+.hero-capy{width:128px;height:146px;flex:none;cursor:pointer}
 .hero-capy .capy{width:100%;height:100%}
 .fact{
   position:absolute;left:0;right:0;top:100%;z-index:5;margin-top:-6px;
@@ -151,7 +151,17 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .levels b{font-size:16px;font-weight:900}
 .counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .counts button{padding:12px 0;font-size:24px;font-weight:900}
-.start-wrap{margin-top:18px}
+#home h2.sec{margin:12px 2px 7px}
+.start-wrap{position:sticky;bottom:0;z-index:4;margin-top:10px;padding:10px 0 6px;background:linear-gradient(to bottom,rgba(255,244,226,0),var(--bg) 40%)}
+.diffs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.diffs button{padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
+.diffs .ico{font-size:22px;line-height:1.1}
+.diffs b{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mists{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.mists button{padding:9px 0;font-size:20px;font-weight:900}
+.times{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.times button{padding:8px 0;font-size:18px;font-weight:900}
+.times button[data-time="0"]{font-size:22px;line-height:1.1}
 .start{font-size:28px;padding:18px}
 .start::after{content:' 🚀'}
 .hist-link{
@@ -183,7 +193,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .timer{display:flex;align-items:center;gap:10px;margin-top:10px}
 .timer-bar{flex:1;height:14px;background:#fff;border:2px solid var(--line);border-radius:10px;overflow:hidden}
 .timer-bar i{display:block;height:100%;width:100%;background:var(--teal);transform-origin:left;border-radius:8px}
-.timer span{width:40px;text-align:center;font-size:22px;font-weight:900;color:var(--teal-d)}
+.timer span{width:50px;text-align:center;font-size:22px;font-weight:900;color:var(--teal-d)}
 .timer.low .timer-bar i{background:var(--red)}
 .timer.low span{color:var(--red);animation:flash .5s infinite}
 
@@ -315,7 +325,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 @keyframes plusUp{from{transform:translate(-50%,0) scale(.6);opacity:1}to{transform:translate(-50%,-70px) scale(1.2);opacity:0}}
 
 @media (max-height:640px){
-  .hero-capy{width:120px;height:138px}
+  .hero-capy{width:110px;height:126px}
   .logo{font-size:38px}
   h2.sec{margin:10px 2px 6px}
   .g-capy{max-height:140px}
@@ -363,19 +373,25 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     <p class="cap" id="opCap"></p>
 
     <h2 class="sec" data-i="level"></h2>
-    <div class="levels" id="levels">
-      <button class="chip" data-level="easy"><span class="ico">🌱</span><b data-i="lv_easy"></b></button>
-      <button class="chip" data-level="medium"><span class="ico">⏱️</span><b data-i="lv_medium"></b></button>
-      <button class="chip" data-level="hard"><span class="ico">🔥</span><b data-i="lv_hard"></b></button>
+    <div class="diffs" id="diffs">
+      <button class="chip" data-diff="simple"><span class="ico">🌱</span><b data-i="df_simple"></b></button>
+      <button class="chip" data-diff="medium"><span class="ico">🌿</span><b data-i="df_medium"></b></button>
+      <button class="chip" data-diff="difficult"><span class="ico">🔥</span><b data-i="df_difficult"></b></button>
+      <button class="chip" data-diff="hardcore"><span class="ico">🌋</span><b data-i="df_hardcore"></b></button>
     </div>
-    <p class="cap" id="lvCap"></p>
+    <p class="cap" id="diffCap"></p>
 
-    <h2 class="sec" data-i="howMany"></h2>
-    <div class="counts" id="counts">
-      <button class="chip" data-count="10">10</button>
-      <button class="chip" data-count="20">20</button>
-      <button class="chip" data-count="30">30</button>
+    <h2 class="sec" data-i="mistTitle"></h2>
+    <div class="mists" id="mists">
+      <button class="chip" data-mist="inf">∞</button>
+      <button class="chip" data-mist="3">🍊 3</button>
+      <button class="chip" data-mist="0">⚡ 0</button>
     </div>
+    <p class="cap" id="mistCap"></p>
+
+    <h2 class="sec" data-i="timeTitle"></h2>
+    <div class="times" id="times"></div>
+    <p class="cap" id="timeCap"></p>
 
     <div class="start-wrap"><button class="big-btn start" id="startBtn"><span data-i="start"></span></button></div>
     <button class="chip hist-link" id="histBtn"><span>📒 <span data-i="history"></span></span><small id="lastRes"></small></button>
@@ -464,6 +480,17 @@ const I18N = {
     lvd_medium: '3 mistakes allowed · 20 s each',
     lvd_hard: 'No mistakes · 10 s each',
     howMany: 'How many exercises?',
+    df_simple: 'Simple', df_medium: 'Medium', df_difficult: 'Difficult', df_hardcore: 'Hardcore',
+    dfd_simple: 'Numbers up to 30',
+    dfd_medium: 'Up to 50 · always crossing a ten',
+    dfd_difficult: 'Up to 100 · no easy ones',
+    dfd_hardcore: 'Up to 200 · no easy ones',
+    mistTitle: 'Mistakes allowed',
+    mist_inf: 'As many as you like', mist_3: '3 mistakes, the 4th one ends the game', mist_0: 'The first mistake ends the game',
+    timeTitle: 'Time for all 10 exercises',
+    noLimit: 'No time limit', timeCap: '{s} s for all 10 · about {e} s each',
+    eg: 'e.g.',
+    timeUpLine: 'The clock beat the capybara this time. Try again!',
     start: "Let's go!",
     history: 'My results',
     noGames: 'no games yet',
@@ -514,6 +541,17 @@ const I18N = {
     lvd_medium: 'Можно 3 ошибки · 20 сек на пример',
     lvd_hard: 'Без ошибок · 10 сек на пример',
     howMany: 'Сколько примеров?',
+    df_simple: 'Просто', df_medium: 'Средне', df_difficult: 'Сложно', df_hardcore: 'Хардкор',
+    dfd_simple: 'Числа до 30',
+    dfd_medium: 'До 50 · всегда с переходом через десяток',
+    dfd_difficult: 'До 100 · без лёгких примеров',
+    dfd_hardcore: 'До 200 · без лёгких примеров',
+    mistTitle: 'Сколько можно ошибиться',
+    mist_inf: 'Сколько угодно', mist_3: '3 ошибки, на 4-й игра закончится', mist_0: 'Первая ошибка — конец игры',
+    timeTitle: 'Время на все 10 примеров',
+    noLimit: 'Без ограничения времени', timeCap: '{s} сек на все 10 · примерно {e} сек на пример',
+    eg: 'например',
+    timeUpLine: 'В этот раз часы обогнали капибару. Попробуй ещё раз!',
     start: 'Поехали!',
     history: 'Мои результаты',
     noGames: 'пока нет игр',
@@ -564,6 +602,17 @@ const I18N = {
     lvd_medium: '3 błędy dozwolone · 20 s na zadanie',
     lvd_hard: 'Bez błędów · 10 s na zadanie',
     howMany: 'Ile zadań?',
+    df_simple: 'Prosty', df_medium: 'Średni', df_difficult: 'Trudny', df_hardcore: 'Hardkor',
+    dfd_simple: 'Liczby do 30',
+    dfd_medium: 'Do 50 · zawsze z przekroczeniem dziesiątki',
+    dfd_difficult: 'Do 100 · bez łatwych przykładów',
+    dfd_hardcore: 'Do 200 · bez łatwych przykładów',
+    mistTitle: 'Dozwolone błędy',
+    mist_inf: 'Ile tylko chcesz', mist_3: '3 błędy, przy 4. gra się kończy', mist_0: 'Pierwszy błąd kończy grę',
+    timeTitle: 'Czas na wszystkie 10 zadań',
+    noLimit: 'Bez limitu czasu', timeCap: '{s} s na wszystkie 10 · około {e} s na zadanie',
+    eg: 'np.',
+    timeUpLine: 'Tym razem zegar był szybszy od kapibary. Spróbuj jeszcze raz!',
     start: 'Zaczynamy!',
     history: 'Moje wyniki',
     noGames: 'jeszcze nie ma gier',
@@ -616,13 +665,20 @@ function detectLang() {
   return l === 'ru' || l === 'pl' ? l : 'en';
 }
 function load() {
-  const def = { settings: { op: 'add', level: 'easy', count: 10, lang: detectLang(), sound: true }, history: [] };
+  const def = { settings: { op: 'add', diff: 'medium', mist: '3', time: 0, lang: detectLang(), sound: true }, history: [] };
   try {
     localStorage.setItem(KEY + '.test', '1'); localStorage.removeItem(KEY + '.test');
     const raw = localStorage.getItem(KEY);
     if (!raw) return def;
     const d = JSON.parse(raw);
-    return { settings: Object.assign(def.settings, d.settings || {}), history: Array.isArray(d.history) ? d.history : [] };
+    const st = Object.assign({}, def.settings, d.settings || {});
+    delete st.level; delete st.count; // settings from the first version
+    if (!['simple', 'medium', 'difficult', 'hardcore'].includes(st.diff)) st.diff = def.settings.diff;
+    if (!['inf', '3', '0'].includes(String(st.mist))) st.mist = def.settings.mist;
+    st.mist = String(st.mist);
+    if (![0, 30, 45, 60, 75, 90, 105, 120, 135, 150].includes(+st.time)) st.time = 0;
+    st.time = +st.time;
+    return { settings: st, history: Array.isArray(d.history) ? d.history : [] };
   } catch (e) { storageOK = false; return def; }
 }
 function save() {
@@ -817,38 +873,91 @@ function plusOne(target) {
    EXERCISES
    ===================================================================== */
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
-const EXAMPLE = { add: '39 + 17', sub: '98 − 34', mul: '8 × 9', div: '64 ÷ 4', mix: '+  −  ×  ÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148' };
-const LEVELS = { easy: { lives: 3, time: 0 }, medium: { lives: 3, time: 20 }, hard: { lives: 0, time: 10 } };
+const COUNT = 10; // exercises per game
+const TIMES = [0, 30, 45, 60, 75, 90, 105, 120, 135, 150]; // 0 = no limit
 
-function gen(op) {
-  let a, b;
-  switch (op) {
-    case 'add': // two 2-digit numbers, total up to 100 (e.g. 39 + 17)
-      do { a = rnd(11, 89); b = rnd(11, 89); } while (a + b > 100);
-      return { a, b, op, ans: a + b };
-    case 'sub': // 2-digit minus 2-digit, never negative (e.g. 98 − 34)
-      a = rnd(20, 99); b = rnd(10, a - 1);
-      return { a, b, op, ans: a - b };
-    case 'mul': // times tables 2…10 (e.g. 8 × 9)
-      a = rnd(2, 10); b = rnd(2, 10);
-      return { a, b, op, ans: a * b };
-    case 'div': { // always divides exactly, up to 99 (e.g. 64 ÷ 4)
-      let d, q;
-      do { d = rnd(2, 9); q = rnd(2, 20); } while (d * q > 99);
-      return { a: d * q, b: d, op, ans: q };
+/* Difficulty
+   max:    the biggest number in the exercise — the sum (+), the number we subtract from (−),
+           the product (×) or the number being divided (÷)
+   min:    that number is at least this, so harder levels don't fall back to tiny exercises
+   cross:  + and − must step over a ten: the answer lands in a different ten than the starting number
+           (33+9, 95−53, 75−6 are fine; 49−5 and 85+4 are not)
+   noEasy: no "too easy" ones — for + and −: no round numbers (150−10), no ±1/±2, no answers ending in 0;
+           for × and ÷: no ×2, ×10, ×11 (or 20, 22, 30…) */
+const DIFF = {
+  simple:    { max: 30,  min: 5,  cross: false, noEasy: false },
+  medium:    { max: 50,  min: 12, cross: true,  noEasy: false },
+  difficult: { max: 100, min: 30, cross: true,  noEasy: true },
+  hardcore:  { max: 200, min: 60, cross: true,  noEasy: true }
+};
+const decade = n => Math.floor(n / 10);
+const round10 = n => n % 10 === 0;
+const POOLS = {};
+function addSubPool(op, diff) {
+  const k = op + diff; if (POOLS[k]) return POOLS[k];
+  const D = DIFF[diff], out = [];
+  const lo = D.noEasy ? 3 : D.cross ? 2 : 1;
+  if (op === 'add') {
+    for (let a = lo; a <= D.max; a++) for (let b = lo; a + b <= D.max; b++) {
+      const s = a + b;
+      if (s < D.min) continue;
+      if (D.cross && decade(Math.max(a, b)) === decade(s)) continue;
+      if (D.noEasy && (round10(a) || round10(b) || round10(s))) continue;
+      out.push([a, b, s]);
+    }
+  } else {
+    for (let a = D.min; a <= D.max; a++) for (let b = lo; b <= a - lo; b++) {
+      const r = a - b;
+      if (D.cross && decade(a) === decade(r)) continue;
+      if (D.noEasy && (round10(a) || round10(b) || round10(r))) continue;
+      out.push([a, b, r]);
     }
   }
+  return (POOLS[k] = out);
+}
+// factor pairs for × and ÷: "table" = both factors up to 10, "ext" = one factor has two digits
+function mulPool(diff) {
+  const k = 'mul' + diff; if (POOLS[k]) return POOLS[k];
+  const D = DIFF[diff], table = [], ext = [];
+  const bad = n => D.noEasy && (n < 3 || n % 10 === 0 || n % 11 === 0);
+  for (let x = 2; x <= 16; x++) for (let y = x; x * y <= D.max; y++) {
+    const p = x * y;
+    if (p < D.min || bad(x) || bad(y)) continue;
+    if (x <= 10 && y <= 10) table.push([x, y]);
+    else if (D.noEasy && (x <= 9 || y <= 16)) ext.push([x, y]);
+  }
+  return (POOLS[k] = { table, ext });
+}
+// share of "two-digit" pairs: none on simple/medium, some on difficult, only those on hardcore
+const EXT_SHARE = { simple: 0, medium: 0, difficult: 0.4, hardcore: 1 };
+
+function gen(op, diff) {
+  if (op === 'add' || op === 'sub') {
+    const [a, b, ans] = pick(addSubPool(op, diff));
+    return { a, b, op, ans };
+  }
+  const P = mulPool(diff);
+  const useExt = P.ext.length > 0 && Math.random() < EXT_SHARE[diff];
+  let [x, y] = pick(useExt ? P.ext : P.table);
+  if (op === 'mul') {
+    if (Math.random() < 0.5) [x, y] = [y, x];
+    return { a: x, b: y, op, ans: x * y };
+  }
+  // division: usually divide by the one-digit factor; on hardcore sometimes by a two-digit one (156 ÷ 12)
+  let d = x, q = y;
+  if (!useExt ? Math.random() < 0.5 : (x > 9 && Math.random() < 0.5)) [d, q] = [y, x];
+  return { a: d * q, b: d, op, ans: q };
 }
 const qKey = q => q.a + q.op + q.b;
 const qText = q => `${q.a} ${SYM[q.op]} ${q.b}`;
-function makeList(op, count) {
+function makeList(op, diff, count) {
   const base = ['add', 'sub', 'mul', 'div'];
   const ops = op === 'mix' ? shuffle(Array.from({ length: count }, (_, i) => base[i % 4])) : Array(count).fill(op);
   const seen = new Set();
   return ops.map(o => {
     let q, tries = 0;
-    do { q = gen(o); tries++; } while (seen.has(qKey(q)) && tries < 300);
+    do { q = gen(o, diff); tries++; } while (seen.has(qKey(q)) && tries < 300);
     seen.add(qKey(q));
     return q;
   });
@@ -889,22 +998,33 @@ function renderHome() {
   $$('#langs button').forEach(b => b.classList.toggle('sel', b.dataset.lang === st.lang));
   $('#soundBtn').textContent = st.sound ? '🔊' : '🔇';
   $$('#ops button').forEach(b => b.classList.toggle('sel', b.dataset.op === st.op));
-  $('#opCap').innerHTML = `<b>${t('op_' + st.op)}</b> · ${EXAMPLE[st.op]}`;
-  $$('#levels button').forEach(b => b.classList.toggle('sel', b.dataset.level === st.level));
-  const lv = LEVELS[st.level];
-  $('#lvCap').innerHTML = (lv.lives ? '🍊'.repeat(lv.lives) + ' ' : '⚡ ') + t('lvd_' + st.level);
-  $$('#counts button').forEach(b => b.classList.toggle('sel', +b.dataset.count === st.count));
+  // a live sample exercise, so the chosen difficulty is visible right away
+  if (!sampleText || sampleKey !== st.op + st.diff) {
+    sampleKey = st.op + st.diff;
+    sampleText = st.op === 'mix' ? '+  −  ×  ÷' : qText(gen(st.op, st.diff));
+  }
+  $('#opCap').innerHTML = `<b>${t('op_' + st.op)}</b> · ${st.op === 'mix' ? sampleText : t('eg') + ' ' + sampleText}`;
+  $$('#diffs button').forEach(b => b.classList.toggle('sel', b.dataset.diff === st.diff));
+  $('#diffCap').textContent = t('dfd_' + st.diff);
+  $$('#mists button').forEach(b => b.classList.toggle('sel', b.dataset.mist === st.mist));
+  $('#mistCap').textContent = t('mist_' + st.mist);
+  if (!$('#times').children.length) $('#times').innerHTML = TIMES.map(s => `<button class="chip" data-time="${s}">${s || '∞'}</button>`).join('');
+  $$('#times button').forEach(b => b.classList.toggle('sel', +b.dataset.time === st.time));
+  $('#timeCap').textContent = st.time
+    ? '⏱ ' + t('timeCap', { s: st.time, e: (st.time / COUNT).toLocaleString(LOCALE[st.lang], { maximumFractionDigits: 1 }) })
+    : t('noLimit');
   const last = S.history[0];
   $('#lastRes').textContent = last ? `${SYM[last.op] || '±'} ${last.correct}/${last.count} ${'⭐'.repeat(last.stars || 0)}` : t('noGames');
   if (!heroDrawn) { $('#heroCapy').innerHTML = capy({ mood: 'happy', acc: ['orange'], water: true }); heroDrawn = true; }
 }
-let heroDrawn = false;
+let heroDrawn = false, sampleText = '', sampleKey = '';
 function setSetting(k, v) { S.settings[k] = v; save(); sfx('tap'); renderHome(); }
 
 $('#langs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { setSetting('lang', b.dataset.lang); hideFact(); } });
 $('#ops').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSetting('op', b.dataset.op); });
-$('#levels').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSetting('level', b.dataset.level); });
-$('#counts').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSetting('count', +b.dataset.count); });
+$('#diffs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSetting('diff', b.dataset.diff); });
+$('#mists').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSetting('mist', b.dataset.mist); });
+$('#times').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSetting('time', +b.dataset.time); });
 $('#soundBtn').addEventListener('click', () => { S.settings.sound = !S.settings.sound; save(); renderHome(); sfx('ok'); });
 $('#startBtn').addEventListener('click', () => { sfx('ok'); startGame(); });
 $('#histBtn').addEventListener('click', () => { sfx('tap'); show('history'); });
@@ -934,19 +1054,21 @@ let G = null;
 let capySig = '';
 
 function startGame() {
-  const { op, level, count } = S.settings;
+  const { op, diff, mist, time } = S.settings;
   G = {
-    op, level, count, L: LEVELS[level], list: makeList(op, count),
-    i: 0, mistakes: 0, correct: 0, streak: 0, best: 0, wrongs: [], ops: {},
+    op, diff, mist, time, count: COUNT, lives: mist === 'inf' ? Infinity : +mist,
+    list: makeList(op, diff, COUNT),
+    i: 0, mistakes: 0, correct: 0, streak: 0, best: 0, wrongs: [], ops: {}, timeOver: false,
     think: 0, input: '', locked: false, tLeft: 0, tLast: 0, raf: 0,
     pm: false, ph: false, pending: null, pendTO: 0, pendAt: 0, lastSec: -1, qStart: 0
   };
   capySig = '';
-  track(`start-${op}-${level}-${count}`, `Game started: ${op} · ${level} · ${count}`);
+  track(`start-${op}-${diff}-m${mist}-t${time || 'inf'}`, `Game started: ${op} · ${diff} · mistakes ${mist} · time ${time || '∞'}`);
   show('game');
-  $('#timer').classList.toggle('hidden', !G.L.time);
+  $('#timer').classList.toggle('hidden', !time);
   renderLives();
   nextQ();
+  if (time) startTimer(); // one clock for the whole game
 }
 function accFor(streak) {
   if (streak >= 10) return ['crown', 'glasses'];
@@ -963,8 +1085,9 @@ function setCapy(mood) {
 }
 function renderLives() {
   const el = $('#lives');
-  if (!G.L.lives) { el.innerHTML = `<span class="badge" id="badge">${t('noMistakes')}</span>`; return; }
-  el.innerHTML = Array.from({ length: G.L.lives }, () =>
+  if (G.lives === Infinity) { el.innerHTML = ''; return; }
+  if (!G.lives) { el.innerHTML = `<span class="badge" id="badge">${t('noMistakes')}</span>`; return; }
+  el.innerHTML = Array.from({ length: G.lives }, () =>
     `<svg class="life" viewBox="0 -8 40 40">${orangeSVG(18, 18, 13)}</svg>`).join('');
 }
 function renderProg() {
@@ -986,7 +1109,6 @@ function nextQ() {
   renderProg();
   setCapy('normal');
   G.qStart = performance.now();
-  if (G.L.time) startTimer();
 }
 function later(fn, ms) {
   G.pending = () => { clearTimeout(G.pendTO); G.pending = null; fn(); };
@@ -1016,14 +1138,14 @@ function submit() {
   if (G.input === '') { anim($('#qCard'), 'anim-shakex'); return; }
   const q = G.list[G.i];
   G.think += performance.now() - G.qStart;
-  stopTimer();
   const right = parseInt(G.input, 10) === q.ans;
   countOp(q, right);
   right ? good() : bad(G.input);
 }
-function timeUp() {
+function timeUp() { // the whole game's time ran out
   const q = G.list[G.i];
-  G.think += G.L.time * 1000;
+  G.think += performance.now() - G.qStart;
+  G.timeOver = true;
   countOp(q, false);
   bad(null);
 }
@@ -1063,14 +1185,14 @@ function bad(given) {
   const lives = $$('#lives .life:not(.lost)');
   if (lives.length) { const l = lives[lives.length - 1]; l.classList.add('lost'); }
   else { const bd = $('#badge'); if (bd) anim(bd, 'flash'); }
-  const over = G.mistakes > G.L.lives;
-  later(over ? () => finish(false) : () => { G.i++; nextQ(); }, over ? 2100 : 2000);
+  const over = G.timeOver || G.mistakes > G.lives;
+  later(over ? () => finish(false, G.timeOver ? 'time' : 'mistakes') : () => { G.i++; nextQ(); }, over ? 2100 : 2000);
 }
 
 /* ---- timer ---- */
 function startTimer() {
   cancelAnimationFrame(G.raf);
-  G.tLeft = G.L.time * 1000; G.tLast = performance.now(); G.lastSec = -1;
+  G.tLeft = G.time * 1000; G.tLast = performance.now(); G.lastSec = -1;
   $('#timer').classList.remove('low');
   renderTimer();
   G.raf = requestAnimationFrame(tick);
@@ -1085,15 +1207,15 @@ function tick(now) {
 }
 function stopTimer() { if (G) cancelAnimationFrame(G.raf); }
 function renderTimer() {
-  const p = G.tLeft / (G.L.time * 1000), s = Math.ceil(G.tLeft / 1000);
+  const p = G.tLeft / (G.time * 1000), s = Math.ceil(G.tLeft / 1000);
   $('#timerBar').style.transform = `scaleX(${p})`;
   $('#timerTxt').textContent = s;
-  $('#timer').classList.toggle('low', s <= 5);
+  $('#timer').classList.toggle('low', s <= 10);
   if (s !== G.lastSec) {
-    if (s <= 3 && s > 0 && G.lastSec !== -1) sfx('tick');
+    if (s <= 5 && s > 0 && G.lastSec !== -1) sfx('tick');
     G.lastSec = s;
   }
-  if (s <= 4 && !G.locked) setCapy('nervous');
+  if (s <= 10 && !G.locked) setCapy('nervous');
 }
 document.addEventListener('visibilitychange', () => {
   if (!G) return;
@@ -1119,7 +1241,7 @@ $('#quitBtn').addEventListener('click', () => { sfx('tap'); openModal(); });
 $('#mNo').addEventListener('click', () => { sfx('tap'); closeModal(); });
 $('#mYes').addEventListener('click', () => {
   sfx('tap'); stopTimer(); if (G) clearTimeout(G.pendTO);
-  if (G) track(`quit-${G.op}-${G.level}`, `Game stopped: ${G.op} · ${G.level}`);
+  if (G) track(`quit-${G.op}-${G.diff}`, `Game stopped: ${G.op} · ${G.diff}`);
   G = null; closeModal(true); goHome();
 });
 
@@ -1147,18 +1269,18 @@ function fmtTime(ms) {
   const s = Math.round(ms / 1000);
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
-function finish(completed) {
+function finish(completed, reason = null) {
   stopTimer(); clearTimeout(G.pendTO);
   const answered = completed ? G.count : G.i + 1;
   const acc = G.correct / G.count;
   const stars = completed ? (acc === 1 ? 3 : acc >= 0.9 ? 2 : 1) : 0;
   const e = {
-    t: Date.now(), op: G.op, level: G.level, count: G.count, answered,
-    correct: G.correct, mistakes: G.mistakes, completed, stars,
+    t: Date.now(), op: G.op, diff: G.diff, mist: G.mist, time: G.time, count: G.count, answered,
+    correct: G.correct, mistakes: G.mistakes, completed, reason, stars,
     think: Math.round(G.think), best: G.best, ops: G.ops, wrongs: G.wrongs
   };
-  const res = !completed ? 'lost' : stars === 3 ? 'perfect' : 'won';
-  track(`${res}-${e.op}-${e.level}`, `Game ${res}: ${e.op} · ${e.level}`);
+  const res = !completed ? (reason === 'time' ? 'timeup' : 'lost') : stars === 3 ? 'perfect' : 'won';
+  track(`${res}-${e.op}-${e.diff}`, `Game ${res}: ${e.op} · ${e.diff}`);
   S.history.unshift(e);
   if (S.history.length > 500) S.history.length = 500;
   save();
@@ -1183,15 +1305,15 @@ function renderResult(e) {
     rc.innerHTML = capy({ mood: 'sleep', acc: ['orange'], water: true });
     wrap.classList.add('bob');
   }
-  $('#rTitle').textContent = !e.completed ? t('resOver') : e.stars === 3 ? t('resPerfect') : e.stars === 2 ? t('resGreat') : t('resOk');
+  $('#rTitle').textContent = !e.completed ? (e.reason === 'time' ? t('timeUp') : t('resOver')) : e.stars === 3 ? t('resPerfect') : e.stars === 2 ? t('resGreat') : t('resOk');
   $('#rTitle').style.color = e.completed ? 'var(--ink)' : 'var(--red-d)';
-  $('#rSub').textContent = !e.completed ? t('overLine') : e.stars === 3 ? t('perfectLine') : pick(t('winLines'));
+  $('#rSub').textContent = !e.completed ? (e.reason === 'time' ? t('timeUpLine') : t('overLine')) : e.stars === 3 ? t('perfectLine') : pick(t('winLines'));
   $('#rStars').innerHTML = [0, 1, 2].map(i => `<span class="${i < e.stars ? 'on' : ''}" style="animation-delay:${.35 + i * .3}s">⭐</span>`).join('');
   const avg = e.answered ? e.think / e.answered / 1000 : 0;
   $('#rStats').innerHTML = [
     [`${e.correct}/${e.count}`, t('stCorrect')],
     [e.mistakes, t('stMistakes')],
-    [fmtTime(e.think), t('stTime')],
+    [fmtTime(e.think) + (e.time ? `<span style="font-size:15px;color:var(--muted)"> / ${fmtTime(e.time * 1000)}</span>` : ''), t('stTime')],
     [avg.toFixed(1) + ' ' + t('sec'), t('stAvg')]
   ].map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('')
     + (e.best >= 3 ? `<div class="stat" style="grid-column:1/-1"><b>🔥 ${e.best}</b><small>${t('stStreak')}</small></div>` : '');
@@ -1233,8 +1355,8 @@ function renderHistory() {
   const items = H.slice(0, 60).map(e => `
     <li class="h-item ${e.completed ? '' : 'failed'}">
       <div class="op" style="background:${OP_COLOR[e.op]}">${e.op === 'mix' ? '±' : SYM[e.op]}</div>
-      <div class="mid"><b>${t('op_' + e.op)} · ${t('lv_' + e.level)}</b>
-        <small>${df.format(new Date(e.t))} · ⏱ ${fmtTime(e.think)}${e.completed ? '' : ' · ' + t('notFinished')}</small></div>
+      <div class="mid"><b>${t('op_' + e.op)} · ${e.diff ? t('df_' + e.diff) : t('lv_' + e.level)}</b>
+        <small>${df.format(new Date(e.t))} · ⏱ ${fmtTime(e.think)}${e.time ? ' / ' + fmtTime(e.time * 1000) : ''}${e.mist === undefined ? '' : e.mist === 'inf' ? ' · ∞' : e.mist === '3' ? ' · 🍊3' : ' · ⚡0'}${e.completed ? '' : ' · ' + (e.reason === 'time' ? t('timeout') : t('notFinished'))}</small></div>
       <div class="right">${e.correct}/${e.count}<small>${e.completed ? '⭐'.repeat(e.stars) || '—' : '💤'}</small></div>
     </li>`).join('');
   body.innerHTML = warn + `
