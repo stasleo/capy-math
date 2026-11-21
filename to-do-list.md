@@ -22,6 +22,34 @@ Idea (keep it simple, no over-engineering):
 6. Optional later: show the weak list on the history screen ("🧠 Tricky ones"
    already exists and could use it).
 
+## Planned: "Work on my mistakes" mode
+
+A separate mode, next to the normal game, for practising the child's
+**last 10 mistakes**, whether or not they have been learned since.
+
+1. **Where:** a new button on the start screen (e.g. "🎯 My mistakes"),
+   next to Start. Hidden or disabled when there are no mistakes yet.
+2. **Which exercises:** the 10 most recent wrong answers from the history,
+   newest first, across all operations and levels (the current
+   operation/level settings are ignored). Duplicates count once, so the
+   same exercise missed twice doesn't take two places.
+   Fewer than 10 mistakes in total → the game is just shorter.
+3. **Regardless of "learned":** this mode does not look at the weak list
+   from the section above. An exercise stays in "my last 10 mistakes"
+   until 10 newer mistakes push it out, even if it was later answered right.
+4. **How it plays:** like a normal game: same keypad, "why it's wrong"
+   panel, "Show me how", and the retry round at the end. Order is shuffled.
+   Mistakes allowed and time limit: use the normal settings (simplest),
+   or always unlimited (friendlier). Pick one when building it.
+5. **Mistakes made in this mode** are saved like any other (they become
+   the newest mistakes). Games show up in history with their own label
+   (e.g. "My mistakes").
+6. **Data:** history entries currently keep only the text of a wrong
+   exercise (`wrongs: [{ q: "7 × 8", a: 56, g: 54 }]`). Also store
+   `op`, `a`, `b` so the exercise can be rebuilt without parsing the text;
+   for older entries, parse `q`.
+7. Texts in EN / RU / PL.
+
 ## Maybe later
 - Pictures for younger kids (apples, oranges) next to the numbers.
 - Round numbers (e.g. 39−10) are still possible on Medium.
