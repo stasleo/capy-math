@@ -368,6 +368,191 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .plus{position:absolute;font-size:30px;font-weight:900;color:var(--green);animation:plusUp .9s ease-out forwards;text-shadow:0 2px 0 #fff}
 @keyframes plusUp{from{transform:translate(-50%,0) scale(.6);opacity:1}to{transform:translate(-50%,-70px) scale(1.2);opacity:0}}
 
+/* ---------- capybara scenes (streaks, end of game, mistakes) ---------- */
+.capy .head{transform-box:fill-box;transform-origin:50% 85%}
+.scene{position:relative;width:100%;height:100%;pointer-events:none}
+.scene>.sc-l,.scene>.sc-body{position:absolute;inset:0;width:100%;height:100%}
+.scene.sc-clip{clip-path:inset(-80% -80% 0 -80%)}
+.scene .fb{transform-box:fill-box;transform-origin:center}
+.scene text{font-family:'Nunito',sans-serif;font-weight:900}
+.scene .note,.scene .heart{opacity:0;animation:scNote 1.4s ease-out both}
+@keyframes scNote{0%{opacity:0;transform:translateY(8px) scale(.6)}25%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-26px) rotate(12deg)}}
+.scene .tw{opacity:0;animation:scTw 1s ease-in-out both}
+@keyframes scTw{0%{opacity:0;transform:scale(.2)}40%{opacity:1;transform:scale(1.25) rotate(40deg)}100%{opacity:0;transform:scale(.6) rotate(90deg)}}
+.scene .bb{fill:none;stroke:#fff;stroke-width:2.5;opacity:0;animation:scBub 1.1s ease-out 2 both}
+@keyframes scBub{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}80%{opacity:1;transform:translateY(-24px) scale(1)}100%{opacity:0;transform:translateY(-28px) scale(1.7)}}
+@keyframes scTail{from{transform:rotate(-30deg)}to{transform:rotate(30deg)}}
+@keyframes scFlap{from{transform:scaleY(1)}to{transform:scaleY(-.7)}}
+@keyframes scStar{0%,54%{opacity:0;transform:scale(0) rotate(-90deg)}64%{opacity:1;transform:scale(1.4) rotate(10deg)}72%{transform:scale(1) rotate(0)}86%{transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes scPawIn{0%{opacity:0;transform:translateY(40px)}14%{opacity:1;transform:none}86%{opacity:1;transform:none}100%{opacity:0;transform:translateY(40px)}}
+
+/* right answers */
+.sc-g-jump .sc-body{transform-origin:50% 100%;animation:scJump var(--d) ease-in-out both}
+@keyframes scJump{0%,6%{transform:none}16%{transform:scale(1.1,.88)}36%{transform:translateY(-30%) scale(.95,1.06)}54%{transform:translateY(0) scale(1.12,.86)}64%{transform:scale(.97,1.03)}74%,100%{transform:none}}
+.sc-g-jump .dust{opacity:0;animation:scDust var(--d) ease-out both}
+@keyframes scDust{0%,52%{opacity:0;transform:scale(.3)}58%{opacity:1;transform:scale(.9)}92%,100%{opacity:0;transform:translate(var(--dx),-6px) scale(1.6)}}
+
+.sc-g-yuzu .yz{transform-origin:50% 100%;animation:scYz var(--d) ease-in both}
+@keyframes scYz{0%{opacity:0;transform:translateY(-170px)}6%{opacity:1}34%{transform:translateY(0)}44%{transform:translateY(-16px)}54%{transform:translateY(0)}62%{transform:rotate(-7deg)}70%{transform:rotate(5deg)}78%,100%{opacity:1;transform:none}}
+.sc-g-yuzu .head{animation:scSquish var(--d) ease-out both}
+@keyframes scSquish{0%,32%{transform:none}37%{transform:scale(1.04,.94)}46%,100%{transform:none}}
+
+.sc-g-spring .sc-body{animation:scSpring var(--d) ease-in-out both}
+@keyframes scSpring{0%{transform:none}10%{transform:translateY(-3%)}32%{transform:translateY(15%)}42%{transform:translateY(11%)}52%,100%{transform:translateY(13%)}}
+
+.sc-g-wiggle .sc-body{transform-origin:50% 100%;animation:scWig .3s ease-in-out infinite alternate}
+@keyframes scWig{from{transform:rotate(-6deg) translateX(-2%)}to{transform:rotate(6deg) translateX(2%)}}
+.sc-g-wiggle .tail{transform-origin:0 50%;animation:scTail .14s linear infinite alternate}
+
+.sc-g-bird .bfly{animation:scFly var(--d) ease-out both}
+@keyframes scFly{0%{opacity:0;transform:translate(120px,-90px) rotate(-12deg)}6%{opacity:1}38%{transform:translate(0,-8px)}44%,100%{opacity:1;transform:none}}
+.sc-g-bird .bw{transform-origin:30% 40%;animation:scFlap .14s linear 8 alternate}
+.sc-g-bird .bh{transform-origin:20% 100%;animation:scChirp .26s ease-in-out 1.2s 6 alternate}
+@keyframes scChirp{from{transform:rotate(0)}to{transform:rotate(-16deg)}}
+
+.sc-g-toss .pl,.sc-g-toss .pr{opacity:0;animation:scToss var(--d) ease-in-out both}
+@keyframes scToss{0%{opacity:0;transform:translateY(40px)}12%{opacity:1;transform:translateY(0)}26%{transform:translateY(-58px) rotate(-10deg)}32%{transform:translateY(-70px) rotate(8deg)}46%{transform:translateY(-58px)}80%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(40px)}}
+.sc-g-toss .cf{opacity:0;animation:scCf var(--d) ease-out both}
+@keyframes scCf{0%,30%{opacity:0;transform:none}33%{opacity:1}60%{opacity:1;transform:translate(var(--tx),var(--ty)) rotate(var(--r))}100%{opacity:0;transform:translate(calc(var(--tx) * 1.3),calc(var(--ty) + 90px)) rotate(calc(var(--r) * 2))}}
+
+.sc-g-shades .sg{opacity:0;animation:scShades var(--d) ease-in-out both}
+@keyframes scShades{0%,18%{opacity:0;transform:translateY(-90px)}24%{opacity:1}46%{transform:translateY(0)}52%{transform:translateY(-6px)}58%,100%{opacity:1;transform:none}}
+.sc-g-shades .gl{animation:scGlint var(--d) both}
+@keyframes scGlint{0%,74%{opacity:.4}80%{opacity:1}90%,100%{opacity:.4}}
+.sc-g-shades .head{animation:scNod var(--d) ease-in-out both}
+@keyframes scNod{0%,4%{transform:none}14%{transform:translateY(6px)}24%,60%{transform:none}72%{transform:translateY(7px)}86%,100%{transform:none}}
+
+.sc-g-melon .ml{transform-origin:50% 0;animation:scMunch .45s ease-in-out infinite alternate}
+@keyframes scMunch{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-3px) rotate(4deg)}}
+.sc-g-melon .head{animation:scChew .45s ease-in-out infinite alternate}
+@keyframes scChew{from{transform:none}to{transform:translateY(2px) scale(1.01,.99)}}
+
+.sc-g-roll .sc-body{animation:scRoll var(--d) ease-in-out both}
+@keyframes scRoll{0%{transform:none}10%{transform:translateY(3%) scale(1.05,.93)}46%{transform:translateY(-12%) rotate(360deg)}54%{transform:translateY(0) rotate(360deg) scale(1.08,.9)}62%{transform:rotate(360deg) scale(.96,1.05)}70%,100%{transform:rotate(360deg)}}
+.sc-g-roll .st{opacity:0;animation:scStar var(--d) ease-out both}
+
+.sc-g-babies .bp{animation:scPop .55s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes scPop{from{transform:translateY(70px)}to{transform:none}}
+.sc-g-babies .bj{transform-origin:50% 100%;animation:scCheer .34s ease-in-out infinite alternate}
+@keyframes scCheer{from{transform:none}to{transform:translateY(-9px) scale(.96,1.05)}}
+
+.sc-g-thumb .th{opacity:0;transform-origin:50% 100%;animation:scThumb var(--d) ease-out both}
+@keyframes scThumb{0%{opacity:0;transform:translateY(70px) rotate(30deg)}18%{opacity:1;transform:translateY(-6px) rotate(-8deg)}26%{transform:none}44%{transform:scale(1.15) rotate(-6deg)}52%{transform:none}66%{transform:scale(1.15) rotate(-6deg)}74%{transform:none}92%{opacity:1;transform:none}100%{opacity:0;transform:translateY(20px)}}
+
+.sc-g-dance .sc-body{transform-origin:50% 100%;animation:scDance .6s ease-in-out infinite alternate}
+@keyframes scDance{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-7%) rotate(5deg)}}
+.sc-g-dance .arm{transform-origin:70% 100%;animation:scArm .3s ease-in-out infinite alternate}
+.sc-g-dance .ar{transform-origin:30% 100%;animation-delay:.3s}
+@keyframes scArm{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+
+.sc-g-booty .torso{transform-box:fill-box;transform-origin:50% 0;animation:scBooty .32s ease-in-out infinite alternate}
+@keyframes scBooty{from{transform:rotate(-5deg) translateX(-3px)}to{transform:rotate(5deg) translateX(3px)}}
+.sc-g-booty .head{animation:scSway .64s ease-in-out infinite alternate}
+@keyframes scSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.sc-g-booty .tail{transform-origin:0 50%;animation:scTail .16s linear infinite alternate}
+
+.sc-g-goal .sc-body{transform-origin:50% 100%;animation:scKick var(--d) ease-in-out both}
+@keyframes scKick{0%,18%{transform:none}30%{transform:rotate(-6deg) translateX(-3%)}36%{transform:rotate(6deg) translateX(3%)}46%{transform:none}62%{transform:translateY(-12%)}70%{transform:none}78%{transform:translateY(-8%)}86%,100%{transform:none}}
+.sc-g-goal .ball{animation:scBall var(--d) linear both}
+@keyframes scBall{0%,35%{transform:none}45%{transform:translate(42px,-46px) rotate(300deg)}55%{transform:translate(86px,-24px) rotate(520deg)}60%{transform:translate(92px,-20px) rotate(560deg)}72%,100%{transform:translate(90px,0) rotate(640deg)}}
+.sc-g-goal .net{animation:scNet var(--d) ease-out both}
+@keyframes scNet{0%,54%{transform:none}60%{transform:translateX(5px) scale(1.04,1)}72%,100%{transform:none}}
+.sc-g-goal .gs{opacity:0;animation:scStar var(--d) ease-out both}
+
+.sc-g-hoop .sc-body{transform-origin:50% 100%;animation:scHop var(--d) ease-in-out both}
+@keyframes scHop{0%,22%{transform:none}28%{transform:scale(1.06,.92)}36%{transform:translateY(-8%)}46%,76%{transform:none}84%{transform:translateY(-8%)}92%,100%{transform:none}}
+.sc-g-hoop .bb2{animation:scShot var(--d) ease-in-out both}
+@keyframes scShot{0%,20%{transform:none}30%{transform:translate(0,-34px)}48%{transform:translate(46px,-196px)}62%{transform:translate(70px,-160px)}70%{transform:translate(70px,-130px)}84%{opacity:1;transform:translate(70px,42px)}92%,100%{opacity:0;transform:translate(70px,42px)}}
+.sc-g-hoop .hp{animation:scHold var(--d) ease-in-out both}
+@keyframes scHold{0%,20%{transform:none}30%{transform:translateY(-34px)}36%{transform:translateY(-44px)}52%,100%{transform:none}}
+.sc-g-hoop .net{transform-origin:50% 0;animation:scSwish var(--d) ease-out both}
+@keyframes scSwish{0%,63%{transform:none}68%{transform:scaleY(1.25)}76%,100%{transform:none}}
+
+.sc-g-yoga .aura{animation:scAura 1.3s ease-in-out infinite alternate}
+@keyframes scAura{from{transform:scale(.9);opacity:.7}to{transform:scale(1.05);opacity:1}}
+.sc-g-yoga .sc-body{animation:scFloat 1.3s ease-in-out infinite alternate}
+@keyframes scFloat{from{transform:none}to{transform:translateY(-2%)}}
+
+/* mistakes: gentle, never mocking */
+.sc-b-tilt .head{animation:scTilt var(--d) ease-in-out both}
+@keyframes scTilt{0%{transform:none}18%,80%{transform:rotate(-14deg)}100%{transform:none}}
+.sc-b-tilt .qm{opacity:0;animation:scQ var(--d) ease-out both}
+@keyframes scQ{0%,12%{opacity:0;transform:scale(0)}22%{opacity:1;transform:scale(1.25) rotate(-10deg)}30%{transform:scale(1)}50%{transform:translateY(-4px) rotate(6deg)}70%{transform:translateY(0) rotate(-4deg)}84%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+
+.sc-b-scratch .pin,.sc-b-chin .pin{opacity:0;animation:scPawIn var(--d) ease-out both}
+.sc-b-scratch .scr{animation:scScr .16s ease-in-out .4s 12 alternate}
+@keyframes scScr{from{transform:translateY(-4px)}to{transform:translateY(4px)}}
+.sc-b-scratch .head{animation:scTiltS var(--d) ease-in-out both}
+@keyframes scTiltS{0%{transform:none}18%,82%{transform:rotate(-6deg)}100%{transform:none}}
+
+.sc-b-yzroll .yr{animation:scYr var(--d) ease-in-out both}
+@keyframes scYr{0%{transform:none}8%{transform:rotate(-12deg)}14%{transform:translate(16px,-6px) rotate(40deg)}24%{transform:translate(52px,40px) rotate(160deg)}38%{transform:translate(100px,167px) rotate(420deg)}46%,66%{transform:translate(110px,167px) rotate(470deg)}76%{transform:translate(36px,-30px) rotate(360deg)}84%{transform:translate(36px,0) rotate(360deg)}100%{transform:rotate(360deg)}}
+.sc-b-yzroll .sc-body{animation:scFollow var(--d) ease-in-out both}
+@keyframes scFollow{0%,40%{transform:none}66%,84%{transform:translateX(18%)}100%{transform:none}}
+
+.sc-b-reading .rg{opacity:0;animation:scRg var(--d) ease-out both}
+@keyframes scRg{0%{opacity:0;transform:translateY(-80px)}10%{opacity:1}28%{transform:none}34%{transform:translateY(-4px)}40%,100%{opacity:1;transform:none}}
+.sc-b-reading .head{animation:scLean var(--d) ease-in-out both}
+@keyframes scLean{0%,38%{transform:none}54%,86%{transform:translateY(6px) scale(1.08)}100%{transform:none}}
+
+.sc-b-sink .sc-body{animation:scSink var(--d) ease-in-out both}
+@keyframes scSink{0%{transform:none}36%,60%{transform:translateY(25%)}84%{transform:translateY(-2%)}92%,100%{transform:none}}
+
+.sc-b-cloud .cl{opacity:0;animation:scCloud var(--d) ease-in-out both}
+@keyframes scCloud{0%{opacity:0;transform:translateX(-190px)}8%{opacity:1}24%,60%{transform:none}80%{opacity:1;transform:translateX(210px)}86%,100%{opacity:0;transform:translateX(210px)}}
+.sc-b-cloud .drops{opacity:0;animation:scDrops var(--d) linear both}
+@keyframes scDrops{0%,22%{opacity:0}27%,58%{opacity:1}63%,100%{opacity:0}}
+.sc-b-cloud .dp{animation:scDrip .5s linear infinite}
+@keyframes scDrip{from{transform:translateY(0);opacity:1}to{transform:translateY(40px);opacity:0}}
+.sc-b-cloud .sun{opacity:0;animation:scSun var(--d) ease-out both}
+@keyframes scSun{0%,68%{opacity:0;transform:scale(0)}80%{opacity:1;transform:scale(1.25)}88%,100%{opacity:1;transform:scale(1)}}
+.sc-b-cloud .ray{animation:scSpin 4s linear infinite}
+@keyframes scSpin{to{transform:rotate(360deg)}}
+
+.sc-b-shrug .sl,.sc-b-shrug .sr{opacity:0;animation:scShrugP var(--d) ease-out both}
+@keyframes scShrugP{0%{opacity:0;transform:translateY(50px)}16%{opacity:1;transform:translateY(-6px)}22%,48%{opacity:1;transform:none}56%,100%{opacity:0;transform:translateY(50px)}}
+.sc-b-shrug .tu{opacity:0;transform-origin:50% 100%;animation:scTu var(--d) ease-out both}
+@keyframes scTu{0%,54%{opacity:0;transform:translateY(40px) rotate(20deg)}66%{opacity:1;transform:translateY(-6px) rotate(-8deg)}72%{transform:none}84%{transform:scale(1.12)}92%,100%{opacity:1;transform:none}}
+.sc-b-shrug .sc-body{animation:scShrug var(--d) ease-in-out both}
+@keyframes scShrug{0%,8%{transform:none}18%,46%{transform:translateY(-3%)}56%,100%{transform:none}}
+.sc-b-shrug .head{animation:scShrugH var(--d) ease-in-out both}
+@keyframes scShrugH{0%,10%{transform:none}20%,46%{transform:rotate(8deg)}56%,100%{transform:none}}
+
+.sc-b-notebook .nb{opacity:0;animation:scNb var(--d) ease-out both}
+@keyframes scNb{0%{opacity:0;transform:translateY(30px) scale(.6)}14%{opacity:1;transform:none}90%{opacity:1;transform:none}100%{opacity:0;transform:translateY(20px)}}
+.sc-b-notebook .ink{stroke-dasharray:100;stroke-dashoffset:100;animation:scInk var(--d) linear both}
+@keyframes scInk{0%,20%{stroke-dashoffset:100}80%,100%{stroke-dashoffset:0}}
+.sc-b-notebook .pc{animation:scPen var(--d) linear both}
+@keyframes scPen{0%,20%{transform:none}28%{transform:translate(8px,-2px)}36%{transform:translate(15px,0)}44%{transform:translate(23px,-2px)}54%{transform:translate(30px,0)}57%{transform:translate(0,8px)}64%{transform:translate(8px,6px)}72%{transform:translate(16px,8px)}80%,100%{transform:translate(24px,8px)}}
+.sc-b-notebook .head{animation:scLook var(--d) ease-in-out both}
+@keyframes scLook{0%{transform:none}16%,88%{transform:translateY(4px)}100%{transform:none}}
+
+.sc-b-birdno .bdn{opacity:0;animation:scHop2 var(--d) ease-out both}
+@keyframes scHop2{0%{opacity:0;transform:translate(40px,-60px)}14%{opacity:1;transform:translate(0,-6px)}20%,100%{opacity:1;transform:none}}
+.sc-b-birdno .bw{transform-origin:30% 40%;animation:scFlap .14s linear 4 alternate}
+.sc-b-birdno .bh{transform-origin:20% 100%;animation:scNo .2s ease-in-out .8s 8 alternate}
+@keyframes scNo{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+
+.sc-b-puff .ck{opacity:0;animation:scCheek var(--d) ease-in-out both}
+@keyframes scCheek{0%,12%{opacity:0;transform:scale(.4)}34%,58%{opacity:1;transform:scale(1)}70%,100%{opacity:0;transform:scale(.4)}}
+.sc-b-puff .sc-body{transform-origin:50% 100%;animation:scBreath var(--d) ease-in-out both}
+@keyframes scBreath{0%,10%{transform:none}36%,58%{transform:scale(1.05,1.04)}72%{transform:scale(.98)}84%,100%{transform:none}}
+.sc-b-puff .air{opacity:0;animation:scAir var(--d) ease-out both}
+@keyframes scAir{0%,60%{opacity:0;transform:none}66%{opacity:1}90%,100%{opacity:0;transform:translateX(36px)}}
+
+.sc-b-facepalm .fp{opacity:0;animation:scPalm var(--d) ease-in-out both}
+@keyframes scPalm{0%{opacity:0;transform:translateY(120px)}8%{opacity:1}26%,66%{opacity:1;transform:none}84%{opacity:1;transform:translateY(130px)}90%,100%{opacity:0;transform:translateY(130px)}}
+.sc-b-facepalm .head{animation:scDroop var(--d) ease-in-out both}
+@keyframes scDroop{0%,20%{transform:none}30%,64%{transform:translateY(4px)}76%,100%{transform:none}}
+
+.sc-b-chin .scx{animation:scScx .18s ease-in-out .4s 11 alternate}
+@keyframes scScx{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
+.sc-b-chin .dot{opacity:0;animation:scDot var(--d) ease-out both}
+@keyframes scDot{0%{opacity:0;transform:scale(0)}10%{opacity:1;transform:scale(1.2)}16%,80%{opacity:1;transform:none}100%{opacity:0}}
+
+.sc-b-browsno .head{animation:scShakeNo var(--d) ease-in-out both}
+@keyframes scShakeNo{0%,14%{transform:none}24%{transform:translateX(-5px) rotate(-8deg)}36%{transform:translateX(5px) rotate(8deg)}48%{transform:translateX(-5px) rotate(-8deg)}60%{transform:translateX(5px) rotate(8deg)}72%{transform:translateX(-2px) rotate(-3deg)}82%,100%{transform:none}}
+
 @media (max-height:640px){
   .hero-capy{width:110px;height:126px}
   .logo{font-size:38px}
@@ -997,6 +1182,10 @@ const SFX = {
   tick() { tone(1250, 0, 0.04, 'square', 0.035); },
   squeak() { tone(820, 0, 0.09, 'sine', 0.16, 1350); tone(1000, 0.11, 0.1, 'sine', 0.13, 1600); tone(900, 0.24, 0.08, 'sine', 0.1, 1300); },
   streak() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, i * 0.07, 0.12, 'square', 0.05)); },
+  chirp() { tone(2300, 0, 0.06, 'sine', 0.07, 2900); tone(2500, 0.09, 0.06, 'sine', 0.07, 3100); tone(2300, 0.2, 0.08, 'sine', 0.06, 2800); },
+  pop() { tone(500, 0, 0.06, 'sine', 0.12, 1100); },
+  boing() { tone(260, 0, 0.28, 'triangle', 0.14, 620); },
+  kick() { tone(150, 0, 0.1, 'sine', 0.3, 70); },
   win() { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, 0.25, 'triangle', 0.18)); tone(1319, 0.5, 0.45, 'triangle', 0.15); },
   lose() { [392, 349, 311, 262].forEach((f, i) => tone(f, i * 0.2, 0.32, 'triangle', 0.14)); }
 };
@@ -1015,11 +1204,13 @@ function orangeSVG(cx, cy, r, cls = '') {
   <path d="M${cx + 1} ${cy - r} q${r * .55} ${-r * .6} ${r * 1.0} ${-r * .15} q${-r * .5} ${r * .4} ${-r * 1.0} ${r * .15}z" fill="#6BBF3A"/></g>`;
 }
 let capyId = 0;
-function capy({ mood = 'normal', acc = [], water = false } = {}) {
+function capy({ mood = 'normal', acc = [], water = false, onHead = '', over = '', under = '' } = {}) {
   const C = { body: '#A86C42', head: '#B97F52', muz: '#D3A377', ear: '#8A5532', earIn: '#6A3C22', nose: '#4E2D1A', ink: '#2A1A10' };
   const has = a => acc.includes(a);
   const sw = `stroke="${C.ink}" stroke-width="4" stroke-linecap="round" fill="none"`;
-  const dots = (r = 6) => `<g class="eyes"><circle cx="77" cy="80" r="${r}" fill="${C.ink}"/><circle cx="123" cy="80" r="${r}" fill="${C.ink}"/><circle cx="79.5" cy="77.5" r="${r * .34}" fill="#fff"/><circle cx="125.5" cy="77.5" r="${r * .34}" fill="#fff"/></g>`;
+  const dots = (r = 6, dx = 0, dy = 0) => `<g class="eyes"><circle cx="${77 + dx}" cy="${80 + dy}" r="${r}" fill="${C.ink}"/><circle cx="${123 + dx}" cy="${80 + dy}" r="${r}" fill="${C.ink}"/><circle cx="${79.5 + dx}" cy="${77.5 + dy}" r="${r * .34}" fill="#fff"/><circle cx="${125.5 + dx}" cy="${77.5 + dy}" r="${r * .34}" fill="#fff"/></g>`;
+  const closed = `<path d="M69 82 q8 -10 16 0 M115 82 q8 -10 16 0" ${sw}/>`;
+  const smile = `<path d="M100 110 v3 M89 114 q11 10 22 0" stroke="${C.nose}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
   const omega = `<path d="M100 110 v3 M90 113 q5 6 10 0 q5 6 10 0" stroke="${C.nose}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
   let eyes = dots(), mouth = omega, extra = '';
   switch (mood) {
@@ -1043,6 +1234,20 @@ function capy({ mood = 'normal', acc = [], water = false } = {}) {
     case 'wow':
       eyes = dots(7.5);
       mouth = `<ellipse cx="100" cy="120" rx="5.5" ry="7" fill="#7A3B2A"/>`;
+      break;
+    case 'calm': // eyes closed, soft smile
+      eyes = closed; mouth = smile;
+      break;
+    case 'brows': // eyebrows up
+      eyes = dots(6.5) + `<path d="M64 62 q12 -10 24 -3 M112 59 q12 -7 24 3" stroke="${C.ink}" stroke-width="3.5" stroke-linecap="round" fill="none"/>`;
+      mouth = `<path d="M100 110 v3 M93 118 h14" stroke="${C.nose}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+      break;
+    case 'think': // looking up, thinking
+      eyes = dots(6, 3, -4) + `<path d="M114 64 q10 -7 20 -1" stroke="${C.ink}" stroke-width="3.5" stroke-linecap="round" fill="none"/>`;
+      mouth = `<path d="M100 110 v3 M92 119 q8 2 16 -3" stroke="${C.nose}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+      break;
+    case 'down': // looking down at something
+      eyes = dots(6, 0, 4);
       break;
   }
   const glasses = has('glasses') ? `<g>
@@ -1070,13 +1275,16 @@ function capy({ mood = 'normal', acc = [], water = false } = {}) {
     <path d="M22 128 q-6 -9 0 -18 q6 -9 0 -18"/><path d="M180 132 q-6 -9 0 -18 q6 -9 0 -18"/><path d="M160 126 q-5 -8 0 -16 q5 -8 0 -16"/></g>` : '';
   return `<svg viewBox="0 -22 200 232" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     ${steam}
-    <g class="ear-l"><circle cx="63" cy="49" r="12" fill="${C.ear}"/><circle cx="63" cy="50" r="5.5" fill="${C.earIn}"/></g>
-    <g class="ear-r"><circle cx="137" cy="49" r="12" fill="${C.ear}"/><circle cx="137" cy="50" r="5.5" fill="${C.earIn}"/></g>
+    <g class="torso">${under}
     <rect x="30" y="96" width="140" height="104" rx="50" fill="${C.body}"/>
     <ellipse cx="100" cy="172" rx="42" ry="22" fill="#C38D5E" opacity=".55"/>
     <path d="M44 150 q6 -4 11 0 M146 162 q6 -4 11 0 M52 172 q6 -4 11 0" stroke="${C.ear}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>
     ${water ? '' : `<ellipse cx="72" cy="199" rx="17" ry="9" fill="${C.ear}"/><ellipse cx="128" cy="199" rx="17" ry="9" fill="${C.ear}"/>
       <path d="M64 201 v-4 M72 202 v-5 M80 201 v-4 M120 201 v-4 M128 202 v-5 M136 201 v-4" stroke="${C.earIn}" stroke-width="2" stroke-linecap="round"/>`}
+    </g>
+    <g class="head">
+    <g class="ear-l"><circle cx="63" cy="49" r="12" fill="${C.ear}"/><circle cx="63" cy="50" r="5.5" fill="${C.earIn}"/></g>
+    <g class="ear-r"><circle cx="137" cy="49" r="12" fill="${C.ear}"/><circle cx="137" cy="50" r="5.5" fill="${C.earIn}"/></g>
     <path d="M58 52 Q100 22 142 52 Q160 70 158 104 Q155 138 100 140 Q45 138 42 104 Q40 70 58 52 Z" fill="${C.head}"/>
     <path d="M93 41 q3 -8 7 -1 q3 -8 7 1" stroke="${C.ear}" stroke-width="3" fill="none" stroke-linecap="round"/>
     <ellipse cx="100" cy="109" rx="35" ry="22" fill="${C.muz}"/>
@@ -1084,7 +1292,8 @@ function capy({ mood = 'normal', acc = [], water = false } = {}) {
     <ellipse cx="94" cy="100" rx="5" ry="2" fill="#fff" opacity=".25"/>
     <ellipse cx="62" cy="103" rx="9" ry="5.5" fill="#F4978E" opacity=".6"/>
     <ellipse cx="138" cy="103" rx="9" ry="5.5" fill="#F4978E" opacity=".6"/>
-    ${mouth}${eyes}${glasses}${top}${extra}${water1}
+    ${mouth}${eyes}${glasses}${top}${extra}${onHead}
+    </g>${water1}${over}
   </svg>`;
 }
 /* restart a CSS animation on an element */
@@ -1093,6 +1302,211 @@ function anim(el, cls) {
   el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
   const h = e => { if (e.target !== el) return; el.classList.remove(cls); el.removeEventListener('animationend', h); };
   el.addEventListener('animationend', h);
+}
+
+/* =====================================================================
+   CAPYBARA SCENES: short animations after a streak (3, 5, 7 in a row),
+   at the end of a game, and after a mistake (always gentle, never mocking).
+   A scene replaces the capybara for SCENE_MS and then the normal drawing
+   comes back. Layers: back (behind) · capybara (+ props on the head / body) · front.
+   ===================================================================== */
+const SCENE_MS = 2600;
+const PAWC = '#8A5532', TOEC = '#6A3C22', ARMC = '#A86C42';
+const at = (x, y, inner, extra = '') => `<g transform="translate(${x} ${y})${extra}">${inner}</g>`;
+const paw = (cls = '', s = 1) => `<g class="${cls}"><ellipse rx="${13 * s}" ry="${11 * s}" fill="${PAWC}"/><path d="M${-6 * s} ${-6 * s} v${4 * s} M0 ${-8 * s} v${4 * s} M${6 * s} ${-6 * s} v${4 * s}" stroke="${TOEC}" stroke-width="${2.2 * s}" stroke-linecap="round"/></g>`;
+const thumbUp = (cls = '') => `<g class="${cls}"><rect x="-13" y="-9" width="26" height="22" rx="10" fill="${PAWC}"/><rect x="-6" y="-29" width="11" height="24" rx="5.5" fill="${PAWC}"/><path d="M-13 -1 h12 M-13 5 h12" stroke="${TOEC}" stroke-width="2" stroke-linecap="round"/></g>`;
+const birdSVG = (cls = '') => `<g class="${cls}">
+  <path d="M-12 2 l-10 -5 l2 10z" fill="#3B8FD0"/>
+  <ellipse rx="13" ry="10" fill="#5BB7F0"/><ellipse cx="2" cy="3" rx="8" ry="6" fill="#CFEFFF"/>
+  <path class="bw fb" d="M-7 -3 q9 -3 13 5 q-10 3 -13 -5z" fill="#3B8FD0"/>
+  <g class="bh fb"><circle cx="9" cy="-9" r="8" fill="#5BB7F0"/><circle cx="12" cy="-11" r="2" fill="#2A1A10"/><path d="M16 -10 l7 2.5 l-7 2.5z" fill="#FFB13D"/></g>
+  <path d="M-3 9 v5 M3 9 v5" stroke="#E08A00" stroke-width="2" stroke-linecap="round"/></g>`;
+const starPath = r => 'M' + Array.from({ length: 10 }, (_, i) => {
+  const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r;
+  return (Math.cos(a) * rr).toFixed(1) + ' ' + (Math.sin(a) * rr).toFixed(1);
+}).join(' L') + 'Z';
+const starSVG = (cls = '', r = 14) => `<path class="${cls}" d="${starPath(r)}" fill="#FFC83D" stroke="#E29B00" stroke-width="2" stroke-linejoin="round"/>`;
+const sym = (x, y, ch, cls, size = 24, fill = '#7C5CFF', delay = 0) =>
+  `<text class="${cls} fb" x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" style="animation-delay:${delay}s">${ch}</text>`;
+const notes = () => sym(28, 70, '♪', 'note', 28, '#7C5CFF', .1) + sym(174, 50, '♫', 'note', 28, '#22A6B3', .6) + sym(40, 20, '♪', 'note', 24, '#EF5148', 1.1) + sym(166, 4, '♪', 'note', 24, '#2DB86A', 1.6);
+const waterFront = id => `<defs><clipPath id="${id}"><rect x="-8" y="120" width="216" height="90" rx="22"/></clipPath></defs>
+  <g clip-path="url(#${id})"><g class="wave">
+    <path d="M-50 150 Q-25 140 0 150 T50 150 T100 150 T150 150 T200 150 T250 150 V215 H-50 Z" fill="#5CC8D7" opacity=".96"/>
+    <path d="M-50 150 Q-25 140 0 150 T50 150 T100 150 T150 150 T200 150 T250 150" stroke="#B5EEF3" stroke-width="4" fill="none"/>
+    <path d="M-50 185 Q-25 180 0 185 T50 185 T100 185 T150 185 T200 185 T250 185" stroke="#8FE0E8" stroke-width="3" fill="none" opacity=".7"/>
+  </g></g>`;
+const bubbles = (xs, y, delay) => xs.map((x, i) => `<circle class="bb fb" cx="${x}" cy="${y}" r="5" style="animation-delay:${(delay + i * .27).toFixed(2)}s"/>`).join('');
+const steamSVG = `<g class="steam" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none">
+  <path d="M22 128 q-6 -9 0 -18 q6 -9 0 -18"/><path d="M180 132 q-6 -9 0 -18 q6 -9 0 -18"/><path d="M160 126 q-5 -8 0 -16 q5 -8 0 -16"/></g>`;
+const tailSVG = `<g class="tail fb"><ellipse cx="7" cy="0" rx="10" ry="6.5" fill="${PAWC}"/></g>`;
+const miniCapy = () => `<ellipse cx="0" cy="8" rx="17" ry="14" fill="#A86C42"/>
+  <circle cx="-8" cy="-12" r="4" fill="${PAWC}"/><circle cx="8" cy="-12" r="4" fill="${PAWC}"/>
+  <ellipse cx="0" cy="-3" rx="13" ry="11" fill="#B97F52"/><ellipse cx="0" cy="2" rx="8" ry="5" fill="#D3A377"/>
+  <rect x="-4" y="-2" width="8" height="4" rx="2" fill="#4E2D1A"/>
+  <path d="M-8 -6 q2.5 -3 5 0 M3 -6 q2.5 -3 5 0" stroke="#2A1A10" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <ellipse cx="0" cy="6" rx="2.2" ry="2.6" fill="#7A3B2A"/>
+  <ellipse cx="-16" cy="-15" rx="4.5" ry="6.5" fill="${PAWC}" transform="rotate(-25 -16 -15)"/><ellipse cx="16" cy="-15" rx="4.5" ry="6.5" fill="${PAWC}" transform="rotate(25 16 -15)"/>`;
+const puffSVG = '<circle cx="-8" cy="0" r="7" fill="#E9DCC8"/><circle cx="2" cy="-4" r="9" fill="#E9DCC8"/><circle cx="11" cy="1" r="6" fill="#E9DCC8"/>';
+
+const SCENES = {
+  good: {
+    // 1. jumps up and lands with a dust puff
+    jump: () => ({ mood: 'happy', acc: ['orange'], sfx: [['boing', 250]],
+      front: at(56, 206, `<g class="dust fb" style="--dx:-14px">${puffSVG}</g>`) + at(144, 206, `<g class="dust fb" style="--dx:14px">${puffSVG}</g>`) }),
+    // 2. a yuzu falls on its head, it smiles with its eyes closed
+    yuzu: () => ({ mood: 'calm', acc: [], sfx: [['boing', 900]],
+      onHead: `<g class="yz fb">${orangeSVG(100, 25, 16)}</g>`,
+      front: sym(50, 20, '✦', 'tw', 22, '#FFB13D', 1.0) + sym(152, 6, '✦', 'tw', 18, '#FFB13D', 1.2) }),
+    // 3. slips into a hot spring, bubbles pop
+    spring: id => ({ mood: 'calm', acc: ['orange'], clip: true, sfx: [['pop', 1100], ['pop', 1450], ['pop', 1800], ['pop', 2150]],
+      back: steamSVG, front: waterFront(id) + bubbles([46, 78, 124, 156, 100], 146, .9) }),
+    // 4. happy wiggle dance, tail twitching
+    wiggle: () => ({ mood: 'happy', acc: ['orange'], under: at(162, 176, tailSVG), front: notes() }),
+    // 5. a small bird lands on its head and chirps
+    bird: () => ({ mood: 'calm', acc: [], sfx: [['chirp', 1250], ['chirp', 1850]],
+      onHead: at(114, 26, `<g class="bfly fb">${birdSVG()}</g>`),
+      front: sym(148, 0, '♪', 'note', 22, '#3B8FD0', 1.2) + sym(166, -14, '♫', 'note', 22, '#3B8FD0', 1.7) }),
+    // 6. throws confetti from its paws
+    toss: () => {
+      const bits = side => Array.from({ length: 10 }, (_, i) => {
+        const a = (side < 0 ? -150 : -30) + (Math.random() * 70 - 35) - side * 20, d = 40 + Math.random() * 45;
+        const tx = Math.cos(a * Math.PI / 180) * d, ty = Math.sin(a * Math.PI / 180) * d;
+        return `<rect class="cf fb" x="-3" y="-5" width="6" height="10" rx="2" fill="${COLORS[(i + (side > 0 ? 3 : 0)) % COLORS.length]}" style="--tx:${tx.toFixed(0)}px;--ty:${ty.toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg"/>`;
+      }).join('');
+      return { mood: 'happy', acc: ['orange'], fx: [[() => confetti(36), 850]], sfx: [['pop', 850]],
+        front: at(46, 160, `<g class="pl fb">${paw()}</g>`) + at(154, 160, `<g class="pr fb">${paw()}</g>`)
+          + at(46, 92, bits(-1)) + at(154, 92, bits(1)) };
+    },
+    // 7. a slow, proud nod and tiny sunglasses
+    shades: () => ({ mood: 'happy', acc: ['orange'],
+      onHead: `<g class="sg fb"><path d="M62 76 l-15 -5 M138 76 l15 -5" stroke="#1E1B2E" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="61" y="68" width="32" height="22" rx="9" fill="#1E1B2E"/><rect x="107" y="68" width="32" height="22" rx="9" fill="#1E1B2E"/>
+        <path d="M93 76 q7 -4 14 0" stroke="#1E1B2E" stroke-width="4" fill="none"/>
+        <path class="gl fb" d="M66 73 l12 0 M112 73 l12 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>`,
+      front: sym(156, 62, '✦', 'tw', 22, '#FFC83D', 2.0) }),
+    // 8. munches a watermelon slice, hearts float up
+    melon: () => ({ mood: 'calm', acc: [],
+      onHead: at(100, 124, `<g class="ml fb"><path d="M-24 -2 A24 24 0 0 0 24 -2 Z" fill="#FF5E6C"/>
+          <path d="M-24 -2 A24 24 0 0 0 24 -2" stroke="#3FA34D" stroke-width="5" fill="none"/>
+          <path d="M-20 1 A20 20 0 0 0 20 1" stroke="#C9F2B0" stroke-width="2" fill="none"/>
+          <ellipse cx="-10" cy="6" rx="1.6" ry="2.6" fill="#2A1A10"/><ellipse cx="0" cy="10" rx="1.6" ry="2.6" fill="#2A1A10"/><ellipse cx="10" cy="6" rx="1.6" ry="2.6" fill="#2A1A10"/></g>`)
+        + at(74, 134, paw('', .8)) + at(126, 134, paw('', .8)),
+      front: sym(154, 46, '♥', 'heart', 26, '#FF6B8A', .4) + sym(44, 54, '♥', 'heart', 22, '#FF6B8A', 1.0) + sym(164, 10, '♥', 'heart', 20, '#FF6B8A', 1.6) }),
+    // 9. rolls over once and pops back up with a star
+    roll: () => ({ mood: 'happy', acc: ['orange'], sfx: [['boing', 1350], ['streak', 1500]],
+      front: at(100, -24, starSVG('st fb', 15)) + sym(58, 2, '✦', 'tw', 18, '#FFB13D', 1.7) + sym(146, -2, '✦', 'tw', 20, '#FFB13D', 1.9) }),
+    // 10. baby capybaras pop out from behind and cheer
+    babies: () => ({ mood: 'happy', acc: ['orange'], clip: true, sfx: [['squeak', 250], ['squeak', 650]],
+      back: at(12, 186, `<g class="bp fb" style="animation-delay:.15s"><g class="bj fb" style="animation-delay:.7s">${miniCapy()}</g></g>`, ' scale(1.15)')
+        + at(188, 186, `<g class="bp fb" style="animation-delay:.4s"><g class="bj fb" style="animation-delay:.95s">${miniCapy()}</g></g>`, ' scale(1.15)')
+        + at(-24, 192, `<g class="bp fb" style="animation-delay:.65s"><g class="bj fb" style="animation-delay:1.15s">${miniCapy()}</g></g>`, ' scale(.9)'),
+      front: sym(-6, 140, '✦', 'tw', 18, '#FFB13D', .9) + sym(206, 136, '✦', 'tw', 18, '#FFB13D', 1.2) }),
+    // 11. thumbs up
+    thumb: () => ({ mood: 'happy', acc: ['orange'], sfx: [['ok', 500]],
+      front: at(164, 132, `<g class="th fb">${thumbUp()}</g>`) + sym(186, 88, '✦', 'tw', 22, '#FFC83D', .8) + sym(140, 76, '✦', 'tw', 16, '#FFC83D', 1.1) }),
+    // 12. dances with paws in the air
+    dance: () => ({ mood: 'happy', acc: ['orange'],
+      under: `<g class="arm al fb"><path d="M50 128 Q30 104 32 76" stroke="${ARMC}" stroke-width="15" stroke-linecap="round" fill="none"/>${at(32, 70, paw())}</g>
+        <g class="arm ar fb"><path d="M150 128 Q170 104 168 76" stroke="${ARMC}" stroke-width="15" stroke-linecap="round" fill="none"/>${at(168, 70, paw())}</g>`,
+      front: notes() }),
+    // 13. dances shaking its bottom
+    booty: () => ({ mood: 'happy', acc: ['orange'], under: at(160, 184, tailSVG), front: notes() }),
+    // 14. scores a goal in football
+    goal: () => ({ mood: 'happy', acc: ['orange'], d: 3000, sfx: [['kick', 1100], ['streak', 1750]],
+      back: at(186, 156, `<g class="net fb"><path d="M4 4 H46 V50 M4 16 H46 M4 28 H46 M4 40 H46 M14 4 V50 M25 4 V50 M36 4 V50" stroke="#C9D3DC" stroke-width="1.6" fill="none"/></g>
+        <path d="M2 52 V2 H48 V52" stroke="#9AA5B1" stroke-width="7" fill="none" stroke-linejoin="round"/><path d="M2 52 V2 H48 V52" stroke="#fff" stroke-width="4" fill="none" stroke-linejoin="round"/>`),
+      front: at(118, 198, `<g class="ball fb"><circle r="9" fill="#fff" stroke="#2A1A10" stroke-width="2"/><path d="M0 -4 l4 3 -1.5 4.5 h-5 L-4 -1z" fill="#2A1A10"/></g>`)
+        + at(206, 140, starSVG('gs fb', 10)) + at(230, 150, starSVG('gs fb', 8)) }),
+    // 15. scores in basketball
+    hoop: () => ({ mood: 'happy', acc: [], d: 3000, sfx: [['ok', 1950], ['streak', 2100]],
+      back: `<path d="M193 14 V208" stroke="#9AA5B1" stroke-width="5"/><rect x="188" y="-34" width="10" height="50" rx="3" fill="#fff" stroke="#9AA5B1" stroke-width="2.5"/>
+        <path d="M154 -4 A16 4 0 0 1 186 -4" stroke="#E0453C" stroke-width="3" fill="none"/><path d="M186 -4 H190" stroke="#E0453C" stroke-width="3"/>`,
+      over: at(100, 150, `<g class="bb2 fb"><circle r="13" fill="#F28C28"/><path d="M-13 0 H13 M0 -13 V13 M-9 -9 Q0 0 -9 9 M9 -9 Q0 0 9 9" stroke="#7A3B12" stroke-width="1.6" fill="none"/></g>`)
+        + `<g class="hp fb">${at(82, 158, paw())}${at(118, 158, paw())}</g>`,
+      front: `<g class="net fb"><path d="M155 -3 L161 18 H179 L185 -3 M161 18 L170 -3 L179 18 M158 8 H182" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/>
+        <path d="M155 -3 L161 18 H179 L185 -3 M161 18 L170 -3 L179 18 M158 8 H182" stroke="#9AA5B1" stroke-width=".8" fill="none"/></g>
+        <path d="M154 -4 A16 4 0 0 0 186 -4" stroke="#E0453C" stroke-width="3.5" fill="none"/>` }),
+    // 16. sits still in yoga, smiling
+    yoga: id => ({ mood: 'calm', acc: [],
+      back: `<defs><radialGradient id="${id}"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>
+        <circle class="aura fb" cx="100" cy="112" r="104" fill="url(#${id})"/>`,
+      over: at(93, 150, paw('', .85), ' rotate(-62)') + at(107, 150, paw('', .85), ' rotate(62)'),
+      front: sym(36, 60, '✦', 'tw', 18, '#FFB13D', .3) + sym(170, 40, '✦', 'tw', 16, '#FFB13D', .9) + sym(150, 0, '✦', 'tw', 14, '#FFB13D', 1.5) }),
+  },
+  bad: {
+    // 1. tilts its head, a question mark above
+    tilt: () => ({ mood: 'normal', acc: ['orange'], front: sym(160, 32, '?', 'qm', 46, '#7C5CFF') }),
+    // 2. scratches its head
+    scratch: () => ({ mood: 'think', acc: [], onHead: at(146, 40, `<g class="pin fb"><g class="scr fb">${paw()}</g></g>`, ' rotate(-35)') }),
+    // 3. its yuzu rolls away and it calmly goes after it
+    yzroll: () => ({ mood: 'normal', acc: [], d: 3000, front: `<g class="yr fb">${orangeSVG(100, 25, 16)}</g>` }),
+    // 4. puts on reading glasses and leans toward the problem
+    reading: () => ({ mood: 'normal', acc: [],
+      onHead: `<g class="rg fb"><path d="M64 78 l-16 -6 M136 78 l16 -6" stroke="#6B4E9B" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="77" cy="80" r="14" fill="#fff" fill-opacity=".28" stroke="#6B4E9B" stroke-width="3"/><circle cx="123" cy="80" r="14" fill="#fff" fill-opacity=".28" stroke="#6B4E9B" stroke-width="3"/>
+        <path d="M91 78 q9 -5 18 0" stroke="#6B4E9B" stroke-width="3" fill="none"/></g>` }),
+    // 5. sinks until only its eyes show, then comes back up
+    sink: id => ({ mood: 'normal', acc: [], clip: true, sfx: [['pop', 1150], ['pop', 1450]],
+      front: waterFront(id) + bubbles([90, 112, 100], 146, 1.0) }),
+    // 6. a small rain cloud passes over, then the sun comes back
+    cloud: () => ({ mood: 'normal', acc: ['orange'], d: 3000,
+      front: at(100, -36, `<g class="cl fb"><g class="drops fb">${[-22, -10, 2, 14, 26].map((x, i) =>
+          `<path class="dp fb" d="M${x} 14 v8" stroke="#5BB7F0" stroke-width="3" stroke-linecap="round" style="animation-delay:${(i * .13).toFixed(2)}s"/>`).join('')}</g>
+          <ellipse cx="-18" cy="2" rx="20" ry="13" fill="#C9D6E2"/><ellipse cx="6" cy="-6" rx="22" ry="17" fill="#C9D6E2"/><ellipse cx="26" cy="3" rx="16" ry="12" fill="#C9D6E2"/>
+          <rect x="-36" y="2" width="76" height="13" rx="6.5" fill="#C9D6E2"/><ellipse cx="2" cy="-12" rx="12" ry="6" fill="#E4EBF2"/></g>`)
+        + at(160, -6, `<g class="sun fb"><g class="ray fb">${[0, 45, 90, 135, 180, 225, 270, 315].map(a =>
+          `<path d="M0 -17 v-7" stroke="#FFB13D" stroke-width="3.5" stroke-linecap="round" transform="rotate(${a})"/>`).join('')}</g><circle r="12" fill="#FFC83D"/></g>`) }),
+    // 7. shrugs, then a thumbs up: "try again"
+    shrug: () => ({ mood: 'normal', acc: ['orange'],
+      front: at(34, 130, `<g class="sl fb">${paw()}</g>`, ' rotate(-25)') + at(166, 130, `<g class="sr fb">${paw()}</g>`, ' rotate(25)')
+        + at(164, 128, `<g class="tu fb">${thumbUp()}</g>`) }),
+    // 8. opens a tiny notebook and writes something down
+    notebook: () => ({ mood: 'down', acc: [],
+      front: at(96, 170, `<g class="nb fb"><rect x="-27" y="-18" width="54" height="36" rx="4" fill="#fff" stroke="#7C5CFF" stroke-width="2.5"/>
+          ${[-18, -9, 0, 9, 18].map(x => `<circle cx="${x}" cy="-18" r="2.6" fill="#7C5CFF"/>`).join('')}
+          <path d="M-19 -6 h38 M-19 2 h38 M-19 10 h38" stroke="#CFE3F7" stroke-width="2"/>
+          <path class="ink" d="M-17 -8 q3 -4 6 0 t6 0 t6 0 t6 0 t6 0 M-17 0 q3 -4 6 0 t6 0 t6 0 t6 0" pathLength="100" stroke="#2A1A10" stroke-width="2" fill="none" stroke-linecap="round"/>
+          ${at(-17, -8, `<g class="pc fb"><path d="M0 0 l2 -7 l9 -18 l5 2.5 l-9 18 z" fill="#FFC83D"/><path d="M0 0 l2 -7 l5 2.5z" fill="#F4C89A"/>${at(15, -26, paw('', .7))}</g>`)}</g>`) }),
+    // 9. a bird on its head shakes its head "no", the capybara stays calm
+    birdno: () => ({ mood: 'calm', acc: [], sfx: [['chirp', 600]], onHead: at(114, 26, `<g class="bdn fb">${birdSVG()}</g>`) }),
+    // 10. a deep breath, cheeks puff out, then it relaxes
+    puff: () => ({ mood: 'normal', acc: ['orange'],
+      onHead: `<circle class="ck fb" cx="60" cy="106" r="15" fill="#C9935F"/><circle class="ck fb" cx="140" cy="106" r="15" fill="#C9935F"/>`,
+      front: at(124, 118, `<g class="air fb"><path d="M0 0 q6 -5 12 0 t12 0 M4 9 q6 -5 12 0 t12 0" stroke="#9ADFEA" stroke-width="3" fill="none" stroke-linecap="round"/></g>`) }),
+    // 11. facepalm
+    facepalm: () => ({ mood: 'normal', acc: ['orange'], clip: true,
+      onHead: `<g class="fp fb"><path d="M64 214 Q60 140 90 96" stroke="${ARMC}" stroke-width="18" stroke-linecap="round" fill="none"/>${at(100, 82, paw('', 2.3))}</g>` }),
+    // 12. scratches its chin, thinking
+    chin: () => ({ mood: 'think', acc: [],
+      onHead: at(100, 142, `<g class="pin fb"><g class="scx fb">${paw()}</g></g>`),
+      front: ['152 40 4', '166 22 6', '184 0 9'].map((v, i) => { const [x, y, r] = v.split(' ');
+        return `<circle class="dot fb" cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#CBB8A4" stroke-width="2" style="animation-delay:${(.4 + i * .3).toFixed(1)}s"/>`; }).join('') }),
+    // 13. eyebrows up, shakes its head "no"
+    browsno: () => ({ mood: 'brows', acc: [] }),
+  }
+};
+
+const sceneDeck = { good: [], bad: [] };
+let sceneLast = '', sceneN = 0;
+function nextScene(kind) { // every scene once before any repeats, never the same twice in a row
+  const d = sceneDeck[kind];
+  if (!d.length) { d.push(...shuffle(Object.keys(SCENES[kind]))); if (d[d.length - 1] === sceneLast) d.reverse(); }
+  return (sceneLast = d.pop());
+}
+// Play a scene in a .capy element; onEnd runs afterwards unless something else replaced it.
+// Returns the scene's length in ms.
+function playScene(host, kind, onEnd, name) {
+  name = name || nextScene(kind);
+  const id = 'sc' + (++sceneN), p = SCENES[kind][name](id + 'x'), d = p.d || SCENE_MS;
+  const layer = (cls, c) => c ? `<svg class="sc-l ${cls}" viewBox="0 -22 200 232" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${c}</svg>` : '';
+  host.innerHTML = `<div class="scene sc-${kind[0]}-${name}${p.clip ? ' sc-clip' : ''}" data-id="${id}" style="--d:${d}ms">
+    ${layer('sc-back', p.back)}<div class="sc-body">${capy({ mood: p.mood, acc: p.acc, onHead: p.onHead || '', over: p.over || '', under: p.under || '' })}</div>${layer('sc-front', p.front)}</div>`;
+  if (host.id === 'gCapy') capySig = '';
+  const alive = () => host.querySelector(`[data-id="${id}"]`);
+  (p.sfx || []).forEach(([n, ms]) => setTimeout(() => { if (alive()) sfx(n); }, ms));
+  (p.fx || []).forEach(([f, ms]) => setTimeout(() => { if (alive()) f(); }, ms));
+  setTimeout(() => { if (alive() && onEnd) onEnd(); }, d + 120);
+  return d;
 }
 
 /* =====================================================================
@@ -1150,7 +1564,7 @@ function plusOne(target) {
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
 const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
-const VERSION = '1.4.1'; // shown at the bottom of the start screen; raise it with every change
+const VERSION = '1.5.0'; // shown at the bottom of the start screen; raise it with every change
 const COUNT = 10; // exercises per game
 const TIMES = [0, 30, 45, 60, 75, 90, 105, 120, 135, 150]; // 0 = no limit
 
@@ -1473,7 +1887,7 @@ function later(fn, ms) { // ms = null → wait for the child to tap "Next"
 function press(k) {
   if (!G || cur !== 'game' || G.pm || G.mustSee) return;
   if (G.locked) { // during feedback, ✓ skips the wait
-    if (k === 'ok' && G.pending && performance.now() - G.pendAt > 450) G.pending();
+    if (k === 'ok' && G.pending && performance.now() - G.pendAt > (G.pendMs > 1000 ? 1500 : 450)) G.pending();
     return;
   }
   if (k === 'del') { G.input = G.input.slice(0, -1); sfx('tap'); }
@@ -1518,15 +1932,19 @@ function good() {
   $('#qCard').classList.add('right');
   setCapy('happy');
   const c = $('#gCapy');
-  anim(c, 'anim-jump'); sparks(c); plusOne($('#qCard'));
+  // 3, 5 and 7 in a row: a capybara scene (the clock is paused while G.locked)
+  const scene = G.streak === 3 || G.streak === 5 || G.streak === 7;
+  const wait = scene ? playScene(c, 'good', () => setCapy('happy')) : 800;
+  if (!scene) anim(c, 'anim-jump');
+  sparks(c); plusOne($('#qCard'));
   say(pick(t('cheers')), 'good');
   sfx('ok');
-  if (G.streak === 3 || G.streak === 6 || G.streak === 10 || (G.streak > 10 && G.streak % 5 === 0)) {
+  if (scene || G.streak === 10 || (G.streak > 10 && G.streak % 5 === 0)) {
     const s = $('#streak'); s.textContent = t('inARow', { n: G.streak });
     anim(s, 'show'); setTimeout(() => sfx('streak'), 180);
   }
   $('#gProg').style.width = ((G.i + 1) / G.count * 100) + '%';
-  later(() => { G.i++; nextQ(); }, 800);
+  later(() => { G.i++; nextQ(); }, wait);
 }
 const wrongEntry = (q, given) => ({ q: qText(q), a: q.ans, g: given, op: q.op, x: q.a, y: q.b });
 function bad(given) {
@@ -1537,7 +1955,7 @@ function bad(given) {
   card.classList.add('wrong'); anim(card, 'anim-shakex');
   if (given === null) { $('#ans').textContent = '⏰'; $('#ans').classList.remove('empty'); }
   $('#qFb').innerHTML = (given === null ? t('timeUp') + ' ' : '') + `${t('answer')} <b>${q.ans}</b>`;
-  setCapy('sad'); anim($('#gCapy'), 'anim-shake');
+  playScene($('#gCapy'), 'bad', () => setCapy('sad'));
   say(pick(t('oops')), 'bad');
   sfx('bad'); buzz(140);
   // lose an orange (life)
@@ -1861,7 +2279,7 @@ function retrySubmit() {
   const card = $('#qCard');
   card.classList.add('wrong'); anim(card, 'anim-shakex');
   if (last) $('#qFb').innerHTML = `${t('answer')} <b>${q.ans}</b>`;
-  setCapy('sad'); anim($('#gCapy'), 'anim-shake');
+  playScene($('#gCapy'), 'bad', () => setCapy('sad'));
   say(pick(t('oops')), 'bad'); sfx('bad'); buzz(140);
   $('#wpMsg').textContent = '🧐 ' + diagnose(q, G.input) + (last ? '' : ' · ' + t('triesLeft', { n: RETRIES - G.tries }));
   $('#nextBtn').textContent = last ? t('next') : t('tryAgain');
@@ -1899,7 +2317,7 @@ function mineSubmit() {
   const card = $('#qCard');
   card.classList.add('wrong'); anim(card, 'anim-shakex');
   if (last) $('#qFb').innerHTML = `${t('answer')} <b>${q.ans}</b>`;
-  setCapy('sad'); anim($('#gCapy'), 'anim-shake');
+  playScene($('#gCapy'), 'bad', () => setCapy('sad'));
   say(pick(t('oops')), 'bad'); sfx('bad'); buzz(140);
   $('#wpMsg').textContent = '🧐 ' + diagnose(q, G.input) + (last ? '' : ' · ' + t('triesLeft', { n: RETRIES - G.tries }));
   $('#nextBtn').textContent = last ? t('next') : t('tryAgain');
@@ -1955,14 +2373,10 @@ function endGame(e) {
 function renderResult(e) {
   const rc = $('#rCapy'), wrap = rc.parentElement;
   wrap.classList.remove('anim-dance', 'bob');
-  if (e.completed) {
-    const acc = e.stars === 3 ? ['crown', 'glasses'] : e.stars === 2 ? ['hat'] : ['orange'];
-    rc.innerHTML = capy({ mood: 'happy', acc });
-    wrap.classList.add('anim-dance');
-  } else {
-    rc.innerHTML = capy({ mood: 'sleep', acc: ['orange'], water: true });
-    wrap.classList.add('bob');
-  }
+  const acc = e.stars === 3 ? ['crown', 'glasses'] : e.stars === 2 ? ['hat'] : ['orange'];
+  const still = e.completed ? capy({ mood: 'happy', acc }) : capy({ mood: 'sleep', acc: ['orange'], water: true });
+  // end of the game: a "right" scene, or a gentle "mistake" scene if the game was lost; then the usual capybara
+  playScene(rc, e.completed ? 'good' : 'bad', () => { rc.innerHTML = still; wrap.classList.add(e.completed ? 'anim-dance' : 'bob'); });
   $('#rTitle').textContent = !e.completed ? (e.reason === 'time' ? t('timeUp') : t('resOver')) : e.stars === 3 ? t('resPerfect') : e.stars === 2 ? t('resGreat') : t('resOk');
   $('#rTitle').style.color = e.completed ? 'var(--ink)' : 'var(--red-d)';
   $('#rSub').textContent = !e.completed ? (e.reason === 'time' ? t('timeUpLine') : t('overLine')) : e.stars === 3 ? t('perfectLine') : pick(t('winLines'));

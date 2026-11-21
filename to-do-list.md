@@ -26,6 +26,11 @@
   explanation after the 3rd miss; language button says "BY"; app version
   shown at the bottom of the start screen.
 
+- **Capybara animations** (21 Nov 2026, v1.5.0): 16 "right" scenes (after 3,
+  5 and 7 in a row and at the end of a game) and 13 gentle "mistake" scenes
+  (after each mistake and when a game is lost). Code: `SCENES` and
+  `playScene()` in `index.html`; the clock is paused during them.
+
 ## Maybe later
 - Pictures for younger kids (apples, oranges) next to the numbers.
 - Round numbers (e.g. 39−10) are still possible on Medium.

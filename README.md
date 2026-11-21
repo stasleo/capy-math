@@ -47,6 +47,27 @@ Every game has 10 exercises.
   explanation opens by itself and has to be closed before the next exercise.
   No retry round. Its mistakes are saved like any other.
 
+**Capybara animations**
+
+- **Right answers:** after 3, 5 and 7 in a row, and at the end of a game, the
+  capybara plays one of 16 short scenes: jumps with a dust puff, a yuzu lands
+  on its head, slips into a hot spring, wiggle dance with a twitching tail, a
+  bird lands and chirps, throws confetti, puts on sunglasses with a proud nod,
+  munches watermelon with hearts, rolls over and gets a star, baby capybaras
+  cheer, thumbs up, dances with paws in the air, shakes its bottom, scores a
+  football goal, scores in basketball, sits still in yoga.
+- **Mistakes:** after every wrong answer, and at the end of a lost game, one
+  of 13 gentle scenes (never mocking): tilts its head with a "?", scratches
+  its head, its yuzu rolls away and it fetches it, reading glasses, sinks into
+  the water up to its eyes, a rain cloud passes and the sun comes out, shrug and
+  thumbs up, writes in a notebook, a bird on its head shakes "no", a deep
+  breath with puffed cheeks, facepalm, scratches its chin, eyebrows up and a
+  head shake. The red answer, explanation, "Show me how" and **Next** work as before.
+- Scenes are picked at random; every one plays once before any repeats.
+- The game clock is paused while a scene plays (and while the child reads a
+  mistake), so animations never eat into the time limit. ✓ can skip a streak
+  scene after 1.5 seconds.
+
 **Results and history**
 
 - Result screen with stars, accuracy, time, average time per answer,
