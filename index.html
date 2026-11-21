@@ -565,6 +565,37 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .daily .d-r{text-align:right;flex:none}
 .daily .d-food{font-size:22px;font-weight:900;line-height:1.1}
 .daily.cold .d-fire{filter:grayscale(1);opacity:.45}
+#parent>*,#rest>*,#celebrate>*{flex-shrink:0} /* long screens scroll instead of squeezing text */
+.daily-wrap{position:relative}
+.fact.tip{top:100%;margin-top:10px}
+.fact.tip::after{right:46px}
+.p-food{display:flex;align-items:center;gap:12px}
+.p-food b{font-size:30px;font-weight:900;min-width:76px;text-align:center}
+.p-food button{width:52px;height:52px;font-size:28px;font-weight:900;border-radius:16px}
+#celebrate{align-items:center;text-align:center}
+.cel-big{font-size:110px;line-height:1;margin-top:28px;animation:celPop .7s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes celPop{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.cel-wiggle{animation:celPop .7s cubic-bezier(.3,1.7,.5,1) both,celWig 1.6s ease-in-out .8s infinite}
+@keyframes celWig{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg) scale(1.05)}75%{transform:rotate(8deg) scale(1.05)}}
+.cel-title{font-size:34px;font-weight:900;line-height:1.1;margin-top:10px;color:var(--orange-d)}
+.cel-line{font-size:18px;margin-top:10px;padding:0 6px;line-height:1.35}
+.cel-have{margin-top:18px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 18px;font-size:18px}
+.cel-have b{font-size:30px;font-weight:900;display:block}
+.st-fire{position:relative;width:150px;height:150px;margin-top:18px;flex:none;animation:celPop .7s cubic-bezier(.3,1.7,.5,1) both}
+.st-fire .fl{font-size:130px;line-height:1;position:absolute;inset:0;text-align:center}
+.st-fire b{position:absolute;left:0;right:0;bottom:-6px;font-size:64px;font-weight:900;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.st-lbl{font-size:30px;font-weight:900;color:var(--orange-d);margin-top:6px}
+.cal{width:100%;margin-top:14px;background:#fff;border:2px solid var(--line);border-radius:20px;padding:10px 8px 12px}
+.cal h3{font-size:17px;font-weight:900;margin-bottom:6px}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;justify-items:center}
+.cal-g .wd{font-size:12px;color:var(--muted);text-transform:capitalize}
+.cal-g .c{width:100%;max-width:42px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#B5A796;background:#F7EFE3}
+.cal-g .c.on{background:#FFE7C2}
+.cal-g .c.on svg{width:92%;height:92%}
+.cal-g .c.fed{background:#FFE3EA;font-size:22px}
+.cal-g .c.miss{background:#ECE7E1;color:#A09486;font-size:20px;font-weight:900}
+.cal-g .c.today{box-shadow:0 0 0 3px var(--orange)}
+.cal-leg{font-size:12.5px;color:var(--muted);margin-top:8px}
 .d-fill{margin-top:8px;width:100%;padding:11px 10px;font-size:17px;font-weight:900;border-radius:16px;background:#FFF0F3;border-color:#FF9FB0;box-shadow:0 4px 0 #FF9FB0;animation:pulse 2.2s infinite}
 .p-hint{font-size:14px;color:var(--muted);margin:2px 4px 0;line-height:1.3}
 .rests{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
@@ -625,11 +656,13 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
       <div class="fact hidden" id="fact"></div>
     </div>
 
+    <div class="daily-wrap">
     <button class="daily" id="daily">
       <div class="d-l"><span class="d-fire">🔥</span><span class="d-n" id="dN">0</span><div><small><b data-i="dDays"></b></small><small id="dSub"></small></div></div>
       <div class="d-r"><div class="d-food">🍉 <span id="dFood">0</span></div><small id="dProg"></small></div>
     </button>
-    <button class="chip d-fill hidden" id="fillBtn"></button>
+    <div class="fact tip hidden" id="dTip"></div>
+    </div>
 
     <h2 class="sec" data-i="whatPractice"></h2>
     <div class="ops" id="ops">
@@ -705,10 +738,10 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     <h1 class="r-title" id="rTitle"></h1>
     <p class="r-sub" id="rSub"></p>
     <div class="stars" id="rStars"></div>
-    <p class="r-daily" id="rDaily"></p>
     <div class="r-stats" id="rStats"></div>
     <div class="r-review" id="rReview"></div>
     <div class="r-btns">
+      <button class="big-btn hidden" id="rNext"></button>
       <button class="big-btn" id="againBtn" data-i="playAgain"></button>
       <button class="big-btn alt" id="menuBtn" data-i="menu"></button>
     </div>
@@ -745,7 +778,16 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     <h2 class="sec" data-i="pRest"></h2>
     <div class="rests" id="pRests"></div>
     <p class="cap" id="pRestCap"></p>
-    <p class="ver" id="pDaily"></p>
+    <h2 class="sec">🍉 <span data-i="pFood"></span></h2>
+    <div class="p-food"><button class="chip" id="pFoodMinus">−</button><b id="pFoodN">0</b><button class="chip" id="pFoodPlus">+</button></div>
+    <p class="cap" data-i="pFoodCap"></p>
+    <p class="cap" id="pDaily"></p>
+  </section>
+
+  <!-- ===== CELEBRATION (after a game: magic watermelon, then the day streak) ===== -->
+  <section id="celebrate" class="screen">
+    <div id="celBody" style="width:100%;display:flex;flex-direction:column;align-items:center"></div>
+    <div class="r-btns" id="celBtns"></div>
   </section>
 
   <!-- ===== REST (locked after 3 wrong answers in a row) ===== -->
@@ -1215,8 +1257,6 @@ Object.assign(I18N.en, {
   restLeft: 'Back in', restShort: 'rest',
   dDays: 'Days in a row', dToday: '✓ Done today', dTodo: 'Solve an exercise today!', dFoodToday: '🍉 got today',
   foodHint: '🍉 Magic watermelon: 3 perfect games in a row (once a day). Feed it to the capybara to save a missed day of your streak.',
-  fillBtn: 'Save your 🔥{s} streak: 🍉 ×{n}', yum: 'Yum! Streak saved 🔥{s}',
-  rStreak: '🔥 Days in a row: {n}', foodEarned: '🍉 A magic watermelon for 3 perfect games in a row!'
 });
 Object.assign(I18N.ru, {
   gateTitle: 'Для взрослых', gateSub: 'Реши пример, чтобы открыть настройки:', gateOk: 'Открыть', gateCancel: 'Отмена',
@@ -1233,8 +1273,6 @@ Object.assign(I18N.ru, {
   restLeft: 'Вернёмся через', restShort: 'отдых',
   dDays: 'Дней подряд', dToday: '✓ Сегодня есть', dTodo: 'Реши пример сегодня!', dFoodToday: '🍉 сегодня получен',
   foodHint: '🍉 Волшебный арбуз: 3 идеальные игры подряд (раз в день). Отдай его капибаре, чтобы спасти пропущенный день серии.',
-  fillBtn: 'Спасти серию 🔥{s}: 🍉 ×{n}', yum: 'Ням! Серия спасена 🔥{s}',
-  rStreak: '🔥 Дней подряд: {n}', foodEarned: '🍉 Волшебный арбуз за 3 идеальные игры подряд!'
 });
 Object.assign(I18N.pl, {
   gateTitle: 'Dla dorosłych', gateSub: 'Rozwiąż zadanie, aby otworzyć ustawienia:', gateOk: 'Otwórz', gateCancel: 'Anuluj',
@@ -1251,8 +1289,6 @@ Object.assign(I18N.pl, {
   restLeft: 'Wracamy za', restShort: 'odpoczynek',
   dDays: 'Dni z rzędu', dToday: '✓ Dziś zrobione', dTodo: 'Rozwiąż dziś zadanie!', dFoodToday: '🍉 dziś zdobyty',
   foodHint: '🍉 Magiczny arbuz: 3 perfekcyjne gry z rzędu (raz dziennie). Daj go kapibarze, aby uratować opuszczony dzień serii.',
-  fillBtn: 'Uratuj serię 🔥{s}: 🍉 ×{n}', yum: 'Mniam! Seria uratowana 🔥{s}',
-  rStreak: '🔥 Dni z rzędu: {n}', foodEarned: '🍉 Magiczny arbuz za 3 perfekcyjne gry z rzędu!'
 });
 Object.assign(I18N.be, {
   gateTitle: 'Для дарослых', gateSub: 'Рашы прыклад, каб адкрыць налады:', gateOk: 'Адкрыць', gateCancel: 'Адмена',
@@ -1269,9 +1305,16 @@ Object.assign(I18N.be, {
   restLeft: 'Вернемся праз', restShort: 'адпачынак',
   dDays: 'Дзён запар', dToday: '✓ Сёння ёсць', dTodo: 'Рашы прыклад сёння!', dFoodToday: '🍉 сёння атрыманы',
   foodHint: '🍉 Чароўны кавун: 3 ідэальныя гульні запар (раз на дзень). Аддай яго капібары, каб выратаваць прапушчаны дзень серыі.',
-  fillBtn: 'Выратаваць серыю 🔥{s}: 🍉 ×{n}', yum: 'Ням! Серыя выратавана 🔥{s}',
-  rStreak: '🔥 Дзён запар: {n}', foodEarned: '🍉 Чароўны кавун за 3 ідэальныя гульні запар!'
 });
+// v1.7: streak screens, automatic watermelons
+Object.assign(I18N.en, {"ateTip": "Yum! The capybara ate 🍉 ×{n} for missed days. Your streak is saved: 🔥{s}", "ateLost": "The capybara ate 🍉 ×{n}, but more days were missed than there were watermelons, so the streak starts again."});
+Object.assign(I18N.en, {"pDaily": "🔥 Days in a row now: {n}", "foodHint": "🍉 Magic watermelon: 3 perfect lessons in a row (once a day). If a day is missed, the capybara eats one by itself and the streak is saved.", "pFood": "Magic watermelons", "pFoodCap": "How many watermelons the child has. One is eaten automatically for each missed day.", "fdTitle": "Magic watermelon!", "fdLine": "3 perfect lessons in a row! 🎉", "fdWhat": "If you miss a day, the capybara eats a magic watermelon instead, and your streak is saved.", "fdHave": "Your magic watermelons", "stDays": ["day in a row!", "days in a row!"], "stLine": "Come back tomorrow to keep your streak going!", "stFood": "If you miss a day, the capybara eats a 🍉 and the streak is saved. You have 🍉 ×{n}.", "stNoFood": "No 🍉 yet, so a missed day starts the streak from 0. 3 perfect lessons in a row give one!", "stLeg": "😊 practised · 🍉 saved by a watermelon · ✕ missed"});
+Object.assign(I18N.ru, {"ateTip": "Ням! Капибара съела 🍉 ×{n} за пропущенные дни. Серия сохранена: 🔥{s}", "ateLost": "Капибара съела 🍉 ×{n}, но пропущенных дней было больше, чем арбузов, поэтому серия начинается заново."});
+Object.assign(I18N.ru, {"pDaily": "🔥 Сейчас дней подряд: {n}", "foodHint": "🍉 Волшебный арбуз: 3 идеальных урока подряд (раз в день). Если день пропущен, капибара сама съест арбуз, и серия сохранится.", "pFood": "Волшебные арбузы", "pFoodCap": "Сколько арбузов у ребёнка. За каждый пропущенный день один съедается автоматически.", "fdTitle": "Волшебный арбуз!", "fdLine": "3 идеальных урока подряд! 🎉", "fdWhat": "Если пропустишь день, капибара съест волшебный арбуз, и твоя серия сохранится.", "fdHave": "Твои волшебные арбузы", "stDays": ["день подряд!", "дня подряд!", "дней подряд!"], "stLine": "Приходи завтра, чтобы серия продолжилась!", "stFood": "Если пропустишь день, капибара съест 🍉, и серия сохранится. У тебя 🍉 ×{n}.", "stNoFood": "Арбузов пока нет: пропущенный день начнёт серию с 0. 3 идеальных урока подряд дают арбуз!", "stLeg": "😊 занимался · 🍉 спас арбуз · ✕ пропущен"});
+Object.assign(I18N.pl, {"ateTip": "Mniam! Kapibara zjadła 🍉 ×{n} za opuszczone dni. Seria uratowana: 🔥{s}", "ateLost": "Kapibara zjadła 🍉 ×{n}, ale opuszczonych dni było więcej niż arbuzów, więc seria zaczyna się od nowa."});
+Object.assign(I18N.pl, {"pDaily": "🔥 Teraz dni z rzędu: {n}", "foodHint": "🍉 Magiczny arbuz: 3 perfekcyjne lekcje z rzędu (raz dziennie). Gdy dzień zostanie opuszczony, kapibara sama go zje i seria przetrwa.", "pFood": "Magiczne arbuzy", "pFoodCap": "Ile arbuzów ma dziecko. Za każdy opuszczony dzień jeden jest zjadany automatycznie.", "fdTitle": "Magiczny arbuz!", "fdLine": "3 perfekcyjne lekcje z rzędu! 🎉", "fdWhat": "Jeśli opuścisz dzień, kapibara zje magiczny arbuz, a twoja seria przetrwa.", "fdHave": "Twoje magiczne arbuzy", "stDays": ["dzień z rzędu!", "dni z rzędu!", "dni z rzędu!"], "stLine": "Wróć jutro, aby seria trwała dalej!", "stFood": "Jeśli opuścisz dzień, kapibara zje 🍉 i seria przetrwa. Masz 🍉 ×{n}.", "stNoFood": "Nie masz jeszcze 🍉, więc opuszczony dzień zacznie serię od 0. 3 perfekcyjne lekcje z rzędu dają arbuz!", "stLeg": "😊 ćwiczone · 🍉 uratowane arbuzem · ✕ opuszczone"});
+Object.assign(I18N.be, {"ateTip": "Ням! Капібара з'ела 🍉 ×{n} за прапушчаныя дні. Серыя захавана: 🔥{s}", "ateLost": "Капібара з'ела 🍉 ×{n}, але прапушчаных дзён было больш, чым кавуноў, таму серыя пачынаецца нанова."});
+Object.assign(I18N.be, {"pDaily": "🔥 Цяпер дзён запар: {n}", "foodHint": "🍉 Чароўны кавун: 3 ідэальныя ўрокі запар (раз на дзень). Калі дзень прапушчаны, капібара сама з'есць кавун, і серыя захаваецца.", "pFood": "Чароўныя кавуны", "pFoodCap": "Колькі кавуноў у дзіцяці. За кожны прапушчаны дзень адзін з'ядаецца аўтаматычна.", "fdTitle": "Чароўны кавун!", "fdLine": "3 ідэальныя ўрокі запар! 🎉", "fdWhat": "Калі прапусціш дзень, капібара з'есць чароўны кавун, і твая серыя захаваецца.", "fdHave": "Твае чароўныя кавуны", "stDays": ["дзень запар!", "дні запар!", "дзён запар!"], "stLine": "Прыходзь заўтра, каб серыя працягнулася!", "stFood": "Калі прапусціш дзень, капібара з'есць 🍉, і серыя захаваецца. У цябе 🍉 ×{n}.", "stNoFood": "Кавуноў пакуль няма: прапушчаны дзень пачне серыю з 0. 3 ідэальныя ўрокі запар даюць кавун!", "stLeg": "😊 займаўся · 🍉 выратаваў кавун · ✕ прапушчаны"});
 const LOCALE = { en: 'en-GB', ru: 'ru-RU', pl: 'pl-PL', be: 'be-BY' };
 // some browsers (e.g. Chrome on Android) have no Belarusian date data: then format the date by hand
 const hasLocale = l => { try { return Intl.DateTimeFormat.supportedLocalesOf([l]).length > 0; } catch (e) { return false; } };
@@ -1759,7 +1802,7 @@ function plusOne(target) {
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
 const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
-const VERSION = '1.6.0'; // shown at the bottom of the start screen; raise it with every change
+const VERSION = '1.7.0'; // shown at the bottom of the start screen; raise it with every change
 const COUNT = 10; // exercises per game
 const TIMES = ALL.times;
 
@@ -2016,7 +2059,8 @@ function renderParent() {
   $('#pLock').innerHTML = isLocked()
     ? `<div class="p-lock"><span>${t('pLocked', { time: new Date(S.lockUntil).toLocaleTimeString(numLocale(S.settings.lang), { hour: '2-digit', minute: '2-digit' }) })}</span><button id="pUnlock">${t('pUnlock')}</button></div>`
     : '';
-  $('#pDaily').textContent = t('pDaily', { n: streakInfo().streak, f: S.daily.food });
+  $('#pFoodN').textContent = '🍉 ' + S.daily.food;
+  $('#pDaily').textContent = t('pDaily', { n: streakInfo().streak });
 }
 function toggleAllowed(key, v) {
   const list = S.parent[key], i = list.indexOf(v);
@@ -2032,6 +2076,9 @@ $('#pMists').addEventListener('click', e => { const b = e.target.closest('button
 $('#pTimes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) toggleAllowed('times', +b.dataset.time); });
 $('#pRests').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.parent.rest = +b.dataset.rest; save(); sfx('tap'); renderParent(); });
 $('#pLock').addEventListener('click', e => { if (!e.target.closest('#pUnlock')) return; S.lockUntil = 0; S.wrongRow = 0; save(); sfx('ok'); renderParent(); });
+const setFood = d => { S.daily.food = Math.max(0, Math.min(99, S.daily.food + d)); save(); sfx('tap'); renderParent(); };
+$('#pFoodMinus').addEventListener('click', () => setFood(-1));
+$('#pFoodPlus').addEventListener('click', () => setFood(1));
 $('#pBack').addEventListener('click', () => { sfx('tap'); goHome(); });
 
 /* =====================================================================
@@ -2050,34 +2097,46 @@ function markToday() {
   if (D.days.length > 400) D.days.splice(0, D.days.length - 400);
   return true;
 }
-// streak: days in a row up to today (today may still be open); gap: the missed days just before it
+const nextDay = k => { const [y, m, d] = k.split('-').map(Number); return dayKey(new Date(y, m - 1, d + 1)); };
+const hasDay = k => S.daily.days.includes(k) || S.daily.filled.includes(k);
+// streak: days in a row up to today (today may still be open)
 function streakInfo() {
-  const D = S.daily, has = k => D.days.includes(k) || D.filled.includes(k);
-  const now = today(), doneToday = has(now);
+  const now = today(), doneToday = hasDay(now);
   let k = doneToday ? now : prevDay(now), streak = 0;
-  while (has(k)) { streak++; k = prevDay(k); }
-  const gap = [];
-  while (!has(k) && gap.length <= 30) { gap.push(k); k = prevDay(k); }
-  let before = 0;
-  if (gap.length <= 30) while (has(k)) { before++; k = prevDay(k); }
-  // a gap can be filled when there is an older streak behind it and enough watermelons
-  const canFill = before > 0 && gap.length > 0 && gap.length <= D.food;
-  return { streak, doneToday, gap, canFill, saved: streak + gap.length + before };
+  while (hasDay(k)) { streak++; k = prevDay(k); }
+  return { streak, doneToday };
 }
-function fillGap() {
-  const si = streakInfo();
-  if (!si.canFill) return;
-  S.daily.food -= si.gap.length;
-  S.daily.filled.push(...si.gap);
-  if (S.daily.filled.length > 100) S.daily.filled.splice(0, S.daily.filled.length - 100);
-  save(); sfx('win');
-  track('food-used', 'Magic watermelon used');
-  playScene($('#heroCapy'), 'good', () => { $('#heroCapy').innerHTML = capy({ mood: 'happy', acc: ['orange'], water: true }); }, 'melon');
-  const f = $('#fact');
-  f.textContent = t('yum', { s: streakInfo().streak });
-  f.classList.remove('hidden'); clearTimeout(factTO); factTO = setTimeout(hideFact, 4000);
-  rain(['🍉', '🔥', '✨'], 18);
-  renderHome();
+// Every day that has passed is checked once: if it was missed while the streak was still alive,
+// the capybara eats a magic watermelon for it (if there is one); otherwise the streak is broken.
+// Returns how many watermelons were eaten.
+function autoFeed() {
+  const D = S.daily, y = prevDay(today());
+  let k;
+  if (D.checked) k = nextDay(D.checked);
+  else { // first run: start right after the most recent practised day
+    k = y; let n = 0;
+    while (!hasDay(k) && n < 60) { k = prevDay(k); n++; }
+    if (!hasDay(k)) { D.checked = y; save(); return 0; }
+    k = nextDay(k);
+  }
+  let eaten = 0;
+  for (let n = 0; k <= y && n < 400; k = nextDay(k), n++) {
+    if (hasDay(k)) continue;
+    if (hasDay(prevDay(k)) && D.food > 0) { D.food--; D.filled.push(k); eaten++; }
+  }
+  if (D.filled.length > 400) D.filled.splice(0, D.filled.length - 400);
+  if (!D.checked || y > D.checked) D.checked = y;
+  save();
+  if (eaten) track('food-used', 'Magic watermelon eaten for a missed day');
+  return eaten;
+}
+let ateNow = 0; // watermelons eaten since the last look at the start screen
+function feedCheck() { ateNow += autoFeed(); }
+function showTip(text, ms) {
+  const f = $('#dTip');
+  f.textContent = text;
+  f.classList.remove('hidden'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+  clearTimeout(factTO); factTO = setTimeout(hideFact, ms);
 }
 // after a normal game: count perfect games in a row; returns true when a watermelon is earned
 function notePerfect(perfect) {
@@ -2096,18 +2155,19 @@ function renderDaily() {
   $('#dSub').textContent = si.doneToday ? t('dToday') : t('dTodo');
   $('#dFood').textContent = '×' + D.food;
   $('#dProg').textContent = D.foodDay === today() ? t('dFoodToday') : `⭐⭐⭐ ${Math.min(D.perfRow, PERF_FOR_FOOD)}/${PERF_FOR_FOOD}`;
-  const fb = $('#fillBtn');
-  fb.classList.toggle('hidden', !si.canFill);
-  if (si.canFill) fb.textContent = t('fillBtn', { s: si.saved, n: si.gap.length });
+  if (ateNow && cur === 'home') { // the capybara has just eaten for a missed day: show it
+    const n = ateNow; ateNow = 0;
+    setTimeout(() => {
+      const st = streakInfo().streak;
+      showTip(st ? t('ateTip', { n, s: st }) : t('ateLost', { n }), 7000);
+      playScene($('#heroCapy'), 'good', () => { $('#heroCapy').innerHTML = capy({ mood: 'happy', acc: ['orange'], water: true }); }, 'melon');
+      rain(['🍉', '✨'], 14);
+    }, 400);
+  }
 }
-$('#fillBtn').addEventListener('click', fillGap);
-$('#daily').addEventListener('click', () => {
-  sfx('tap');
-  const f = $('#fact');
-  f.textContent = t('foodHint');
-  f.classList.remove('hidden'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
-  clearTimeout(factTO); factTO = setTimeout(hideFact, 6000);
-});
+$('#daily').addEventListener('click', () => { sfx('tap'); $('#fact').classList.add('hidden'); showTip(t('foodHint'), 6000); });
+$('#dTip').addEventListener('click', hideFact);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && cur === 'home') renderHome(); }); // a new day may have started
 
 /* =====================================================================
    SCREENS & NAVIGATION (Android back button returns to the menu)
@@ -2147,6 +2207,7 @@ function renderHome() {
   const st = S.settings, P = S.parent;
   fixSettings();
   applyTexts();
+  feedCheck();
   renderDaily();
   $$('#langs button').forEach(b => b.classList.toggle('sel', b.dataset.lang === st.lang));
   $('#soundBtn').textContent = st.sound ? '🔊' : '🔇';
@@ -2193,13 +2254,14 @@ $('#histBtn').addEventListener('click', () => { sfx('tap'); show('history'); });
 
 // tap the capybara → jump, squeak and a fun fact
 let factOrder = [], factTO = 0;
-function hideFact() { $('#fact').classList.add('hidden'); }
+function hideFact() { $('#fact').classList.add('hidden'); $('#dTip').classList.add('hidden'); }
 $('#heroWrap').addEventListener('click', () => {
   const c = $('#heroCapy');
   c.innerHTML = capy({ mood: 'wow', acc: ['orange'], water: true });
   anim(c, Math.random() < .25 ? 'anim-spin' : 'anim-jump');
   sfx('squeak'); sparks(c, ['💦', '🍊', '✨'], 6);
   if (!factOrder.length) factOrder = shuffle([...Array(t('facts').length).keys()]);
+  $('#dTip').classList.add('hidden');
   const f = $('#fact');
   f.textContent = t('facts')[factOrder.pop()];
   f.classList.remove('hidden'); f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
@@ -2779,9 +2841,14 @@ function finish(completed, reason = null) {
   if (e.wrongs.length && G.mode !== 'mine') { G.entry = e; startRetry(); return; }
   endGame(e);
 }
-let resultFood = false;
+let resultFood = false, celQueue = [];
 function endGame(e) {
   G = null;
+  // after the result: a magic watermelon screen, then (first finished lesson of the day) the streak screen
+  feedCheck();
+  celQueue = [];
+  if (resultFood) celQueue.push('food');
+  if (e.completed && streakInfo().doneToday && S.daily.streakShown !== today()) { celQueue.push('streak'); S.daily.streakShown = today(); save(); }
   renderResult(e);
   show('result');
   if (e.completed) {
@@ -2801,8 +2868,10 @@ function renderResult(e) {
   $('#rTitle').textContent = !e.completed ? (e.reason === 'time' ? t('timeUp') : t('resOver')) : e.stars === 3 ? t('resPerfect') : e.stars === 2 ? t('resGreat') : t('resOk');
   $('#rTitle').style.color = e.completed ? 'var(--ink)' : 'var(--red-d)';
   $('#rSub').textContent = !e.completed ? (e.reason === 'time' ? t('timeUpLine') : t('overLine')) : e.stars === 3 ? t('perfectLine') : pick(t('winLines'));
-  const si = streakInfo();
-  $('#rDaily').innerHTML = (si.streak ? t('rStreak', { n: si.streak }) : '') + (resultFood ? `<b class="food">${t('foodEarned')}</b>` : '');
+  $('#rNext').textContent = t('next');
+  $('#rNext').classList.toggle('hidden', !celQueue.length);
+  $('#againBtn').classList.toggle('hidden', !!celQueue.length);
+  $('#menuBtn').classList.toggle('hidden', !!celQueue.length);
   $('#rStars').innerHTML = [0, 1, 2].map(i => `<span class="${i < e.stars ? 'on' : ''}" style="animation-delay:${.35 + i * .3}s">⭐</span>`).join('');
   const avg = e.answered ? e.think / e.answered / 1000 : 0;
   $('#rStats').innerHTML = [
@@ -2816,6 +2885,73 @@ function renderResult(e) {
     `<li><span>${w.q} = <b style="color:var(--green-d)">${w.a}</b></span><small>${w.g === null ? '⏰ ' + t('timeout') : t('you') + ': ' + w.g}</small></li>`).join('')}</ul>` : '';
 }
 $('#againBtn').addEventListener('click', () => { sfx('ok'); startGame(lastMode); });
+$('#rNext').addEventListener('click', () => { sfx('tap'); nextCelebration(); });
+
+/* ---- celebration screens ---- */
+function plural(n, forms) { // forms: [one, few, many] (ru/be/pl) or [one, other] (en)
+  if (forms.length === 2) return n === 1 ? forms[0] : forms[1];
+  const m10 = n % 10, m100 = n % 100;
+  if (S.settings.lang === 'pl') return n === 1 ? forms[0] : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? forms[1] : forms[2];
+  return m10 === 1 && m100 !== 11 ? forms[0] : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? forms[1] : forms[2];
+}
+const BE_MONTHS_N = ['Студзень', 'Люты', 'Сакавік', 'Красавік', 'Май', 'Чэрвень', 'Ліпень', 'Жнівень', 'Верасень', 'Кастрычнік', 'Лістапад', 'Снежань'];
+const BE_WD = ['пн', 'аў', 'ср', 'чц', 'пт', 'сб', 'нд'];
+const cap1 = x => x.charAt(0).toUpperCase() + x.slice(1);
+function capyFace() { // a tiny happy capybara face for the calendar
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="11" cy="10" r="4.5" fill="#8A5532"/><circle cx="29" cy="10" r="4.5" fill="#8A5532"/>
+    <ellipse cx="20" cy="22" rx="15" ry="14" fill="#B97F52"/><ellipse cx="20" cy="27" rx="8" ry="5.5" fill="#D3A377"/>
+    <rect x="16" y="23.5" width="8" height="4" rx="2" fill="#4E2D1A"/>
+    <path d="M11 19 q3 -3.5 6 0 M23 19 q3 -3.5 6 0" stroke="#2A1A10" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="9.5" cy="24" rx="2.6" ry="1.6" fill="#F4978E" opacity=".7"/><ellipse cx="30.5" cy="24" rx="2.6" ry="1.6" fill="#F4978E" opacity=".7"/></svg>`;
+}
+function calendarHTML() {
+  const lang = S.settings.lang, now = new Date(), y = now.getFullYear(), m = now.getMonth(), tk = today();
+  const loc = numLocale(lang), noBe = lang === 'be' && !hasLocale('be-BY');
+  const title = (noBe ? BE_MONTHS_N[m] : cap1(new Intl.DateTimeFormat(LOCALE[lang], { month: 'long' }).format(now))) + ' ' + y;
+  const wds = noBe ? BE_WD : [...Array(7).keys()].map(i => new Intl.DateTimeFormat(loc, { weekday: 'short' }).format(new Date(2024, 0, 1 + i)).replace('.', '')); // 1 Jan 2024 = Monday
+  const first = S.daily.days.slice().sort()[0] || tk; // days before the very first practice are not "missed"
+  const lead = (new Date(y, m, 1).getDay() + 6) % 7, nDays = new Date(y, m + 1, 0).getDate();
+  let cells = wds.map(w => `<span class="wd">${w}</span>`).join('') + '<span></span>'.repeat(lead);
+  for (let d = 1; d <= nDays; d++) {
+    const k = dayKey(new Date(y, m, d)), today_ = k === tk ? ' today' : '';
+    if (S.daily.days.includes(k)) cells += `<span class="c on${today_}">${capyFace()}</span>`;
+    else if (S.daily.filled.includes(k)) cells += `<span class="c fed${today_}">🍉</span>`;
+    else if (k < tk && k >= first) cells += `<span class="c miss">✕</span>`;
+    else cells += `<span class="c${today_}">${d}</span>`;
+  }
+  return `<div class="cal"><h3>${title}</h3><div class="cal-g">${cells}</div><p class="cal-leg">${t('stLeg')}</p></div>`;
+}
+function nextCelebration() {
+  const what = celQueue.shift();
+  if (!what) return;
+  const body = $('#celBody'), food = S.daily.food;
+  if (what === 'food') {
+    body.innerHTML = `<div class="cel-big cel-wiggle">🍉</div>
+      <h1 class="cel-title">${t('fdTitle')}</h1>
+      <p class="cel-line"><b>${t('fdLine')}</b></p>
+      <p class="cel-line">${t('fdWhat')}</p>
+      <div class="cel-have"><small>${t('fdHave')}</small><b>🍉 ×${food}</b></div>`;
+  } else {
+    const n = streakInfo().streak;
+    body.innerHTML = `<div class="st-fire"><span class="fl">🔥</span><b>${n}</b></div>
+      <div class="st-lbl">${plural(n, t('stDays'))}</div>
+      ${calendarHTML()}
+      <p class="cel-line">${t('stLine')}</p>
+      <p class="cel-line" style="font-size:15px;color:var(--muted)">${food ? t('stFood', { n: food }) : t('stNoFood')}</p>`;
+  }
+  $('#celBtns').innerHTML = celQueue.length
+    ? `<button class="big-btn" data-c="next">${t('next')}</button>`
+    : `<button class="big-btn" data-c="again">${t('playAgain')}</button><button class="big-btn alt" data-c="menu">${t('menu')}</button>`;
+  show('celebrate');
+  if (what === 'food') { sfx('win'); confetti(70); rain(['🍉', '✨'], 12); }
+  else { sfx('streak'); confetti(60); }
+}
+$('#celBtns').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.c === 'next') { sfx('tap'); nextCelebration(); }
+  else if (b.dataset.c === 'again') { sfx('ok'); startGame(lastMode); }
+  else { sfx('tap'); goHome(); }
+});
 $('#menuBtn').addEventListener('click', () => { sfx('tap'); goHome(); });
 
 /* =====================================================================

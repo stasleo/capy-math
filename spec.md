@@ -49,14 +49,33 @@ Every game has 10 exercises.
 - The streak card on the start screen shows 🔥 days in a row (today counts
   once done; until then it shows "Solve an exercise today!"), the number of
   🍉 magic watermelons and the progress towards the next one. Tapping it
-  explains the watermelon.
-- **Magic watermelon:** 3 perfect normal games (10/10, ⭐⭐⭐) in a row give one
-  watermelon, at most once a day. A game that is not perfect resets the
-  count. The result screen shows the streak and the new watermelon.
-- When days were missed right before the current streak (up to 30 days) and
-  there are enough watermelons (one per missed day), a button "Save your 🔥N
-  streak: 🍉 ×M" appears. Tapping it fills those days, the capybara eats the
-  watermelon and the streak is whole again.
+  shows a tip below the card explaining the watermelon.
+- **Magic watermelon:** 3 perfect normal lessons (10/10, ⭐⭐⭐) in a row give
+  one watermelon, at most once a day. A lesson that is not perfect resets the
+  count.
+- **Watermelons are eaten automatically.** Each day that has passed is checked
+  once (when the app is opened or comes back to the screen). A missed day
+  right after a practised (or already saved) day uses one watermelon and
+  counts as saved. With no watermelon left the streak goes back to 0, and
+  later missed days do not use watermelons. When the capybara has eaten, the
+  start screen says so and plays the watermelon scene.
+- Parents can set how many watermelons the child has (0–99) in the parent
+  settings.
+
+## Screens after a lesson
+
+1. **Result** screen: only the lesson result (stars, stats, mistakes).
+2. **Magic watermelon** screen, after the 3rd perfect lesson in a row:
+   a big watermelon, confetti, what it is for, and how many the child has now.
+3. **Streak** screen, after the first finished lesson of the day (perfect or
+   not): "🔥 N days in a row!" and a calendar of the current month. Practised
+   days show a happy capybara face, missed days saved by a watermelon show 🍉,
+   missed days without one show a grey ✕ (days before the first practice and
+   future days just show their number). Below: a reminder to come back
+   tomorrow and how many watermelons are left.
+
+While more screens follow, the result screen shows **Next** instead of
+"Play again" / "Menu"; the last screen has "Play again" and "Menu".
 
 ## Help with mistakes
 
@@ -101,7 +120,7 @@ Every game has 10 exercises.
 ## Results and history
 
 - Result screen with stars, accuracy, time, average time per answer, best
-  streak, day streak, and a list of the mistakes with the right answers.
+  streak, and a list of the mistakes with the right answers.
 - History screen: games played, exercises solved, perfect games, accuracy per
   operation, the most-missed exercises ("🧠 Tricky ones"), the exercises still
   being practised more often ("🔁 Still practising"), and the last 60 games.
@@ -114,7 +133,7 @@ Every game has 10 exercises.
 - Sound effects with an on/off button, capybara facts (tap the capybara).
 - Works offline (service worker `sw.js`) and installs as an app (`manifest.webmanifest`).
 - Everything is kept on the device only (localStorage key `capymath.v1`:
-  settings, history, weak list, `parent`, `daily`, `wrongRow`, `lockUntil`).
+  settings, history, weak list, `parent`, `daily` (days, filled, food, perfRow, checked, streakShown), `wrongRow`, `lockUntil`).
 - Anonymous visit counts with [GoatCounter](https://www.goatcounter.com/):
   app launches, installs, game starts and results, parent settings opened,
   rest locks, watermelons earned and used. No cookies, no personal data, no

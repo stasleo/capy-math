@@ -1,5 +1,19 @@
 # Capy Math: release notes
 
+## 1.7.0 (21 Nov 2026)
+
+- **Watermelons are eaten automatically** for each missed day while the
+  streak is alive; with none left the streak goes back to 0. The "Save your
+  streak" button is gone. The start screen tells when the capybara has eaten.
+- **New screens after a lesson:** the result screen now shows only the lesson
+  result; then a magic watermelon screen (after 3 perfect lessons in a row)
+  and a streak screen with a month calendar (after the first finished lesson
+  of the day).
+- **Parents can set the number of watermelons.**
+- Fixed: text overlapping at the bottom of the parent settings; the
+  watermelon tip now appears below the streak card.
+- Added `CLAUDE.md` with the rule to share screenshots of new UI.
+
 ## 1.6.0 (21 Nov 2026)
 
 - **Parent controls** behind a ⚙️ gear (top right), opened by solving a sum
