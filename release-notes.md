@@ -1,5 +1,12 @@
 # Capy Math: release notes
 
+## 1.7.1 (21 Nov 2026)
+
+- The praise and "oops" words no longer sit in a speech bubble that could be
+  cut off at the screen edge; they now pop up as text centred just above the
+  capybara's head. On a streak (3, 5, 7, 10 … in a row) the same place shows
+  "🔥 N in a row!" instead of the tilted badge, so the two never overlap.
+
 ## 1.7.0 (21 Nov 2026)
 
 - **Watermelons are eaten automatically** for each missed day while the

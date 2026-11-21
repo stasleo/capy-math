@@ -208,13 +208,14 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .g-stage{flex:1;min-height:120px;position:relative;display:flex;justify-content:center;align-items:flex-end}
 .g-capy{height:100%;max-height:200px;aspect-ratio:200/232;position:relative}
 .g-capy .capy{width:100%;height:100%}
-.bubble{
-  position:absolute;top:8px;left:50%;margin-left:52px;z-index:3;
-  background:#fff;border:3px solid var(--ink);border-radius:18px;padding:6px 12px;font-size:20px;font-weight:900;white-space:nowrap;
-  opacity:0;transform:scale(.5);transition:opacity .15s,transform .25s cubic-bezier(.3,1.7,.5,1);pointer-events:none;
+.bubble{ /* praise / "oops" text that pops up above the capybara, centred */
+  position:absolute;bottom:calc(100% - 16px);left:50%;z-index:3;text-align:center;
+  font-size:28px;font-weight:900;line-height:1.1;white-space:nowrap;
+  -webkit-text-stroke:7px #fff;paint-order:stroke fill;
+  opacity:0;transform:translateX(-50%) translateY(12px) scale(.6);transition:opacity .15s,transform .3s cubic-bezier(.3,1.7,.5,1);pointer-events:none;
 }
-.bubble::after{content:'';position:absolute;left:-11px;bottom:6px;width:14px;height:14px;background:#fff;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(25deg) skewX(-10deg)}
-.bubble.show{opacity:1;transform:none}
+.bubble.show{opacity:1;transform:translateX(-50%)}
+.bubble.streaky{color:#F0561D}
 .bubble.good{color:var(--green-d)}
 .bubble.bad{color:var(--red-d)}
 .streak{
@@ -713,8 +714,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     <div class="timer" id="timer"><div class="timer-bar"><i id="timerBar"></i></div><span id="timerTxt">20</span></div>
     <div class="g-stage">
       <div class="streak" id="streak"></div>
-      <div class="g-capy bob"><div class="capy" id="gCapy"></div></div>
-      <div class="bubble" id="bubble"></div>
+      <div class="g-capy bob"><div class="capy" id="gCapy"></div><div class="bubble" id="bubble"></div></div>
     </div>
     <div class="q-card" id="qCard"><div class="q" id="q"></div><div class="q-fb" id="qFb"></div></div>
     <div class="pad" id="pad">
@@ -1802,7 +1802,7 @@ function plusOne(target) {
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
 const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
-const VERSION = '1.7.0'; // shown at the bottom of the start screen; raise it with every change
+const VERSION = '1.7.1'; // shown at the bottom of the start screen; raise it with every change
 const COUNT = 10; // exercises per game
 const TIMES = ALL.times;
 
@@ -2391,11 +2391,11 @@ function timeUp() { // the whole game's time ran out
   countOp(q, false);
   bad(null);
 }
-function say(text, cls) {
+function say(text, cls, ms = 1100) {
   const b = $('#bubble');
   b.textContent = text; b.className = 'bubble ' + cls;
   void b.offsetWidth; b.classList.add('show');
-  clearTimeout(say.to); say.to = setTimeout(() => b.classList.remove('show'), 1100);
+  clearTimeout(say.to); say.to = setTimeout(() => b.classList.remove('show'), ms);
 }
 function good() {
   noteAnswer(true); save();
@@ -2408,12 +2408,11 @@ function good() {
   const wait = scene ? playScene(c, 'good', () => setCapy('happy')) : 800;
   if (!scene) anim(c, 'anim-jump');
   sparks(c); plusOne($('#qCard'));
-  say(pick(t('cheers')), 'good');
   sfx('ok');
+  // a streak replaces the praise word with "🔥 N in a row!" (same place, above the capybara)
   if (scene || G.streak === 10 || (G.streak > 10 && G.streak % 5 === 0)) {
-    const s = $('#streak'); s.textContent = t('inARow', { n: G.streak });
-    anim(s, 'show'); setTimeout(() => sfx('streak'), 180);
-  }
+    say(t('inARow', { n: G.streak }), 'streaky', 1900); setTimeout(() => sfx('streak'), 180);
+  } else say(pick(t('cheers')), 'good');
   $('#gProg').style.width = ((G.i + 1) / G.count * 100) + '%';
   later(() => { G.i++; nextQ(); }, wait);
 }

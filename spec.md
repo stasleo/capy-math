@@ -114,6 +114,9 @@ While more screens follow, the result screen shows **Next** instead of
   yuzu rolls away, reading glasses, sinks into the water, a rain cloud passes,
   shrug and thumbs up, notebook, a bird shakes "no", deep breath, facepalm,
   chin scratch, eyebrows up.
+- After every answer a short word ("Great job!", "Almost!") pops up as text
+  centred just above the capybara's head; on a streak (3, 5, 7, 10, 15 … in a
+  row) it says "🔥 N in a row!" instead.
 - Scenes are picked at random; every one plays once before any repeats. ✓ can
   skip a streak scene after 1.5 seconds. Code: `SCENES` and `playScene()`.
 
