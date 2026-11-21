@@ -254,6 +254,42 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .pad .ok{background:var(--green);border-color:var(--green-d);box-shadow:0 5px 0 var(--green-d);color:#fff}
 .pad .ok:active,.pad .ok.press{box-shadow:0 1px 0 var(--green-d)}
 
+/* ---------- help after a mistake ---------- */
+.wrong-panel{display:flex;flex-direction:column;gap:12px}
+.wp-msg{background:#fff;border:2px solid var(--line);border-left:7px solid var(--orange);border-radius:16px;padding:12px 14px;font-size:19px;line-height:1.3;min-height:74px;display:flex;align-items:center;animation:popIn .35s cubic-bezier(.3,1.6,.5,1)}
+.wp-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wp-btns .big-btn{font-size:18px;padding:15px 4px;white-space:nowrap}
+.howto{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;padding:max(12px,env(safe-area-inset-top)) 16px 10px;animation:screenIn .3s ease}
+.howto-inner{max-width:520px;margin:0 auto}
+.ht-head{display:flex;align-items:center;gap:10px}
+.ht-head .capy{width:84px;height:98px;flex:none}
+.ht-q{font-size:34px;font-weight:900;line-height:1.1}
+.ht-you{color:var(--red-d);font-size:16px;margin-top:4px}
+.howto h3{font-size:15px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:16px 2px 8px}
+.steps{list-style:none;display:flex;flex-direction:column;gap:7px}
+.steps li{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 12px;font-size:23px;font-weight:900;opacity:0;animation:stepIn .4s ease forwards}
+.steps li.intro{font-size:16px;font-weight:800;background:none;border:none;color:var(--muted);padding:2px 4px}
+.steps li.final{border-color:var(--green);color:var(--green-d);box-shadow:0 3px 0 var(--green)}
+.steps li.check{font-size:16px;background:#EEFBF3;border-color:#BDEBD0;color:var(--green-d)}
+@keyframes stepIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.colcalc{background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 12px 12px;display:flex;flex-direction:column;align-items:center;
+  background-image:linear-gradient(#EEF3FA 1px,transparent 1px),linear-gradient(90deg,#EEF3FA 1px,transparent 1px);background-size:16px 16px}
+.colcalc table{border-collapse:collapse;font-size:46px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.08}
+.colcalc td{min-width:.72em;text-align:center;padding:0 3px}
+.colcalc td.sg{color:var(--orange);padding-right:8px}
+.colcalc tr.mk td{font-size:20px;color:var(--red);height:24px;vertical-align:bottom}
+.colcalc td.x{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;color:#A8988A}
+.colcalc tr.res td{border-top:4px solid var(--ink)}
+.colcalc tr.res td.sg{border-top:none}
+.colcalc ul{list-style:none;margin-top:10px;font-size:16px;line-height:1.35;width:100%;display:flex;flex-direction:column;gap:5px}
+.mtable{width:100%;border-collapse:separate;border-spacing:2px;font-size:13px;font-weight:800}
+.mtable td,.mtable th{text-align:center;padding:5px 0;background:#fff;border-radius:6px}
+.mtable th{background:#F6E9D6;color:var(--muted)}
+.mtable tr.row td{background:#FFE2B3}
+.mtable tr.row th,.mtable th.col{background:var(--orange);color:#fff}
+.mtable tr.row td.hit{background:var(--green);color:#fff;font-size:16px;font-weight:900;box-shadow:0 2px 0 var(--green-d);animation:flash .6s 3}
+.tbl-note{font-size:16px;color:var(--ink);margin:8px 4px 0}
+
 /* ---------- result ---------- */
 #result{align-items:center;text-align:center}
 .r-capy{width:180px;height:210px;margin-top:6px;flex:none}
@@ -420,6 +456,13 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
       <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
       <button data-k="del" class="del" aria-label="Delete">⌫</button><button data-k="0">0</button><button data-k="ok" class="ok" aria-label="OK">✓</button>
     </div>
+    <div class="wrong-panel hidden" id="wrongPanel">
+      <div class="wp-msg" id="wpMsg"></div>
+      <div class="wp-btns">
+        <button class="big-btn alt" id="howBtn" data-i="showHow"></button>
+        <button class="big-btn" id="nextBtn" data-i="next"></button>
+      </div>
+    </div>
   </section>
 
   <!-- ===== RESULT ===== -->
@@ -454,6 +497,15 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
       <button class="big-btn" id="mNo" data-i="no"></button>
       <button class="big-btn red" id="mYes" data-i="yes"></button>
     </div>
+  </div>
+</div>
+
+<!-- "Show me how" screen -->
+<div class="howto hidden" id="howto">
+  <div class="howto-inner">
+    <div class="ht-head"><div class="capy" id="htCapy"></div><div><div class="ht-q" id="htQ"></div><div class="ht-you" id="htYou"></div></div></div>
+    <div id="htBody"></div>
+    <div class="start-wrap"><button class="big-btn" id="htOk"></button></div>
   </div>
 </div>
 
@@ -653,6 +705,105 @@ const I18N = {
     ]
   }
 };
+/* =====================================================================
+   TEXTS FOR "WHAT WENT WRONG" + "SHOW ME HOW"
+   ===================================================================== */
+const HELP_I18N = {
+  en: {
+    showHow: 'Show me how 💡', next: 'Next ➜', gotIt: 'Got it! ➜', yourAnswer: 'Your answer: {g}',
+    stepsTitle: 'Step by step', columnTitle: 'In a column', tableTitle: 'Multiplication table',
+    splitInto: 'Split {n} into {parts}:', check: 'Check: {expr} ✓',
+    split5: 'Split {b} into 5 + {r}:', times10: 'Times 10: just add a 0 at the end!',
+    whichTimes: 'Which number times {d} makes {a}?', lookRow: 'Find {a} in row {d} of the table.',
+    places: ['Ones', 'Tens', 'Hundreds', 'Thousands'], placesIn: ['ones', 'tens', 'hundreds'],
+    carryTo: ['', 'carry 1 to the tens', 'carry 1 to the hundreds', 'carry 1 to the thousands'],
+    borrowFrom: ['', 'borrow 1 ten', 'borrow 1 hundred'],
+    write: 'write {d}', nothing: 'nothing to write',
+    colCarryOnly: '{place}: write the carried 1',
+    colCopy: '{place}: write {d}',
+    colBorrow: '{place}: {t} is less than {b}, so {borrow}: {t10} − {b} = {r}',
+    colAfter: '{place}: {orig} → {w} after borrowing: {w} − {b} = {r}',
+    colAfterCopy: '{place}: {orig} → {w} after borrowing, write {w}',
+    dg_timeout: "Time ran out. Let's see how to solve it!",
+    dg_generic: "Let's see how to solve it!",
+    dg_op: 'That would be {expr}. Look at the sign: {sign}',
+    dg_swap: 'Right digits, but in the wrong order!',
+    dg_carry: "Don't forget: {carry}!",
+    dg_extraTen: 'One ten too many. Check the tens!',
+    dg_borrow: 'We borrowed a ten, so the tens get 1 smaller!',
+    dg_fewTen: 'One ten too few. Check the tens!',
+    dg_flip: "Careful: in the {place} it's {t} − {b}, not {b} − {t}. Borrow first!",
+    dg_onlyOnes: 'The tens are right. Check the ones!',
+    dg_onlyTens: 'The ones are right. Check the tens!',
+    dg_off1: 'So close, off by just 1!',
+    dg_close: 'Close, off by {d}.',
+    dg_fact: '{g} is {x} × {y}, but we need {a} × {b}.',
+    dg_divCheck: 'Check: {d} × {g} = {p}, not {a}.'
+  },
+  ru: {
+    showHow: 'Покажи, как 💡', next: 'Дальше ➜', gotIt: 'Понятно! ➜', yourAnswer: 'Твой ответ: {g}',
+    stepsTitle: 'По шагам', columnTitle: 'Столбиком', tableTitle: 'Таблица умножения',
+    splitInto: 'Разложим {n} на {parts}:', check: 'Проверка: {expr} ✓',
+    split5: 'Разложим {b} на 5 + {r}:', times10: 'Умножить на 10 — просто допиши 0 в конце!',
+    whichTimes: 'На какое число умножить {d}, чтобы получилось {a}?', lookRow: 'Найди {a} в строке {d} таблицы.',
+    places: ['Единицы', 'Десятки', 'Сотни', 'Тысячи'], placesIn: ['единицах', 'десятках', 'сотнях'],
+    carryTo: ['', '1 переносим в десятки', '1 переносим в сотни', '1 переносим в тысячи'],
+    borrowFrom: ['', 'занимаем 1 десяток', 'занимаем 1 сотню'],
+    write: 'пишем {d}', nothing: 'ничего не пишем',
+    colCarryOnly: '{place}: пишем перенесённую 1',
+    colCopy: '{place}: пишем {d}',
+    colBorrow: '{place}: из {t} нельзя вычесть {b}, {borrow}: {t10} − {b} = {r}',
+    colAfter: '{place}: {orig} → {w}, потому что мы заняли: {w} − {b} = {r}',
+    colAfterCopy: '{place}: {orig} → {w}, потому что мы заняли, пишем {w}',
+    dg_timeout: 'Время вышло. Давай посмотрим, как решать!',
+    dg_generic: 'Давай разберёмся, как решать!',
+    dg_op: 'Это было бы {expr}. Посмотри на знак: {sign}',
+    dg_swap: 'Цифры верные, но перепутан порядок!',
+    dg_carry: 'Не забудь: {carry}!',
+    dg_extraTen: 'Лишний десяток. Проверь десятки!',
+    dg_borrow: 'Мы заняли десяток, значит, десятков становится на 1 меньше!',
+    dg_fewTen: 'Не хватает десятка. Проверь десятки!',
+    dg_flip: 'Осторожно: в {place} {t} − {b}, а не {b} − {t}. Сначала займи!',
+    dg_onlyOnes: 'Десятки верные. Проверь единицы!',
+    dg_onlyTens: 'Единицы верные. Проверь десятки!',
+    dg_off1: 'Совсем близко, ошибка всего на 1!',
+    dg_close: 'Близко, ошибка на {d}.',
+    dg_fact: '{g} — это {x} × {y}, а нам нужно {a} × {b}.',
+    dg_divCheck: 'Проверим: {d} × {g} = {p}, а не {a}.'
+  },
+  pl: {
+    showHow: 'Pokaż, jak 💡', next: 'Dalej ➜', gotIt: 'Rozumiem! ➜', yourAnswer: 'Twoja odpowiedź: {g}',
+    stepsTitle: 'Krok po kroku', columnTitle: 'Pisemnie', tableTitle: 'Tabliczka mnożenia',
+    splitInto: 'Rozłóżmy {n} na {parts}:', check: 'Sprawdzenie: {expr} ✓',
+    split5: 'Rozłóżmy {b} na 5 + {r}:', times10: 'Razy 10 — dopisz 0 na końcu!',
+    whichTimes: 'Przez jaką liczbę pomnożyć {d}, żeby wyszło {a}?', lookRow: 'Znajdź {a} w wierszu {d} tabliczki.',
+    places: ['Jedności', 'Dziesiątki', 'Setki', 'Tysiące'], placesIn: ['jednościach', 'dziesiątkach', 'setkach'],
+    carryTo: ['', '1 przenosimy do dziesiątek', '1 przenosimy do setek', '1 przenosimy do tysięcy'],
+    borrowFrom: ['', 'pożyczamy 1 dziesiątkę', 'pożyczamy 1 setkę'],
+    write: 'piszemy {d}', nothing: 'nic nie piszemy',
+    colCarryOnly: '{place}: piszemy przeniesioną 1',
+    colCopy: '{place}: piszemy {d}',
+    colBorrow: '{place}: od {t} nie odejmiemy {b}, więc {borrow}: {t10} − {b} = {r}',
+    colAfter: '{place}: {orig} → {w}, bo pożyczyliśmy: {w} − {b} = {r}',
+    colAfterCopy: '{place}: {orig} → {w}, bo pożyczyliśmy, piszemy {w}',
+    dg_timeout: 'Czas minął. Zobaczmy, jak to rozwiązać!',
+    dg_generic: 'Zobaczmy, jak to rozwiązać!',
+    dg_op: 'To byłoby {expr}. Spójrz na znak: {sign}',
+    dg_swap: 'Dobre cyfry, ale w złej kolejności!',
+    dg_carry: 'Nie zapomnij: {carry}!',
+    dg_extraTen: 'O jedną dziesiątkę za dużo. Sprawdź dziesiątki!',
+    dg_borrow: 'Pożyczyliśmy dziesiątkę, więc dziesiątek jest o 1 mniej!',
+    dg_fewTen: 'O jedną dziesiątkę za mało. Sprawdź dziesiątki!',
+    dg_flip: 'Uwaga: w {place} jest {t} − {b}, a nie {b} − {t}. Najpierw pożycz!',
+    dg_onlyOnes: 'Dziesiątki są dobrze. Sprawdź jedności!',
+    dg_onlyTens: 'Jedności są dobrze. Sprawdź dziesiątki!',
+    dg_off1: 'Blisko, różnica tylko o 1!',
+    dg_close: 'Blisko, różnica o {d}.',
+    dg_fact: '{g} to {x} × {y}, a potrzebujemy {a} × {b}.',
+    dg_divCheck: 'Sprawdźmy: {d} × {g} = {p}, a nie {a}.'
+  }
+};
+for (const l in HELP_I18N) Object.assign(I18N[l], HELP_I18N[l]);
 const LOCALE = { en: 'en-GB', ru: 'ru-RU', pl: 'pl-PL' };
 
 /* =====================================================================
@@ -689,7 +840,7 @@ const S = load();
 const t = (k, vars) => {
   let s = (I18N[S.settings.lang] || I18N.en)[k];
   if (s === undefined) s = I18N.en[k];
-  if (vars && typeof s === 'string') for (const v in vars) s = s.replace('{' + v + '}', vars[v]);
+  if (vars && typeof s === 'string') for (const v in vars) s = s.split('{' + v + '}').join(vars[v]);
   return s;
 };
 const pick = a => a[Math.floor(Math.random() * a.length)];
@@ -981,6 +1132,7 @@ function goHome() {
   else show('home');
 }
 window.addEventListener('popstate', () => {
+  if (!$('#howto').classList.contains('hidden')) { try { history.pushState({ capy: 1 }, ''); } catch (e) {} closeHowto(); return; }
   if (cur === 'game' && G) { try { history.pushState({ capy: 1 }, ''); } catch (e) {} openModal(); return; }
   if (cur !== 'home') { closeModal(true); show('home'); }
 });
@@ -1102,6 +1254,7 @@ function renderInput() {
 function nextQ() {
   if (G.i >= G.count) return finish(true);
   G.input = ''; G.locked = false; G.pending = null;
+  $('#wrongPanel').classList.add('hidden'); $('#pad').classList.remove('hidden'); closeHowto();
   const q = G.list[G.i];
   $('#q').innerHTML = `<span class="n">${q.a}</span><span class="o">${SYM[q.op]}</span><span class="n">${q.b}</span><span class="o">=</span><span class="ans empty" id="ans"></span>`;
   $('#qFb').innerHTML = '&nbsp;';
@@ -1110,10 +1263,10 @@ function nextQ() {
   setCapy('normal');
   G.qStart = performance.now();
 }
-function later(fn, ms) {
+function later(fn, ms) { // ms = null → wait for the child to tap "Next"
   G.pending = () => { clearTimeout(G.pendTO); G.pending = null; fn(); };
-  G.pendAt = performance.now();
-  G.pendTO = setTimeout(G.pending, ms);
+  G.pendAt = performance.now(); G.pendMs = ms;
+  if (ms) G.pendTO = setTimeout(G.pending, ms);
 }
 function press(k) {
   if (!G || cur !== 'game' || G.pm) return;
@@ -1186,8 +1339,200 @@ function bad(given) {
   if (lives.length) { const l = lives[lives.length - 1]; l.classList.add('lost'); }
   else { const bd = $('#badge'); if (bd) anim(bd, 'flash'); }
   const over = G.timeOver || G.mistakes > G.lives;
-  later(over ? () => finish(false, G.timeOver ? 'time' : 'mistakes') : () => { G.i++; nextQ(); }, over ? 2100 : 2000);
+  $('#wpMsg').textContent = '🧐 ' + diagnose(q, given);
+  $('#pad').classList.add('hidden'); $('#wrongPanel').classList.remove('hidden');
+  later(over ? () => finish(false, G.timeOver ? 'time' : 'mistakes') : () => { G.i++; nextQ(); }, null);
 }
+
+/* =====================================================================
+   HELP AFTER A MISTAKE: what probably went wrong + "Show me how"
+   ===================================================================== */
+const digs = n => String(n).split('').reverse().map(Number); // ones first
+const PLACE_COLOR = ['#E0453C', '#1E8A4D', '#7C5CFF', '#D97706'];
+
+// Guess the slip from the number the child typed
+function diagnose(q, given) {
+  if (given === null) return t('dg_timeout');
+  const g = parseInt(given, 10), { a, b, op, ans } = q;
+  const other = { add: [['sub', a - b]], sub: [['add', a + b]], mul: [['add', a + b]], div: [['sub', a - b], ['mul', a * b]] }[op];
+  for (const [o, v] of other) if (g === v) return t('dg_op', { expr: `${a} ${SYM[o]} ${b}`, sign: SYM[op] });
+  const gs = String(g), as = String(ans);
+  if (gs.length > 1 && gs.split('').reverse().join('') === as) return t('dg_swap');
+  if (op === 'add') {
+    const A = digs(a), B = digs(b), carryInto = [];
+    let c = 0;
+    for (let i = 0; i < Math.max(A.length, B.length); i++) { const s = (A[i] || 0) + (B[i] || 0) + c; c = s >= 10 ? 1 : 0; if (c) carryInto[i + 1] = true; }
+    for (const k of [1, 2]) if (carryInto[k] && g === ans - 10 ** k) return t('dg_carry', { carry: t('carryTo')[k] });
+    if (g === ans + 10) return t('dg_extraTen');
+  }
+  if (op === 'sub') {
+    const A = digs(a), B = digs(b);
+    const flip = Number(A.map((d, i) => Math.abs(d - (B[i] || 0))).reverse().join(''));
+    const fi = A.findIndex((d, i) => d < (B[i] || 0));
+    if (flip === g && fi >= 0) return t('dg_flip', { place: t('placesIn')[fi], t: A[fi], b: B[fi] });
+    if (g === ans + 10 && A[0] < (B[0] || 0)) return t('dg_borrow'); // forgot that the tens lent 1
+    if (g === ans - 10) return t('dg_fewTen');
+  }
+  if (op === 'div' && g > 0) return t('dg_divCheck', { d: b, g, p: b * g, a });
+  if (Math.abs(g - ans) === 1) return t('dg_off1');
+  if ((op === 'add' || op === 'sub') && gs.length === as.length && as.length >= 2) {
+    if (gs.slice(0, -1) === as.slice(0, -1)) return t('dg_onlyOnes');
+    if (gs.slice(-1) === as.slice(-1)) return t('dg_onlyTens');
+  }
+  if (op === 'mul') {
+    for (const [k, o] of [[a, b], [b, a]]) if (g % k === 0 && g / k >= 1 && g / k <= 99 && g / k !== o) return t('dg_fact', { g, x: k, y: g / k, a, b });
+    if (a <= 10 && b <= 10) for (let x = 2; x <= 10; x++) if (g % x === 0 && g / x >= 2 && g / x <= 10) return t('dg_fact', { g, x, y: g / x, a, b });
+  }
+  if (Math.abs(g - ans) <= 3) return t('dg_close', { d: Math.abs(g - ans) });
+  return t('dg_generic');
+}
+
+// Mental-math steps, the way it's taught at school
+function stepsFor(q) {
+  const { a, b, op, ans } = q, out = [];
+  if (op === 'add' || op === 'sub') {
+    const big = op === 'add' ? Math.max(a, b) : a, small = op === 'add' ? Math.min(a, b) : b;
+    const parts = digs(small).map((d, i) => d * 10 ** i).filter(Boolean).reverse(); // 17 → [10, 7]
+    let cur = big;
+    for (const p of parts.slice(0, -1)) cur += op === 'add' ? p : -p;
+    const last = parts[parts.length - 1], r = cur % 10;
+    if (last < 10 && r) { // go through the ten: 49 + 7 → 49 + 1 + 6, 75 − 6 → 75 − 5 − 1
+      if (op === 'add' && r + last > 10) parts.splice(-1, 1, 10 - r, last - (10 - r));
+      if (op === 'sub' && last > r) parts.splice(-1, 1, r, last - r);
+    }
+    if (parts.length > 1) out.push({ t: t('splitInto', { n: small, parts: parts.join(' + ') }), cls: 'intro' });
+    let v = big;
+    for (const p of parts) { const nv = op === 'add' ? v + p : v - p; out.push({ t: `${v} ${SYM[op]} ${p} = ${nv}` }); v = nv; }
+    out[out.length - 1].cls = 'final';
+    out.push({ t: t('check', { expr: op === 'add' ? `${ans} − ${small} = ${big}` : `${ans} + ${b} = ${a}` }), cls: 'check' });
+  } else if (op === 'mul') {
+    const x = Math.min(a, b), y = Math.max(a, b);
+    if (y <= 10) {
+      if (y === 10) { out.push({ t: t('times10'), cls: 'intro' }); out.push({ t: `${x} × 10 = ${x * 10}`, cls: 'final' }); }
+      else if (x <= 5) out.push({ t: `${a} × ${b} = ${Array(x).fill(y).join(' + ')} = ${ans}`, cls: 'final' });
+      else {
+        const r = y - 5;
+        out.push({ t: t('split5', { b: y, r }), cls: 'intro' });
+        out.push({ t: `${x} × 5 = ${x * 5}` }); out.push({ t: `${x} × ${r} = ${x * r}` });
+        out.push({ t: `${x * 5} + ${x * r} = ${ans}`, cls: 'final' });
+      }
+    } else { // a two-digit factor: split it into tens + ones
+      const [m, s] = x <= 10 ? [x, y] : [y, x];
+      const T = s - s % 10, O = s % 10;
+      out.push({ t: t('splitInto', { n: s, parts: `${T} + ${O}` }), cls: 'intro' });
+      out.push({ t: `${m} × ${T} = ${m * T}` }); out.push({ t: `${m} × ${O} = ${m * O}` });
+      out.push({ t: `${m * T} + ${m * O} = ${ans}`, cls: 'final' });
+    }
+  } else { // division a ÷ b = ans
+    if (ans <= 10 && b <= 10) {
+      out.push({ t: t('whichTimes', { d: b, a }), cls: 'intro' });
+      out.push({ t: `${b} × ${ans} = ${a}` });
+      out.push({ t: `${a} ÷ ${b} = ${ans}`, cls: 'final' });
+    } else {
+      const q1 = ans - ans % 10, q2 = ans % 10, p1 = b * q1, p2 = b * q2;
+      out.push({ t: t('splitInto', { n: a, parts: `${p1} + ${p2}` }), cls: 'intro' });
+      out.push({ t: `${p1} ÷ ${b} = ${q1}` }); out.push({ t: `${p2} ÷ ${b} = ${q2}` });
+      out.push({ t: `${q1} + ${q2} = ${ans}`, cls: 'final' });
+    }
+    out.push({ t: t('check', { expr: `${b} × ${ans} = ${a}` }), cls: 'check' });
+  }
+  return out;
+}
+
+// Column addition / subtraction (сложение и вычитание столбиком)
+function columnHTML(q) {
+  const { a, b, op, ans } = q, A = digs(a), B = digs(b), R = digs(ans), P = t('places');
+  const n = Math.max(A.length, B.length, R.length);
+  const above = Array(n).fill(''), crossed = Array(n).fill(false), lines = [];
+  if (op === 'add') {
+    let c = 0;
+    for (let i = 0; i < n; i++) {
+      const terms = [A[i], B[i]].filter(v => v !== undefined); if (c) terms.push(c);
+      const s = terms.reduce((x, y) => x + y, 0), nc = s >= 10 ? 1 : 0;
+      let txt;
+      if (A[i] === undefined && B[i] === undefined) txt = t('colCarryOnly', { place: P[i] });
+      else if (terms.length === 1) txt = t('colCopy', { place: P[i], d: s });
+      else { txt = `${P[i]}: ${terms.join(' + ')} = ${s}`; if (nc) txt += ` → ${t('write', { d: s % 10 })}, ${t('carryTo')[i + 1]}`; }
+      lines.push({ i, txt });
+      if (nc) above[i + 1] = '1';
+      c = nc;
+    }
+  } else {
+    const W = A.slice();
+    for (let i = 0; i < A.length; i++) {
+      const db = B[i];
+      if (db !== undefined && W[i] < db) {
+        let j = i + 1;
+        while (W[j] === 0) { W[j] = 9; above[j] = '9'; crossed[j] = true; j++; }
+        W[j] -= 1; above[j] = String(W[j]); crossed[j] = true;
+        const tcur = W[i]; W[i] += 10; above[i] = String(W[i]); crossed[i] = true;
+        const pl = tcur !== A[i] ? `${P[i]} (${A[i]} → ${tcur})` : P[i]; // already lent 1 to the right
+        lines.push({ i, txt: t('colBorrow', { place: pl, t: tcur, b: db, borrow: t('borrowFrom')[i + 1], t10: W[i], r: W[i] - db }) });
+      } else {
+        const changed = W[i] !== A[i], r = W[i] - (db || 0);
+        const lead0 = i === A.length - 1 && i > 0 && r === 0;
+        let txt;
+        if (db === undefined) txt = changed ? (lead0 ? `${P[i]}: ${A[i]} → ${W[i]}, ${t('nothing')}` : t('colAfterCopy', { place: P[i], orig: A[i], w: W[i] }))
+                                            : t('colCopy', { place: P[i], d: W[i] });
+        else {
+          txt = changed ? t('colAfter', { place: P[i], orig: A[i], w: W[i], b: db, r }) : `${P[i]}: ${W[i]} − ${db} = ${r}`;
+          if (lead0) txt += ` → ${t('nothing')}`;
+        }
+        lines.push({ i, txt });
+      }
+    }
+  }
+  const idx = [...Array(n).keys()].reverse(); // left (highest place) → right (ones)
+  const row = (cls, first, f) => `<tr class="${cls}"><td class="sg">${first}</td>${idx.map(f).join('')}</tr>`;
+  return `<div class="colcalc"><table>
+    ${row('mk', '', i => `<td>${above[i]}</td>`)}
+    ${row('', '', i => `<td class="${crossed[i] ? 'x' : ''}">${A[i] ?? ''}</td>`)}
+    ${row('', SYM[op], i => `<td>${B[i] ?? ''}</td>`)}
+    ${row('res', '', i => `<td style="color:${PLACE_COLOR[i]}">${R[i] ?? ''}</td>`)}
+  </table><ul>${lines.map(l => `<li style="color:${PLACE_COLOR[l.i]}">${l.txt}</li>`).join('')}</ul></div>`;
+}
+
+// Multiplication table with the right row (and cells) highlighted
+function tableHTML(q) {
+  const { a, b, op, ans } = q;
+  let row, other;
+  if (op === 'mul') { if (a <= 10) { row = a; other = b; } else if (b <= 10) { row = b; other = a; } else return ''; }
+  else { if (b > 10) return ''; row = b; other = ans; }
+  const cols = other <= 10 ? [other] : [Math.floor(other / 10), other % 10].filter(Boolean);
+  const head = `<tr><th>×</th>${[...Array(10).keys()].map(c => `<th class="${cols.includes(c + 1) ? 'col' : ''}">${c + 1}</th>`).join('')}</tr>`;
+  const body = [...Array(10).keys()].map(r0 => {
+    const r = r0 + 1;
+    return `<tr class="${r === row ? 'row' : ''}"><th>${r}</th>${[...Array(10).keys()].map(c0 => {
+      const c = c0 + 1;
+      return `<td class="${r === row && cols.includes(c) ? 'hit' : ''}">${r * c}</td>`;
+    }).join('')}</tr>`;
+  }).join('');
+  const notes = [];
+  if (op === 'div' && other <= 10) notes.push(t('lookRow', { a, d: row }));
+  if (other > 10) { const T = Math.floor(other / 10); notes.push(`${row} × ${T} = ${row * T} → ${row} × ${T * 10} = ${row * T * 10}`); }
+  return `<table class="mtable">${head}${body}</table>${notes.map(s => `<p class="tbl-note">${s}</p>`).join('')}`;
+}
+
+function openHowto() {
+  if (!G) return;
+  const q = G.list[G.i], w = G.wrongs[G.wrongs.length - 1];
+  $('#htQ').textContent = `${qText(q)} = ${q.ans}`;
+  $('#htYou').textContent = !w || w.g === null ? '⏰ ' + t('timeout') : t('yourAnswer', { g: w.g });
+  $('#htCapy').innerHTML = capy({ mood: 'happy', acc: ['glasses'] });
+  const steps = stepsFor(q).map((s, i) => `<li class="${s.cls || ''}" style="animation-delay:${0.25 + i * 0.45}s">${s.t}</li>`).join('');
+  let extra = '';
+  if (q.op === 'add' || q.op === 'sub') extra = `<h3>✏️ ${t('columnTitle')}</h3>${columnHTML(q)}`;
+  else { const tb = tableHTML(q); if (tb) extra = `<h3>🔢 ${t('tableTitle')}</h3>${tb}`; }
+  $('#htBody').innerHTML = `<h3>🪜 ${t('stepsTitle')}</h3><ol class="steps">${steps}</ol>${extra}`;
+  $('#htOk').textContent = t('gotIt');
+  const h = $('#howto'); h.classList.remove('hidden'); h.scrollTop = 0;
+  sfx('tap');
+  track(`howto-${q.op}`, `Show me how: ${q.op}`);
+}
+function closeHowto() { $('#howto').classList.add('hidden'); }
+$('#howBtn').addEventListener('click', openHowto);
+$('#nextBtn').addEventListener('click', () => { sfx('tap'); if (G && G.pending) G.pending(); });
+$('#htOk').addEventListener('click', () => { sfx('tap'); closeHowto(); if (G && G.pending) G.pending(); });
 
 /* ---- timer ---- */
 function startTimer() {
@@ -1235,7 +1580,7 @@ function closeModal(silent) {
   $('#modal').classList.add('hidden');
   if (!G) return;
   G.pm = false; G.tLast = performance.now();
-  if (G.pending && !silent) { G.pendAt = performance.now(); G.pendTO = setTimeout(G.pending, 700); }
+  if (G.pending && G.pendMs && !silent) { G.pendAt = performance.now(); G.pendTO = setTimeout(G.pending, 700); }
 }
 $('#quitBtn').addEventListener('click', () => { sfx('tap'); openModal(); });
 $('#mNo').addEventListener('click', () => { sfx('tap'); closeModal(); });
@@ -1256,7 +1601,7 @@ document.addEventListener('keydown', e => {
   if (/^[0-9]$/.test(e.key)) k = e.key;
   else if (e.key === 'Backspace') k = 'del';
   else if (e.key === 'Enter') k = 'ok';
-  else if (e.key === 'Escape') { openModal(); return; }
+  else if (e.key === 'Escape') { if (!$('#howto').classList.contains('hidden')) closeHowto(); else openModal(); return; }
   if (!k) return;
   e.preventDefault(); press(k);
   const b = $(`#pad [data-k="${k}"]`); if (b) { b.classList.add('press'); setTimeout(() => b.classList.remove('press'), 90); }
