@@ -124,7 +124,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .langs{display:flex;gap:6px}
 .top-right{display:flex;gap:8px;align-items:center}
 .install{padding:9px 12px;font-size:14px;font-weight:900;border-radius:12px;background:var(--purple);border-color:var(--purple-d);box-shadow:0 3px 0 var(--purple-d);color:#fff;animation:pulse 2.2s infinite}
-.langs button{padding:8px 11px;font-size:14px;font-weight:900;border-radius:12px}
+.langs button{padding:8px 9px;font-size:14px;font-weight:900;border-radius:12px}
 .hero{display:flex;align-items:center;gap:8px;margin-top:6px;position:relative}
 .title-wrap{flex:1;min-width:0}
 .logo{font-size:44px;line-height:.95;font-weight:900;letter-spacing:-1px;color:var(--ink)}
@@ -164,6 +164,13 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .times button[data-time="0"]{font-size:22px;line-height:1.1}
 .start{font-size:28px;padding:18px}
 .start::after{content:' 🚀'}
+.home-start{display:flex;gap:8px;align-items:stretch}
+.home-start .start{flex:1;min-width:0}
+.mine{flex:none;width:96px;padding:6px 4px;font-size:13px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.mine .ico{font-size:22px}
+.mine small{font-size:11px;opacity:.85}
+.tricky.weak span{border-color:var(--teal)}
+.tricky.weak span small{color:var(--teal-d)}
 .hist-link{
   margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
   padding:12px 14px;border-radius:18px;font-size:16px;
@@ -381,6 +388,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
         <button class="chip" data-lang="en">EN</button>
         <button class="chip" data-lang="ru">RU</button>
         <button class="chip" data-lang="pl">PL</button>
+        <button class="chip" data-lang="be">BE</button>
       </div>
       <div class="top-right">
         <button class="chip install hidden" id="installBtn">📲 <span data-i="install"></span></button>
@@ -429,7 +437,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     <div class="times" id="times"></div>
     <p class="cap" id="timeCap"></p>
 
-    <div class="start-wrap"><button class="big-btn start" id="startBtn"><span data-i="start"></span></button></div>
+    <div class="start-wrap home-start"><button class="big-btn start" id="startBtn"><span data-i="start"></span></button><button class="big-btn alt mine hidden" id="mineBtn"><span class="ico">🎯</span><span data-i="mistBtn"></span><small id="mineCnt"></small></button></div>
     <button class="chip hist-link" id="histBtn"><span>📒 <span data-i="history"></span></span><small id="lastRes"></small></button>
   </section>
 
@@ -518,7 +526,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
 /* =====================================================================
-   TEXTS (English / Russian / Polish)
+   TEXTS (English / Russian / Polish / Belarusian)
    ===================================================================== */
 const I18N = {
   en: {
@@ -703,10 +711,71 @@ const I18N = {
       'Kapibary żyją w Ameryce Południowej, nad rzekami i jeziorami.',
       'Kapibary żyją w grupach po 10–20 — jak cała klasa!'
     ]
+  },
+  be: {
+    appSub: 'Матэматыка з капібарай',
+    tapCapy: '👆 Націсні на капібару!',
+    whatPractice: 'Што трэніруем?',
+    op_add: 'Складанне', op_sub: 'Адніманне', op_mul: 'Множанне', op_div: 'Дзяленне', op_mix: 'Усё разам',
+    level: 'Складанасць',
+    lv_easy: 'Лёгка', lv_medium: 'Сярэдне', lv_hard: 'Складана',
+    lvd_easy: 'Можна 3 памылкі · без таймера',
+    lvd_medium: 'Можна 3 памылкі · 20 с на прыклад',
+    lvd_hard: 'Без памылак · 10 с на прыклад',
+    howMany: 'Колькі прыкладаў?',
+    df_simple: 'Проста', df_medium: 'Сярэдне', df_difficult: 'Складана', df_hardcore: 'Хардкор',
+    dfd_simple: 'Лікі да 30',
+    dfd_medium: 'Да 50 · заўсёды з пераходам праз дзясятак',
+    dfd_difficult: 'Да 100 · без лёгкіх прыкладаў',
+    dfd_hardcore: 'Да 200 · без лёгкіх прыкладаў',
+    mistTitle: 'Колькі можна памыліцца',
+    mist_inf: 'Колькі заўгодна', mist_3: '3 памылкі, на 4-й гульня скончыцца', mist_0: 'Першая памылка — канец гульні',
+    timeTitle: 'Час на ўсе 10 прыкладаў',
+    noLimit: 'Без абмежавання часу', timeCap: '{s} с на ўсе 10 · прыкладна {e} с на прыклад',
+    eg: 'напрыклад',
+    timeUpLine: 'Гэтым разам гадзіннік апярэдзіў капібару. Паспрабуй яшчэ раз!',
+    start: 'Паехалі!',
+    history: 'Мае вынікі',
+    noGames: 'пакуль няма гульняў',
+    noMistakes: 'Без памылак!',
+    answer: 'Адказ:',
+    timeUp: 'Час скончыўся!',
+    cheers: ['Супер!', 'Малайчына!', 'Выдатна!', 'Капібарна!', 'Цудоўна!', 'Так трымаць!', 'Ура!', 'Клас!'],
+    oops: ['Ой!', 'Амаль!', 'Не зусім!', 'Хм…'],
+    inARow: '🔥 {n} запар!',
+    quitQ: 'Скончыць гульню?',
+    quitSub: 'Гэтая гульня не захаваецца.',
+    yes: 'Скончыць', no: 'Гуляць далей',
+    resPerfect: 'Ідэальна!', resGreat: 'Малайчына!', resOk: 'Атрымалася!', resOver: 'Гульня скончана',
+    winLines: ['Капібара ганарыцца табой!', 'Ты зорка матэматыкі!', 'Капібара дае пяць! 🐾'],
+    perfectLine: 'Ніводнай памылкі! Капібара атрымлівае карону 👑',
+    overLine: 'Капібара пайшла грэцца ў цёплую ванну. Паспрабуй яшчэ раз!',
+    stCorrect: 'Правільна', stMistakes: 'Памылкі', stTime: 'Час', stAvg: 'На прыклад', stStreak: 'Лепшая серыя',
+    review: 'Запомнім гэтыя',
+    you: 'ты', timeout: 'час скончыўся',
+    playAgain: 'Яшчэ раз', menu: 'Меню',
+    histEmpty: 'Пакуль няма гульняў. Давай згуляем!',
+    sGames: 'Гульні', sSolved: 'Рашана', sPerfect: 'Ідэальных',
+    accTitle: 'Дакладнасць', trickyTitle: 'Цяжкія прыклады', recentTitle: 'Апошнія гульні',
+    of: 'з', notFinished: 'не скончана',
+    clear: 'Ачысціць гісторыю', clearArmed: 'Націсні яшчэ раз, каб усё выдаліць',
+    notSaved: '⚠️ Гэты браўзер не захоўвае вынікі — гісторыя знікне.',
+    install: 'Усталяваць',
+    sec: 'с',
+    facts: [
+      'Капібары — самыя вялікія грызуны ў свеце!',
+      'Капібары выдатна плаваюць — на лапах у іх ёсць маленькія перапонкі.',
+      'Капібара можа прабыць пад вадой каля 5 хвілін!',
+      'У некаторых заапарках Японіі капібары зімой грэюцца ў гарачых ваннах.',
+      'Капібара з’ядае каля 3 кг травы за дзень!',
+      'Зубы ў капібары растуць усё жыццё.',
+      'Капібары жывуць у Паўднёвай Амерыцы, каля рэк і азёр.',
+      'Капібары жывуць групамі па 10–20 — як цэлы клас!'
+    ]
   }
 };
 /* =====================================================================
-   TEXTS FOR "WHAT WENT WRONG" + "SHOW ME HOW"
+   TEXTS FOR "WHAT WENT WRONG" + "SHOW ME HOW\"
    ===================================================================== */
 const HELP_I18N = {
   en: {
@@ -801,13 +870,61 @@ const HELP_I18N = {
     dg_close: 'Blisko, różnica o {d}.',
     dg_fact: '{g} to {x} × {y}, a potrzebujemy {a} × {b}.',
     dg_divCheck: 'Sprawdźmy: {d} × {g} = {p}, a nie {a}.'
+  },
+  be: {
+    showHow: 'Пакажы, як 💡', next: 'Далей ➜', gotIt: 'Зразумела! ➜', yourAnswer: 'Твой адказ: {g}',
+    stepsTitle: 'Па кроках', columnTitle: 'Слупком', tableTitle: 'Табліца множання',
+    splitInto: 'Раскладзём {n} на {parts}:', check: 'Праверка: {expr} ✓',
+    split5: 'Раскладзём {b} на 5 + {r}:', times10: 'Памножыць на 10 — проста дапішы 0 у канцы!',
+    whichTimes: 'На які лік памножыць {d}, каб атрымалася {a}?', lookRow: 'Знайдзі {a} у радку {d} табліцы.',
+    places: ['Адзінкі', 'Дзясяткі', 'Сотні', 'Тысячы'], placesIn: ['адзінках', 'дзясятках', 'сотнях'],
+    carryTo: ['', '1 пераносім у дзясяткі', '1 пераносім у сотні', '1 пераносім у тысячы'],
+    borrowFrom: ['', 'займаем 1 дзясятак', 'займаем 1 сотню'],
+    write: 'пішам {d}', nothing: 'нічога не пішам',
+    colCarryOnly: '{place}: пішам перанесеную 1',
+    colCopy: '{place}: пішам {d}',
+    colBorrow: '{place}: з {t} нельга адняць {b}, {borrow}: {t10} − {b} = {r}',
+    colAfter: '{place}: {orig} → {w}, бо мы занялі: {w} − {b} = {r}',
+    colAfterCopy: '{place}: {orig} → {w}, бо мы занялі, пішам {w}',
+    dg_timeout: 'Час скончыўся. Давай паглядзім, як рашаць!',
+    dg_generic: 'Давай разбярэмся, як рашаць!',
+    dg_op: 'Гэта было б {expr}. Паглядзі на знак: {sign}',
+    dg_swap: 'Лічбы правільныя, але пераблытаны парадак!',
+    dg_carry: 'Не забудзь: {carry}!',
+    dg_extraTen: 'Лішні дзясятак. Правер дзясяткі!',
+    dg_borrow: 'Мы занялі дзясятак, значыць, дзясяткаў становіцца на 1 менш!',
+    dg_fewTen: 'Не хапае дзясятка. Правер дзясяткі!',
+    dg_flip: 'Асцярожна: у {place} {t} − {b}, а не {b} − {t}. Спачатку займі!',
+    dg_onlyOnes: 'Дзясяткі правільныя. Правер адзінкі!',
+    dg_onlyTens: 'Адзінкі правільныя. Правер дзясяткі!',
+    dg_off1: 'Зусім блізка, памылка ўсяго на 1!',
+    dg_close: 'Блізка, памылка на {d}.',
+    dg_fact: '{g} — гэта {x} × {y}, а нам трэба {a} × {b}.',
+    dg_divCheck: 'Праверым: {d} × {g} = {p}, а не {a}.'
   }
 };
 for (const l in HELP_I18N) Object.assign(I18N[l], HELP_I18N[l]);
 Object.assign(I18N.en, { retryIntro: "Let's fix the tricky ones! 💪", triesLeft: '{n} tries left', tryAgain: 'Try again ➜' });
 Object.assign(I18N.ru, { retryIntro: 'Давай разберём сложные! 💪', triesLeft: 'Осталось попыток: {n}', tryAgain: 'Ещё раз ➜' });
 Object.assign(I18N.pl, { retryIntro: 'Poprawmy trudne zadania! 💪', triesLeft: 'Pozostało prób: {n}', tryAgain: 'Jeszcze raz ➜' });
-const LOCALE = { en: 'en-GB', ru: 'ru-RU', pl: 'pl-PL' };
+Object.assign(I18N.be, { retryIntro: 'Давай разбяром складаныя! 💪', triesLeft: 'Засталося спроб: {n}', tryAgain: 'Яшчэ раз ➜' });
+// "Work on my mistakes" mode + the "still practising" list
+Object.assign(I18N.en, { mistBtn: 'My mistakes', op_mistakes: 'My mistakes', mistIntro: "Let's fix your last mistakes! 🎯", weakTitle: 'Still practising' });
+Object.assign(I18N.ru, { mistBtn: 'Мои ошибки', op_mistakes: 'Мои ошибки', mistIntro: 'Давай исправим последние ошибки! 🎯', weakTitle: 'Ещё тренируем' });
+Object.assign(I18N.pl, { mistBtn: 'Moje błędy', op_mistakes: 'Moje błędy', mistIntro: 'Poprawmy ostatnie błędy! 🎯', weakTitle: 'Jeszcze ćwiczymy' });
+Object.assign(I18N.be, { mistBtn: 'Мае памылкі', op_mistakes: 'Мае памылкі', mistIntro: 'Давай выправім апошнія памылкі! 🎯', weakTitle: 'Яшчэ трэніруем' });
+const LOCALE = { en: 'en-GB', ru: 'ru-RU', pl: 'pl-PL', be: 'be-BY' };
+// some browsers (e.g. Chrome on Android) have no Belarusian date data: then format the date by hand
+const hasLocale = l => { try { return Intl.DateTimeFormat.supportedLocalesOf([l]).length > 0; } catch (e) { return false; } };
+const BE_MONTHS = ['студз.', 'лют.', 'сак.', 'крас.', 'мая', 'чэрв.', 'ліп.', 'жн.', 'вер.', 'кастр.', 'ліст.', 'снеж.'];
+function dateFmt(lang) {
+  if (lang === 'be' && !hasLocale('be-BY')) {
+    const p2 = n => String(n).padStart(2, '0');
+    return { format: d => `${d.getDate()} ${BE_MONTHS[d.getMonth()]}, ${p2(d.getHours())}:${p2(d.getMinutes())}` };
+  }
+  return new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+}
+const numLocale = lang => lang === 'be' && !hasLocale('be-BY') ? 'ru-RU' : LOCALE[lang]; // same decimal comma
 
 /* =====================================================================
    STORAGE (results are kept on this device, in this browser)
@@ -816,10 +933,10 @@ const KEY = 'capymath.v1';
 let storageOK = true;
 function detectLang() {
   const l = (navigator.language || 'en').slice(0, 2).toLowerCase();
-  return l === 'ru' || l === 'pl' ? l : 'en';
+  return ['ru', 'pl', 'be'].includes(l) ? l : 'en';
 }
 function load() {
-  const def = { settings: { op: 'add', diff: 'medium', mist: '3', time: 0, lang: detectLang(), sound: true }, history: [] };
+  const def = { settings: { op: 'add', diff: 'medium', mist: '3', time: 0, lang: detectLang(), sound: true }, history: [], weak: {} };
   try {
     localStorage.setItem(KEY + '.test', '1'); localStorage.removeItem(KEY + '.test');
     const raw = localStorage.getItem(KEY);
@@ -832,7 +949,9 @@ function load() {
     st.mist = String(st.mist);
     if (![0, 30, 45, 60, 75, 90, 105, 120, 135, 150].includes(+st.time)) st.time = 0;
     st.time = +st.time;
-    return { settings: st, history: Array.isArray(d.history) ? d.history : [] };
+    if (!I18N[st.lang]) st.lang = def.settings.lang;
+    const weak = d.weak && typeof d.weak === 'object' && !Array.isArray(d.weak) ? d.weak : {};
+    return { settings: st, history: Array.isArray(d.history) ? d.history : [], weak };
   } catch (e) { storageOK = false; return def; }
 }
 function save() {
@@ -1027,7 +1146,8 @@ function plusOne(target) {
    EXERCISES
    ===================================================================== */
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
-const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148' };
+const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
+const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
 const COUNT = 10; // exercises per game
 const TIMES = [0, 30, 45, 60, 75, 90, 105, 120, 135, 150]; // 0 = no limit
 
@@ -1105,16 +1225,75 @@ function gen(op, diff) {
 }
 const qKey = q => q.a + q.op + q.b;
 const qText = q => `${q.a} ${SYM[q.op]} ${q.b}`;
+const mkQ = (op, a, b) => ({ a, b, op, ans: op === 'add' ? a + b : op === 'sub' ? a - b : op === 'mul' ? a * b : a / b });
+
+/* ---- difficult exercises ("weak" list): missed ones come back more often ----
+   S.weak = { "7mul8": { op, a, b, diff, misses, t } }, filled from normal games only.
+   Answered right (first try) the next time it shows up → removed. */
+const WEAK_MAX = 30, WEAK_SHARE = 0.2; // ~2 of 10 exercises come from the weak list or its neighbours
+function weakMiss(q, diff) {
+  const k = qKey(q), w = S.weak[k];
+  if (w) { w.misses++; w.t = Date.now(); }
+  else S.weak[k] = { op: q.op, a: q.a, b: q.b, diff, misses: 1, t: Date.now() };
+  const keys = Object.keys(S.weak);
+  if (keys.length > WEAK_MAX) keys.sort((x, y) => S.weak[x].t - S.weak[y].t).slice(0, keys.length - WEAK_MAX).forEach(x => delete S.weak[x]);
+}
+function weakHit(q) { delete S.weak[qKey(q)]; }
+// is this exercise one the generator could make for this operation and difficulty?
+function validQ(q, diff) {
+  if (!(q.a > 0 && q.b > 0 && Number.isInteger(q.ans) && q.ans > 0)) return false;
+  if (q.op === 'add' || q.op === 'sub') return addSubPool(q.op, diff).some(([a, b]) => a === q.a && b === q.b);
+  const P = mulPool(diff), has = (x, y) => [...P.table, ...(EXT_SHARE[diff] ? P.ext : [])].some(([m, n]) => (m === x && n === y) || (m === y && n === x));
+  return q.op === 'mul' ? has(q.a, q.b) : has(q.b, q.ans);
+}
+// similar exercises: one number stays, the other is ±1 (for ÷: same divisor and quotient ±1, or same quotient and divisor ±1)
+function neighbours(w, diff) {
+  const c = w.op === 'div'
+    ? [mkQ('div', w.b * (w.a / w.b + 1), w.b), mkQ('div', w.b * (w.a / w.b - 1), w.b), mkQ('div', (w.b + 1) * (w.a / w.b), w.b + 1), mkQ('div', (w.b - 1) * (w.a / w.b), w.b - 1)]
+    : [mkQ(w.op, w.a + 1, w.b), mkQ(w.op, w.a - 1, w.b), mkQ(w.op, w.a, w.b + 1), mkQ(w.op, w.a, w.b - 1)];
+  return c.filter(q => validQ(q, diff));
+}
+function weakPick(o, diff) {
+  const ws = Object.values(S.weak).filter(w => w.op === o && w.diff === diff);
+  if (!ws.length || Math.random() >= WEAK_SHARE) return null;
+  const w = pick(ws);
+  if (Math.random() < 0.6) return mkQ(w.op, w.a, w.b);
+  const nb = neighbours(w, diff);
+  return nb.length ? pick(nb) : mkQ(w.op, w.a, w.b);
+}
 function makeList(op, diff, count) {
   const base = ['add', 'sub', 'mul', 'div'];
   const ops = op === 'mix' ? shuffle(Array.from({ length: count }, (_, i) => base[i % 4])) : Array(count).fill(op);
   const seen = new Set();
   return ops.map(o => {
-    let q, tries = 0;
-    do { q = gen(o, diff); tries++; } while (seen.has(qKey(q)) && tries < 300);
+    let q = weakPick(o, diff), tries = 0;
+    if (q && seen.has(qKey(q))) q = null;
+    if (!q) do { q = gen(o, diff); tries++; } while (seen.has(qKey(q)) && tries < 300);
     seen.add(qKey(q));
     return q;
   });
+}
+
+/* ---- "Work on my mistakes": the last 10 different exercises answered wrong ---- */
+const MINE_MAX = 10;
+const SYM_OP = { '+': 'add', '−': 'sub', '×': 'mul', '÷': 'div' };
+function wrongQ(w) { // rebuild an exercise from a history entry (older entries only have the text)
+  if (w.op && w.x !== undefined) return mkQ(w.op, w.x, w.y);
+  const m = /^(\d+) (\S) (\d+)$/.exec(w.q || '');
+  return m && SYM_OP[m[2]] ? mkQ(SYM_OP[m[2]], +m[1], +m[3]) : null;
+}
+function lastMistakes() {
+  const out = [], seen = new Set();
+  for (const e of S.history) {
+    const ws = e.wrongs || [];
+    for (let i = ws.length - 1; i >= 0; i--) { // newest first
+      const q = wrongQ(ws[i]);
+      if (!q || seen.has(qKey(q))) continue;
+      seen.add(qKey(q)); out.push(q);
+      if (out.length >= MINE_MAX) return out;
+    }
+  }
+  return out;
 }
 
 /* =====================================================================
@@ -1166,10 +1345,13 @@ function renderHome() {
   if (!$('#times').children.length) $('#times').innerHTML = TIMES.map(s => `<button class="chip" data-time="${s}">${s || '∞'}</button>`).join('');
   $$('#times button').forEach(b => b.classList.toggle('sel', +b.dataset.time === st.time));
   $('#timeCap').textContent = st.time
-    ? '⏱ ' + t('timeCap', { s: st.time, e: (st.time / COUNT).toLocaleString(LOCALE[st.lang], { maximumFractionDigits: 1 }) })
+    ? '⏱ ' + t('timeCap', { s: st.time, e: (st.time / COUNT).toLocaleString(numLocale(st.lang), { maximumFractionDigits: 1 }) })
     : t('noLimit');
   const last = S.history[0];
-  $('#lastRes').textContent = last ? `${SYM[last.op] || '±'} ${last.correct}/${last.count} ${'⭐'.repeat(last.stars || 0)}` : t('noGames');
+  $('#lastRes').textContent = last ? `${opIcon(last.op)} ${last.correct}/${last.count} ${'⭐'.repeat(last.stars || 0)}` : t('noGames');
+  const mine = lastMistakes().length;
+  $('#mineBtn').classList.toggle('hidden', !mine);
+  $('#mineCnt').textContent = mine ? `${mine} ✗` : '';
   if (!heroDrawn) { $('#heroCapy').innerHTML = capy({ mood: 'happy', acc: ['orange'], water: true }); heroDrawn = true; }
 }
 let heroDrawn = false, sampleText = '', sampleKey = '';
@@ -1182,6 +1364,7 @@ $('#mists').addEventListener('click', e => { const b = e.target.closest('button'
 $('#times').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setSetting('time', +b.dataset.time); });
 $('#soundBtn').addEventListener('click', () => { S.settings.sound = !S.settings.sound; save(); renderHome(); sfx('ok'); });
 $('#startBtn').addEventListener('click', () => { sfx('ok'); startGame(); });
+$('#mineBtn').addEventListener('click', () => { sfx('ok'); startGame('mine'); });
 $('#histBtn').addEventListener('click', () => { sfx('tap'); show('history'); });
 
 // tap the capybara → jump, squeak and a fun fact
@@ -1208,21 +1391,30 @@ $('#fact').addEventListener('click', hideFact);
 let G = null;
 let capySig = '';
 
-function startGame() {
-  const { op, diff, mist, time } = S.settings;
+let lastMode = 'normal';
+function startGame(mode = 'normal') {
+  const mine = mode === 'mine';
+  // "My mistakes": the last 10 different mistakes, shuffled; no clock, no mistake limit, no retry round
+  const list = mine ? shuffle(lastMistakes()) : makeList(S.settings.op, S.settings.diff, COUNT);
+  if (!list.length) return goHome();
+  lastMode = mode;
+  const { op, diff, mist, time } = mine ? { op: 'mistakes', diff: null, mist: undefined, time: 0 } : S.settings;
   G = {
-    op, diff, mist, time, count: COUNT, lives: mist === 'inf' ? Infinity : +mist,
-    list: makeList(op, diff, COUNT),
+    mode, op, diff, mist, time, count: list.length, lives: mine || mist === 'inf' ? Infinity : +mist,
+    list, tries: 0, mustSee: false,
     i: 0, mistakes: 0, correct: 0, streak: 0, best: 0, wrongs: [], ops: {}, timeOver: false,
     failed: [], phase: 'main', cq: null, lastGiven: null, think: 0, input: '', locked: false, tLeft: 0, tLast: 0, raf: 0,
     pm: false, ph: false, pending: null, pendTO: 0, pendAt: 0, lastSec: -1, qStart: 0
   };
   capySig = '';
-  track(`start-${op}-${diff}-m${mist}-t${time || 'inf'}`, `Game started: ${op} · ${diff} · mistakes ${mist} · time ${time || '∞'}`);
+  if (mine) track('start-mistakes', 'Game started: my mistakes');
+  else track(`start-${op}-${diff}-m${mist}-t${time || 'inf'}`, `Game started: ${op} · ${diff} · mistakes ${mist} · time ${time || '∞'}`);
   show('game');
   $('#timer').classList.toggle('hidden', !time);
+  $('#streak').classList.remove('show');
   renderLives();
   nextQ();
+  if (mine) say(t('mistIntro'), 'good');
   if (time) startTimer(); // one clock for the whole game
 }
 function accFor(streak) {
@@ -1246,7 +1438,7 @@ function renderLives() {
     `<svg class="life" viewBox="0 -8 40 40">${orangeSVG(18, 18, 13)}</svg>`).join('');
 }
 function renderProg() {
-  $('#gProgTxt').textContent = `${G.i + 1} / ${G.count}`;
+  $('#gProgTxt').textContent = (G.mode === 'mine' ? '🎯 ' : '') + `${G.i + 1} / ${G.count}`;
   $('#gProg').style.width = (G.i / G.count * 100) + '%';
 }
 function renderInput() {
@@ -1256,7 +1448,7 @@ function renderInput() {
 }
 function nextQ() {
   if (G.i >= G.count) return finish(true);
-  G.input = ''; G.locked = false; G.pending = null;
+  G.input = ''; G.locked = false; G.pending = null; G.tries = 0; G.mustSee = false;
   $('#wrongPanel').classList.add('hidden'); $('#pad').classList.remove('hidden'); closeHowto();
   showQ(G.list[G.i]);
   renderProg();
@@ -1275,7 +1467,7 @@ function later(fn, ms) { // ms = null → wait for the child to tap "Next"
   if (ms) G.pendTO = setTimeout(G.pending, ms);
 }
 function press(k) {
-  if (!G || cur !== 'game' || G.pm) return;
+  if (!G || cur !== 'game' || G.pm || G.mustSee) return;
   if (G.locked) { // during feedback, ✓ skips the wait
     if (k === 'ok' && G.pending && performance.now() - G.pendAt > 450) G.pending();
     return;
@@ -1296,10 +1488,12 @@ function countOp(q, right) {
 function submit() {
   if (G.input === '') { anim($('#qCard'), 'anim-shakex'); return; }
   if (G.phase === 'retry') return retrySubmit();
+  if (G.mode === 'mine') return mineSubmit();
   const q = G.list[G.i];
   G.think += performance.now() - G.qStart;
   const right = parseInt(G.input, 10) === q.ans;
   countOp(q, right);
+  right ? weakHit(q) : weakMiss(q, G.diff); save();
   right ? good() : bad(G.input);
 }
 function timeUp() { // the whole game's time ran out
@@ -1330,10 +1524,11 @@ function good() {
   $('#gProg').style.width = ((G.i + 1) / G.count * 100) + '%';
   later(() => { G.i++; nextQ(); }, 800);
 }
+const wrongEntry = (q, given) => ({ q: qText(q), a: q.ans, g: given, op: q.op, x: q.a, y: q.b });
 function bad(given) {
   const q = G.list[G.i];
   G.mistakes++; G.streak = 0; G.locked = true;
-  G.wrongs.push({ q: qText(q), a: q.ans, g: given }); G.failed.push(q); G.lastGiven = given;
+  G.wrongs.push(wrongEntry(q, given)); G.failed.push(q); G.lastGiven = given;
   const card = $('#qCard');
   card.classList.add('wrong'); anim(card, 'anim-shakex');
   if (given === null) { $('#ans').textContent = '⏰'; $('#ans').classList.remove('empty'); }
@@ -1537,7 +1732,10 @@ function openHowto() {
   sfx('tap');
   track(`howto-${q.op}`, `Show me how: ${q.op}`);
 }
-function closeHowto() { $('#howto').classList.add('hidden'); }
+function closeHowto() {
+  $('#howto').classList.add('hidden'); $('#nextBtn').classList.remove('hidden');
+  if (G) G.mustSee = false;
+}
 $('#howBtn').addEventListener('click', openHowto);
 $('#nextBtn').addEventListener('click', () => { sfx('tap'); if (G && G.pending) G.pending(); });
 $('#htOk').addEventListener('click', () => { sfx('tap'); closeHowto(); if (G && G.pending) G.pending(); });
@@ -1594,7 +1792,7 @@ $('#quitBtn').addEventListener('click', () => { sfx('tap'); openModal(); });
 $('#mNo').addEventListener('click', () => { sfx('tap'); closeModal(); });
 $('#mYes').addEventListener('click', () => {
   sfx('tap'); stopTimer(); if (G) clearTimeout(G.pendTO);
-  if (G) track(`quit-${G.op}-${G.diff}`, `Game stopped: ${G.op} · ${G.diff}`);
+  if (G) track(`quit-${G.op}${G.diff ? '-' + G.diff : ''}`, `Game stopped: ${G.op}${G.diff ? ' · ' + G.diff : ''}`);
   G = null; closeModal(true); goHome();
 });
 
@@ -1664,6 +1862,47 @@ function retrySubmit() {
 }
 
 /* =====================================================================
+   "MY MISTAKES" MODE: 3 tries per exercise, "Show me how" after each wrong one;
+   after the 3rd miss the explanation opens by itself and must be closed to go on
+   ===================================================================== */
+function mineSubmit() {
+  const q = G.cq, right = parseInt(G.input, 10) === q.ans, now = performance.now();
+  G.think += now - G.qStart; G.qStart = now;
+  if (!G.tries) countOp(q, right);
+  if (right) {
+    if (!G.tries) return good();
+    G.locked = true;
+    $('#qCard').classList.add('right'); setCapy('happy');
+    const c = $('#gCapy'); anim(c, 'anim-jump'); sparks(c); plusOne($('#qCard'));
+    say(pick(t('cheers')), 'good'); sfx('ok');
+    $('#gProg').style.width = ((G.i + 1) / G.count * 100) + '%';
+    later(() => { G.i++; nextQ(); }, 800);
+    return;
+  }
+  if (!G.tries) { G.mistakes++; G.streak = 0; G.wrongs.push(wrongEntry(q, G.input)); }
+  G.tries++; G.locked = true; G.lastGiven = G.input;
+  const last = G.tries >= RETRIES;
+  const card = $('#qCard');
+  card.classList.add('wrong'); anim(card, 'anim-shakex');
+  if (last) $('#qFb').innerHTML = `${t('answer')} <b>${q.ans}</b>`;
+  setCapy('sad'); anim($('#gCapy'), 'anim-shake');
+  say(pick(t('oops')), 'bad'); sfx('bad'); buzz(140);
+  $('#wpMsg').textContent = '🧐 ' + diagnose(q, G.input) + (last ? '' : ' · ' + t('triesLeft', { n: RETRIES - G.tries }));
+  $('#nextBtn').textContent = last ? t('next') : t('tryAgain');
+  $('#nextBtn').classList.toggle('hidden', last); // after the last try: first look at the explanation
+  $('#pad').classList.add('hidden'); $('#wrongPanel').classList.remove('hidden');
+  if (last) {
+    G.mustSee = true;
+    setTimeout(() => { if (G && G.cq === q && G.mustSee) openHowto(); }, 700);
+    later(() => { G.i++; nextQ(); }, null);
+  } else later(() => {
+    G.input = ''; G.locked = false; G.pending = null; G.qStart = performance.now();
+    $('#wrongPanel').classList.add('hidden'); $('#pad').classList.remove('hidden');
+    showQ(q);
+  }, null);
+}
+
+/* =====================================================================
    RESULT
    ===================================================================== */
 function fmtTime(ms) {
@@ -1676,16 +1915,16 @@ function finish(completed, reason = null) {
   const acc = G.correct / G.count;
   const stars = completed ? (acc === 1 ? 3 : acc >= 0.9 ? 2 : 1) : 0;
   const e = {
-    t: Date.now(), op: G.op, diff: G.diff, mist: G.mist, time: G.time, count: G.count, answered,
+    t: Date.now(), mode: G.mode, op: G.op, diff: G.diff, mist: G.mist, time: G.time, count: G.count, answered,
     correct: G.correct, mistakes: G.mistakes, completed, reason, stars,
     think: Math.round(G.think), best: G.best, ops: G.ops, wrongs: G.wrongs
   };
   const res = !completed ? (reason === 'time' ? 'timeup' : 'lost') : stars === 3 ? 'perfect' : 'won';
-  track(`${res}-${e.op}-${e.diff}`, `Game ${res}: ${e.op} · ${e.diff}`);
+  track(`${res}-${e.op}${e.diff ? '-' + e.diff : ''}`, `Game ${res}: ${e.op}${e.diff ? ' · ' + e.diff : ''}`);
   S.history.unshift(e);
   if (S.history.length > 500) S.history.length = 500;
   save();
-  if (e.wrongs.length) { G.entry = e; startRetry(); return; }
+  if (e.wrongs.length && G.mode !== 'mine') { G.entry = e; startRetry(); return; }
   endGame(e);
 }
 function endGame(e) {
@@ -1725,7 +1964,7 @@ function renderResult(e) {
   $('#rReview').innerHTML = e.wrongs.length ? `<h3>📝 ${t('review')}</h3><ul>${e.wrongs.map(w =>
     `<li><span>${w.q} = <b style="color:var(--green-d)">${w.a}</b></span><small>${w.g === null ? '⏰ ' + t('timeout') : t('you') + ': ' + w.g}</small></li>`).join('')}</ul>` : '';
 }
-$('#againBtn').addEventListener('click', () => { sfx('ok'); startGame(); });
+$('#againBtn').addEventListener('click', () => { sfx('ok'); startGame(lastMode); });
 $('#menuBtn').addEventListener('click', () => { sfx('tap'); goHome(); });
 
 /* =====================================================================
@@ -1756,11 +1995,13 @@ function renderHistory() {
   const miss = {};
   H.forEach(e => (e.wrongs || []).forEach(w => { const k = `${w.q} = ${w.a}`; miss[k] = (miss[k] || 0) + 1; }));
   const tricky = Object.entries(miss).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  const df = new Intl.DateTimeFormat(LOCALE[S.settings.lang], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  // exercises the game is still bringing back more often (removed once answered right)
+  const weak = Object.values(S.weak).sort((a, b) => b.misses - a.misses || b.t - a.t);
+  const df = dateFmt(S.settings.lang);
   const items = H.slice(0, 60).map(e => `
     <li class="h-item ${e.completed ? '' : 'failed'}">
-      <div class="op" style="background:${OP_COLOR[e.op]}">${e.op === 'mix' ? '±' : SYM[e.op]}</div>
-      <div class="mid"><b>${t('op_' + e.op)} · ${e.diff ? t('df_' + e.diff) : t('lv_' + e.level)}</b>
+      <div class="op" style="background:${OP_COLOR[e.op]}">${opIcon(e.op)}</div>
+      <div class="mid"><b>${t('op_' + e.op)}${e.diff ? ' · ' + t('df_' + e.diff) : e.level ? ' · ' + t('lv_' + e.level) : ''}</b>
         <small>${df.format(new Date(e.t))} · ⏱ ${fmtTime(e.think)}${e.time ? ' / ' + fmtTime(e.time * 1000) : ''}${e.mist === undefined ? '' : e.mist === 'inf' ? ' · ∞' : e.mist === '3' ? ' · 🍊3' : ' · ⚡0'}${e.completed ? '' : ' · ' + (e.reason === 'time' ? t('timeout') : t('notFinished'))}</small></div>
       <div class="right">${e.correct}/${e.count}<small>${e.completed ? '⭐'.repeat(e.stars) || '—' : '💤'}</small></div>
     </li>`).join('');
@@ -1772,6 +2013,7 @@ function renderHistory() {
     </div>
     ${accRows ? `<h2 class="sec">🎯 ${t('accTitle')}</h2>${accRows}` : ''}
     ${tricky.length ? `<h2 class="sec">🧠 ${t('trickyTitle')}</h2><div class="tricky">${tricky.map(([k, n]) => `<span>${k}${n > 1 ? `<small>✗${n}</small>` : ''}</span>`).join('')}</div>` : ''}
+    ${weak.length ? `<h2 class="sec">🔁 ${t('weakTitle')}</h2><div class="tricky weak">${weak.map(w => { const q = mkQ(w.op, w.a, w.b); return `<span>${qText(q)} = ${q.ans}${w.misses > 1 ? `<small>✗${w.misses}</small>` : ''}</span>`; }).join('')}</div>` : ''}
     <h2 class="sec">📒 ${t('recentTitle')}</h2>
     <ul class="h-list">${items}</ul>`;
 }
@@ -1783,7 +2025,7 @@ $('#clearBtn').addEventListener('click', () => {
     clearTimeout(b._to); b._to = setTimeout(() => { b.classList.remove('armed'); b.textContent = t('clear'); }, 4000);
     return;
   }
-  S.history = []; save(); sfx('tap'); renderHistory();
+  S.history = []; S.weak = {}; save(); sfx('tap'); renderHistory();
 });
 
 /* =====================================================================

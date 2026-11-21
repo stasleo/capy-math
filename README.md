@@ -34,6 +34,17 @@ Every game has 10 exercises.
   multiplication table with the row and cell highlighted.
 - **Retry round:** at the end of a game the missed exercises come back,
   with 3 tries each and "Show me how" after every wrong retry.
+- **Tricky exercises come back more often:** every exercise missed in a
+  normal game is remembered (up to 30). In new games of the same operation
+  and level, about 2 of the 10 exercises come from that list or are close
+  neighbours of it (7×8 → 6×8, 7×7; 38+7 → 38+6, 39+7). Answering one right
+  the next time it shows up takes it off the list.
+- **🎯 My mistakes:** a separate game from the start screen with the last 10
+  different exercises answered wrong (any operation and level, learned or
+  not), in random order. No time limit and no mistake limit; 3 tries per
+  exercise with "Show me how" after each wrong one. After the 3rd miss the
+  explanation opens by itself and has to be closed before the next exercise.
+  No retry round. Its mistakes are saved like any other.
 
 **Results and history**
 
@@ -41,11 +52,12 @@ Every game has 10 exercises.
   best streak, and a list of the mistakes with the right answers.
 - History screen: games played, exercises solved, perfect games,
   accuracy per operation, the most-missed exercises ("🧠 Tricky ones"),
+  the exercises still being practised more often ("🔁 Still practising"),
   and the last 60 games. History is kept on the device only (localStorage).
 
 **Other**
 
-- Languages: English, Russian, Polish (picked from the phone language, can be switched).
+- Languages: English, Russian, Polish, Belarusian (picked from the phone language, can be switched).
 - Sound effects with an on/off button, animations, capybara facts.
 - Anonymous visit counts with [GoatCounter](https://www.goatcounter.com/):
   app launches, installs, game starts and results. No cookies, no
