@@ -142,8 +142,14 @@ While more screens follow, the result screen shows **Next** instead of
 
 ## Other
 
-- Languages: English, Russian, Polish, Belarusian (button "BY"); picked from
-  the phone language, can be switched.
+- Languages: Belarusian (BY), German (DE), English (EN), Spanish (ES), French
+  (FR), Polish (PL), Portuguese (PT, Brazilian), Russian (RU), Ukrainian (UA)
+  and Chinese (ZH, simplified). DE, ES, FR, PT, UA and ZH are machine
+  translations. New players start in English; the 🌐 button in the top left
+  corner opens a list sorted by these codes, and the choice is remembered.
+- Level names that do not fit on their buttons (e.g. Belarusian "Складана" on
+  a narrow phone) get a slightly smaller font, the same for the whole row,
+  instead of being cut off.
 - Sound effects with an on/off button, capybara facts (tap the capybara).
 - Works offline (service worker `sw.js`) and installs as an app (`manifest.webmanifest`).
 - Everything is kept on the device only (localStorage key `capymath.v1`:

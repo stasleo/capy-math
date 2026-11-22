@@ -8,7 +8,7 @@ Every wrong answer gets a short, friendly explanation and a step-by-step
 later games. A daily streak and short capybara animations keep it fun, and
 parents can limit what the child may choose and make the app rest after 3
 wrong answers in a row. It is one HTML file that works offline, keeps results
-only on the device, and speaks English, Russian, Polish and Belarusian.
+only on the device, and speaks 10 languages.
 
 Full feature list: [spec.md](spec.md) · What changed: [release-notes.md](release-notes.md) · Plans: [to-do-list.md](to-do-list.md)
 

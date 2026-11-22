@@ -1,5 +1,17 @@
 # Capy Math: release notes
 
+## 1.9.0 (22 Nov 2026)
+
+- **Six new languages:** German, Spanish, French, Portuguese (Brazilian),
+  Ukrainian and Chinese (simplified). These are machine translations.
+- The four language buttons are replaced by one 🌐 button that opens a list
+  of all 10 languages, sorted by their codes (BY, DE, EN, ES, FR, PL, PT, RU,
+  UA, ZH).
+- New players start in English (before, the app guessed from the phone
+  language). Players who already picked a language keep it.
+- Level names no longer get cut off ("Склада…" in Belarusian): if a name does
+  not fit, the whole row of level buttons uses a slightly smaller font.
+
 ## 1.8.0 (22 Nov 2026)
 
 - **Five difficulty levels** instead of four: 🐣 Beginner (the old Simple),
