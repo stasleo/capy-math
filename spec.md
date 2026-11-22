@@ -9,11 +9,22 @@ Chosen on the start screen and remembered between visits. Options a parent
 has switched off are greyed out and cannot be picked.
 
 - **Operation:** addition, subtraction, multiplication, division, or a mix of all four.
-- **Level:**
-  - 🌱 Simple: numbers up to 30
-  - 🌿 Medium: up to 50; + and − always step over a ten
-  - 🔥 Difficult: up to 100, no easy exercises (round numbers, ±1–2, answers ending in 0, ×2, ×10, ×11)
-  - 🌋 Hardcore: up to 200, and × / ÷ always has a two-digit factor
+- **Level** (5 levels; harder levels leave out too-easy exercises such as round
+  numbers and ±1–2):
+  - 🐣 Beginner: + − with numbers up to 30; × ÷ tables of 2, 3, 4, 5 and 10
+  - 🌱 Easy: + − up to 50, never crossing a ten (23 + 14, 48 − 25); × ÷ all
+    tables with answers up to 50, plus ×0 (about 1 in 10) and ×10
+  - 🌿 Medium: + − up to 100, about 7 of 10 cross a ten (47 + 38, 63 − 29);
+    × ÷ one-digit tables plus ×10, answers 20 to 100 (no 13 × 6)
+  - 🔥 Difficult: + − above 100 and up to 200; the tens may carry into the
+    hundreds but the ones never carry or borrow (74 + 72, 148 − 75 yes;
+    75 + 76, 143 − 28 no); × ÷ two-digit × one-digit up to 200 with any
+    carrying (26 × 4, 168 ÷ 7)
+  - 🌋 Hardcore: + − from 200 up to 999, the ones always carry or borrow
+    (467 + 285, 803 − 359); × ÷ always by 5, 10, 20, 30 … 90 or 100 with a
+    three-digit result (125 × 5, 47 × 20, 7 × 100, 840 ÷ 20)
+  - The caption under the levels describes the chosen level for the chosen
+    operation (both lines for "Everything mixed").
 - **Mistakes allowed:** unlimited (∞), 3 (🍊 3), or none (⚡ 0).
 - **Time for the whole game:** unlimited, or 30 to 150 seconds. One clock for
   the game, paused while a mistake is explained or a capybara scene plays.

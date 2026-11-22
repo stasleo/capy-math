@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 }
 .icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
 h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:14px 2px 8px}
-.cap{font-size:14px;color:var(--muted);margin:8px 4px 0;min-height:20px;font-weight:800}
+.cap{font-size:14px;color:var(--muted);margin:8px 4px 0;min-height:20px;font-weight:800;flex-shrink:0}
 .cap b{color:var(--ink)}
 
 /* ---------- capybara ---------- */
@@ -153,10 +153,10 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .counts button{padding:12px 0;font-size:24px;font-weight:900}
 #home h2.sec{margin:12px 2px 7px}
 .start-wrap{position:sticky;bottom:0;z-index:4;margin-top:10px;padding:10px 0 6px;background:linear-gradient(to bottom,rgba(255,244,226,0),var(--bg) 40%)}
-.diffs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.diffs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .diffs button{padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .diffs .ico{font-size:22px;line-height:1.1}
-.diffs b{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.diffs b{font-size:12px;letter-spacing:-.3px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .mists{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .mists button{padding:9px 0;font-size:20px;font-weight:900}
 .times{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
@@ -677,7 +677,8 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 
     <h2 class="sec" data-i="level"></h2>
     <div class="diffs" id="diffs">
-      <button class="chip" data-diff="simple"><span class="ico">🌱</span><b data-i="df_simple"></b></button>
+      <button class="chip" data-diff="beginner"><span class="ico">🐣</span><b data-i="df_beginner"></b></button>
+      <button class="chip" data-diff="easy"><span class="ico">🌱</span><b data-i="df_easy"></b></button>
       <button class="chip" data-diff="medium"><span class="ico">🌿</span><b data-i="df_medium"></b></button>
       <button class="chip" data-diff="difficult"><span class="ico">🔥</span><b data-i="df_difficult"></b></button>
       <button class="chip" data-diff="hardcore"><span class="ico">🌋</span><b data-i="df_hardcore"></b></button>
@@ -762,7 +763,8 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     </div>
     <h2 class="sec" data-i="pDiffs"></h2>
     <div class="diffs" id="pDiffs">
-      <button class="chip" data-diff="simple"><span class="ico">🌱</span><b data-i="df_simple"></b></button>
+      <button class="chip" data-diff="beginner"><span class="ico">🐣</span><b data-i="df_beginner"></b></button>
+      <button class="chip" data-diff="easy"><span class="ico">🌱</span><b data-i="df_easy"></b></button>
       <button class="chip" data-diff="medium"><span class="ico">🌿</span><b data-i="df_medium"></b></button>
       <button class="chip" data-diff="difficult"><span class="ico">🔥</span><b data-i="df_difficult"></b></button>
       <button class="chip" data-diff="hardcore"><span class="ico">🌋</span><b data-i="df_hardcore"></b></button>
@@ -868,11 +870,12 @@ const I18N = {
     lvd_medium: '3 mistakes allowed · 20 s each',
     lvd_hard: 'No mistakes · 10 s each',
     howMany: 'How many exercises?',
-    df_simple: 'Simple', df_medium: 'Medium', df_difficult: 'Difficult', df_hardcore: 'Hardcore',
-    dfd_simple: 'Numbers up to 30',
-    dfd_medium: 'Up to 50 · always crossing a ten',
-    dfd_difficult: 'Up to 100 · no easy ones',
-    dfd_hardcore: 'Up to 200 · no easy ones',
+    df_beginner: 'Beginner', df_easy: 'Easy', df_medium: 'Medium', df_difficult: 'Difficult', df_hardcore: 'Hardcore',
+    dfa_beginner: 'Numbers up to 30', dfm_beginner: 'Tables of 2, 3, 4, 5 and 10',
+    dfa_easy: 'Up to 50 · no crossing a ten', dfm_easy: 'All tables up to 50, ×0 and ×10',
+    dfa_medium: 'Up to 100 · crossing a ten', dfm_medium: 'All tables up to 100 and ×10',
+    dfa_difficult: 'Up to 200 · no carrying in the ones', dfm_difficult: 'Two-digit × one-digit, up to 200',
+    dfa_hardcore: 'Up to 999 · any carrying', dfm_hardcore: 'Up to 999 · × and ÷ by 5, 10, 20 … 100',
     mistTitle: 'Mistakes allowed',
     mist_inf: 'As many as you like', mist_3: '3 mistakes, the 4th one ends the game', mist_0: 'The first mistake ends the game',
     timeTitle: 'Time for all 10 exercises',
@@ -929,11 +932,12 @@ const I18N = {
     lvd_medium: 'Можно 3 ошибки · 20 сек на пример',
     lvd_hard: 'Без ошибок · 10 сек на пример',
     howMany: 'Сколько примеров?',
-    df_simple: 'Просто', df_medium: 'Средне', df_difficult: 'Сложно', df_hardcore: 'Хардкор',
-    dfd_simple: 'Числа до 30',
-    dfd_medium: 'До 50 · всегда с переходом через десяток',
-    dfd_difficult: 'До 100 · без лёгких примеров',
-    dfd_hardcore: 'До 200 · без лёгких примеров',
+    df_beginner: 'Новичок', df_easy: 'Легко', df_medium: 'Средне', df_difficult: 'Сложно', df_hardcore: 'Хардкор',
+    dfa_beginner: 'Числа до 30', dfm_beginner: 'Таблица на 2, 3, 4, 5 и 10',
+    dfa_easy: 'До 50 · без перехода через десяток', dfm_easy: 'Вся таблица до 50, ×0 и ×10',
+    dfa_medium: 'До 100 · с переходом через десяток', dfm_medium: 'Вся таблица до 100 и ×10',
+    dfa_difficult: 'До 200 · без перехода в единицах', dfm_difficult: 'Двузначное × однозначное, до 200',
+    dfa_hardcore: 'До 999 · любые переходы', dfm_hardcore: 'До 999 · × и ÷ на 5, 10, 20 … 100',
     mistTitle: 'Сколько можно ошибиться',
     mist_inf: 'Сколько угодно', mist_3: '3 ошибки, на 4-й игра закончится', mist_0: 'Первая ошибка — конец игры',
     timeTitle: 'Время на все 10 примеров',
@@ -990,11 +994,12 @@ const I18N = {
     lvd_medium: '3 błędy dozwolone · 20 s na zadanie',
     lvd_hard: 'Bez błędów · 10 s na zadanie',
     howMany: 'Ile zadań?',
-    df_simple: 'Prosty', df_medium: 'Średni', df_difficult: 'Trudny', df_hardcore: 'Hardkor',
-    dfd_simple: 'Liczby do 30',
-    dfd_medium: 'Do 50 · zawsze z przekroczeniem dziesiątki',
-    dfd_difficult: 'Do 100 · bez łatwych przykładów',
-    dfd_hardcore: 'Do 200 · bez łatwych przykładów',
+    df_beginner: 'Nowicjusz', df_easy: 'Łatwy', df_medium: 'Średni', df_difficult: 'Trudny', df_hardcore: 'Hardkor',
+    dfa_beginner: 'Liczby do 30', dfm_beginner: 'Tabliczka przez 2, 3, 4, 5 i 10',
+    dfa_easy: 'Do 50 · bez przekraczania dziesiątki', dfm_easy: 'Cała tabliczka do 50, ×0 i ×10',
+    dfa_medium: 'Do 100 · z przekraczaniem dziesiątki', dfm_medium: 'Cała tabliczka do 100 i ×10',
+    dfa_difficult: 'Do 200 · bez przekraczania w jednościach', dfm_difficult: 'Dwucyfrowa × jednocyfrowa, do 200',
+    dfa_hardcore: 'Do 999 · dowolne przekroczenia', dfm_hardcore: 'Do 999 · × i ÷ przez 5, 10, 20 … 100',
     mistTitle: 'Dozwolone błędy',
     mist_inf: 'Ile tylko chcesz', mist_3: '3 błędy, przy 4. gra się kończy', mist_0: 'Pierwszy błąd kończy grę',
     timeTitle: 'Czas na wszystkie 10 zadań',
@@ -1051,11 +1056,12 @@ const I18N = {
     lvd_medium: 'Можна 3 памылкі · 20 с на прыклад',
     lvd_hard: 'Без памылак · 10 с на прыклад',
     howMany: 'Колькі прыкладаў?',
-    df_simple: 'Проста', df_medium: 'Сярэдне', df_difficult: 'Складана', df_hardcore: 'Хардкор',
-    dfd_simple: 'Лікі да 30',
-    dfd_medium: 'Да 50 · заўсёды з пераходам праз дзясятак',
-    dfd_difficult: 'Да 100 · без лёгкіх прыкладаў',
-    dfd_hardcore: 'Да 200 · без лёгкіх прыкладаў',
+    df_beginner: 'Навічок', df_easy: 'Лёгка', df_medium: 'Сярэдне', df_difficult: 'Складана', df_hardcore: 'Хардкор',
+    dfa_beginner: 'Лікі да 30', dfm_beginner: 'Табліца на 2, 3, 4, 5 і 10',
+    dfa_easy: 'Да 50 · без пераходу праз дзясятак', dfm_easy: 'Уся табліца да 50, ×0 і ×10',
+    dfa_medium: 'Да 100 · з пераходам праз дзясятак', dfm_medium: 'Уся табліца да 100 і ×10',
+    dfa_difficult: 'Да 200 · без пераходу ў адзінках', dfm_difficult: 'Двухзначнае × адназначнае, да 200',
+    dfa_hardcore: 'Да 999 · любыя пераходы', dfm_hardcore: 'Да 999 · × і ÷ на 5, 10, 20 … 100',
     mistTitle: 'Колькі можна памыліцца',
     mist_inf: 'Колькі заўгодна', mist_3: '3 памылкі, на 4-й гульня скончыцца', mist_0: 'Першая памылка — канец гульні',
     timeTitle: 'Час на ўсе 10 прыкладаў',
@@ -1111,6 +1117,7 @@ const HELP_I18N = {
     stepsTitle: 'Step by step', columnTitle: 'In a column', tableTitle: 'Multiplication table',
     splitInto: 'Split {n} into {parts}:', check: 'Check: {expr} ✓',
     split5: 'Split {b} into 5 + {r}:', times10: 'Times 10: just add a 0 at the end!',
+    times0: 'Any number times 0 is 0!', times100: 'Times 100: just add 00 at the end!', roundMul: '{n} = {k} × 10, so multiply by {k}, then by 10:', div10: 'Divide by 10: just take the 0 off the end!', div100: 'Divide by 100: just take 00 off the end!', roundDiv: 'Dividing by {n} = dividing by 10, then by {k}:',
     whichTimes: 'Which number times {d} makes {a}?', lookRow: 'Find {a} in row {d} of the table.',
     places: ['Ones', 'Tens', 'Hundreds', 'Thousands'], placesIn: ['ones', 'tens', 'hundreds'],
     carryTo: ['', 'carry 1 to the tens', 'carry 1 to the hundreds', 'carry 1 to the thousands'],
@@ -1142,6 +1149,7 @@ const HELP_I18N = {
     stepsTitle: 'По шагам', columnTitle: 'Столбиком', tableTitle: 'Таблица умножения',
     splitInto: 'Разложим {n} на {parts}:', check: 'Проверка: {expr} ✓',
     split5: 'Разложим {b} на 5 + {r}:', times10: 'Умножить на 10 — просто допиши 0 в конце!',
+    times0: 'Любое число, умноженное на 0, — это 0!', times100: 'Умножить на 100 — просто допиши 00 в конце!', roundMul: '{n} = {k} × 10: умножим на {k}, потом на 10:', div10: 'Разделить на 10 — просто убери 0 в конце!', div100: 'Разделить на 100 — просто убери 00 в конце!', roundDiv: 'Делить на {n} — это делить на 10, потом на {k}:',
     whichTimes: 'На какое число умножить {d}, чтобы получилось {a}?', lookRow: 'Найди {a} в строке {d} таблицы.',
     places: ['Единицы', 'Десятки', 'Сотни', 'Тысячи'], placesIn: ['единицах', 'десятках', 'сотнях'],
     carryTo: ['', '1 переносим в десятки', '1 переносим в сотни', '1 переносим в тысячи'],
@@ -1173,6 +1181,7 @@ const HELP_I18N = {
     stepsTitle: 'Krok po kroku', columnTitle: 'Pisemnie', tableTitle: 'Tabliczka mnożenia',
     splitInto: 'Rozłóżmy {n} na {parts}:', check: 'Sprawdzenie: {expr} ✓',
     split5: 'Rozłóżmy {b} na 5 + {r}:', times10: 'Razy 10 — dopisz 0 na końcu!',
+    times0: 'Każda liczba razy 0 to 0!', times100: 'Razy 100 — dopisz 00 na końcu!', roundMul: '{n} = {k} × 10: mnożymy przez {k}, potem przez 10:', div10: 'Przez 10 — skreśl 0 na końcu!', div100: 'Przez 100 — skreśl 00 na końcu!', roundDiv: 'Dzielić przez {n} to dzielić przez 10, potem przez {k}:',
     whichTimes: 'Przez jaką liczbę pomnożyć {d}, żeby wyszło {a}?', lookRow: 'Znajdź {a} w wierszu {d} tabliczki.',
     places: ['Jedności', 'Dziesiątki', 'Setki', 'Tysiące'], placesIn: ['jednościach', 'dziesiątkach', 'setkach'],
     carryTo: ['', '1 przenosimy do dziesiątek', '1 przenosimy do setek', '1 przenosimy do tysięcy'],
@@ -1204,6 +1213,7 @@ const HELP_I18N = {
     stepsTitle: 'Па кроках', columnTitle: 'Слупком', tableTitle: 'Табліца множання',
     splitInto: 'Раскладзём {n} на {parts}:', check: 'Праверка: {expr} ✓',
     split5: 'Раскладзём {b} на 5 + {r}:', times10: 'Памножыць на 10 — проста дапішы 0 у канцы!',
+    times0: 'Любы лік, памножаны на 0, — гэта 0!', times100: 'Памножыць на 100 — проста дапішы 00 у канцы!', roundMul: '{n} = {k} × 10: памножым на {k}, потым на 10:', div10: 'Падзяліць на 10 — проста прыбяры 0 у канцы!', div100: 'Падзяліць на 100 — проста прыбяры 00 у канцы!', roundDiv: 'Дзяліць на {n} — гэта дзяліць на 10, потым на {k}:',
     whichTimes: 'На які лік памножыць {d}, каб атрымалася {a}?', lookRow: 'Знайдзі {a} у радку {d} табліцы.',
     places: ['Адзінкі', 'Дзясяткі', 'Сотні', 'Тысячы'], placesIn: ['адзінках', 'дзясятках', 'сотнях'],
     carryTo: ['', '1 пераносім у дзясяткі', '1 пераносім у сотні', '1 пераносім у тысячы'],
@@ -1339,7 +1349,7 @@ function detectLang() {
 }
 const ALL = {
   ops: ['add', 'sub', 'mul', 'div', 'mix'],
-  diffs: ['simple', 'medium', 'difficult', 'hardcore'],
+  diffs: ['beginner', 'easy', 'medium', 'difficult', 'hardcore'],
   mists: ['inf', '3', '0'],
   times: [0, 30, 45, 60, 75, 90, 105, 120, 135, 150] // 0 = no limit
 };
@@ -1347,7 +1357,7 @@ const REST_OPTS = [0, 10, 30, 60, 180, 360, 720, 1440]; // minutes of rest after
 const defParent = () => ({ ops: ALL.ops.slice(), diffs: ALL.diffs.slice(), mists: ALL.mists.slice(), times: ALL.times.slice(), rest: 30 });
 const defDaily = () => ({ days: [], filled: [], food: 0, foodDay: '', perfRow: 0 });
 function load() {
-  const def = { settings: { op: 'add', diff: 'medium', mist: '3', time: 0, lang: detectLang(), sound: true }, history: [], weak: {},
+  const def = { settings: { op: 'add', diff: 'easy', mist: '3', time: 0, lang: detectLang(), sound: true }, history: [], weak: {},
     parent: defParent(), daily: defDaily(), wrongRow: 0, lockUntil: 0 };
   try {
     localStorage.setItem(KEY + '.test', '1'); localStorage.removeItem(KEY + '.test');
@@ -1356,15 +1366,20 @@ function load() {
     const d = JSON.parse(raw);
     const st = Object.assign({}, def.settings, d.settings || {});
     delete st.level; delete st.count; // settings from the first version
-    if (!['simple', 'medium', 'difficult', 'hardcore'].includes(st.diff)) st.diff = def.settings.diff;
+    if (st.diff === 'simple') st.diff = 'beginner'; // "Simple" became "Beginner" in 1.8.0
+    if (!ALL.diffs.includes(st.diff)) st.diff = def.settings.diff;
     if (!['inf', '3', '0'].includes(String(st.mist))) st.mist = def.settings.mist;
     st.mist = String(st.mist);
     if (![0, 30, 45, 60, 75, 90, 105, 120, 135, 150].includes(+st.time)) st.time = 0;
     st.time = +st.time;
     if (!I18N[st.lang]) st.lang = def.settings.lang;
     const weak = d.weak && typeof d.weak === 'object' && !Array.isArray(d.weak) ? d.weak : {};
+    for (const k in weak) if (weak[k] && weak[k].diff === 'simple') weak[k].diff = 'beginner';
     // parent controls: what the child may choose (each list keeps at least one option)
     const p = Object.assign(defParent(), d.parent || {});
+    if (Array.isArray(p.diffs) && p.diffs.includes('simple')) { // the 4 old levels → the 5 new ones
+      p.diffs = p.diffs.length === 4 ? ALL.diffs.slice() : p.diffs.map(x => x === 'simple' ? 'beginner' : x);
+    }
     for (const k in ALL) {
       const v = Array.isArray(p[k]) ? ALL[k].filter(x => p[k].map(String).includes(String(x))) : [];
       p[k] = v.length ? v : ALL[k].slice();
@@ -1802,82 +1817,83 @@ function plusOne(target) {
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
 const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
-const VERSION = '1.7.1'; // shown at the bottom of the start screen; raise it with every change
+const VERSION = '1.8.0'; // shown at the bottom of the start screen; raise it with every change
 const COUNT = 10; // exercises per game
 const TIMES = ALL.times;
 
-/* Difficulty
-   max:    the biggest number in the exercise — the sum (+), the number we subtract from (−),
-           the product (×) or the number being divided (÷)
-   min:    that number is at least this, so harder levels don't fall back to tiny exercises
-   cross:  + and − must step over a ten: the answer lands in a different ten than the starting number
-           (33+9, 95−53, 75−6 are fine; 49−5 and 85+4 are not)
-   noEasy: no "too easy" ones — for + and −: no round numbers (150−10), no ±1/±2, no answers ending in 0;
-           for × and ÷: no ×2, ×10, ×11 (or 20, 22, 30…) */
-const DIFF = {
-  simple:    { max: 30,  min: 5,  cross: false, noEasy: false },
-  medium:    { max: 50,  min: 12, cross: true,  noEasy: false },
-  difficult: { max: 100, min: 30, cross: true,  noEasy: true },
-  hardcore:  { max: 200, min: 60, cross: true,  noEasy: true }
+/* Difficulty: 5 levels
+   + and −  ("big" = the sum for +, the number we subtract from for −)
+     beginner:  numbers up to 30, anything goes (the old "Simple")
+     easy:      up to 50, never crossing a ten (no carrying or borrowing), no round numbers
+     medium:    up to 100, crossing a ten in about 7 of 10 exercises
+     difficult: up to 200, big above 100; the tens may carry into the hundreds, the ones never carry/borrow
+                (74 + 72, 148 − 75 are fine; 75 + 76, 143 − 28 are not)
+     hardcore:  up to 999, big at least 200, the ones always carry/borrow
+   lo = the smallest number allowed in the exercise, noEasy = no round numbers (no 40 + 30, no answer 70)
+   × and ÷  (division always comes out even; "d" is the multiplier / divisor)
+     beginner:  tables of 2, 3, 4, 5 and 10
+     easy:      all tables with products up to 50, plus ×0 (sometimes) and ×10
+     medium:    one-digit tables plus ×10, products 20 to 100
+     difficult: two-digit × one-digit up to 200 (no round numbers, no 11, 22, 33…), ÷ by the one-digit number
+     hardcore:  up to 999, always × or ÷ by 5, 10, 20, 30 … 90 or 100 with a three-digit result;
+                the other number has two or three digits, except with 100 (125 × 5, 47 × 20, 7 × 100, 840 ÷ 20) */
+const DIFFS = ['beginner', 'easy', 'medium', 'difficult', 'hardcore'];
+const AS = {
+  beginner:  { min: 5,   max: 30,  lo: 1 },
+  easy:      { min: 20,  max: 50,  lo: 2,  noEasy: true, ones: 'never' },
+  medium:    { min: 30,  max: 100, lo: 3,  noEasy: true, crossShare: 0.7 },
+  difficult: { min: 101, max: 200, lo: 11, noEasy: true, ones: 'never' },
+  hardcore:  { min: 200, max: 999, lo: 11, noEasy: true, ones: 'always' }
 };
-const decade = n => Math.floor(n / 10);
 const round10 = n => n % 10 === 0;
-const POOLS = {};
-function addSubPool(op, diff) {
-  const k = op + diff; if (POOLS[k]) return POOLS[k];
-  const D = DIFF[diff], out = [];
-  const lo = D.noEasy ? 3 : D.cross ? 2 : 1;
-  if (op === 'add') {
-    for (let a = lo; a <= D.max; a++) for (let b = lo; a + b <= D.max; b++) {
-      const s = a + b;
-      if (s < D.min) continue;
-      if (D.cross && decade(Math.max(a, b)) === decade(s)) continue;
-      if (D.noEasy && (round10(a) || round10(b) || round10(s))) continue;
-      out.push([a, b, s]);
-    }
-  } else {
-    for (let a = D.min; a <= D.max; a++) for (let b = lo; b <= a - lo; b++) {
-      const r = a - b;
-      if (D.cross && decade(a) === decade(r)) continue;
-      if (D.noEasy && (round10(a) || round10(b) || round10(r))) continue;
-      out.push([a, b, r]);
-    }
+// does the ones place carry (+) or borrow (−)?
+const onesCross = (op, a, b) => op === 'add' ? a % 10 + b % 10 >= 10 : a % 10 < b % 10;
+function asOK(op, a, b, diff, cross) {
+  const D = AS[diff], r = op === 'add' ? a + b : a - b, big = op === 'add' ? r : a;
+  if (a < D.lo || b < D.lo || r < D.lo || big < D.min || big > D.max) return false;
+  if (D.noEasy && (round10(a) || round10(b) || round10(r))) return false;
+  const c = onesCross(op, a, b);
+  if (D.ones === 'never' && c) return false;
+  if (D.ones === 'always' && !c) return false;
+  return cross === undefined || c === cross;
+}
+function genAS(op, diff) {
+  const D = AS[diff], cross = D.crossShare ? Math.random() < D.crossShare : undefined;
+  for (let i = 0; i < 5000; i++) {
+    const big = rnd(D.min, D.max), x = rnd(D.lo, big - D.lo);
+    const [a, b] = op === 'add' ? [x, big - x] : [big, x];
+    if (asOK(op, a, b, diff, cross)) return { a, b, op, ans: op === 'add' ? a + b : a - b };
   }
+  return mkQ(op, op === 'add' ? 23 : 48, op === 'add' ? 14 : 25); // never reached in practice
+}
+// [d, q] pairs for × and ÷: q × d (or d × q), and q · d ÷ d = q
+const HC_D = [5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+function mdPairs(diff) {
+  const k = 'md' + diff; if (POOLS[k]) return POOLS[k];
+  const out = [];
+  const both = (x, y) => { out.push([x, y]); if (x !== y) out.push([y, x]); };
+  if (diff === 'beginner') { for (const x of [2, 3, 4, 5, 10]) for (let y = 2; y <= 10; y++) if (!out.some(([m, n]) => m === x && n === y)) both(x, y); }
+  else if (diff === 'easy') { for (let x = 2; x <= 10; x++) for (let y = x; y <= 10 && x * y <= 50; y++) both(x, y); }
+  else if (diff === 'medium') { for (let x = 3; x <= 10; x++) for (let y = x; y <= 10; y++) if (x * y >= 20) both(x, y); }
+  else if (diff === 'difficult') {
+    for (let d = 3; d <= 9; d++) for (let q = 12; q * d <= 200; q++) if (!round10(q) && q % 11) out.push([d, q]);
+  } else for (const d of HC_D) for (let q = d === 100 ? 3 : 11; q * d <= 999; q++) if (!round10(q) && q * d >= 100) out.push([d, q]);
   return (POOLS[k] = out);
 }
-// factor pairs for × and ÷: "table" = both factors up to 10, "ext" = one factor has two digits
-function mulPool(diff) {
-  const k = 'mul' + diff; if (POOLS[k]) return POOLS[k];
-  const D = DIFF[diff], table = [], ext = [];
-  const bad = n => D.noEasy && (n < 3 || n % 10 === 0 || n % 11 === 0);
-  for (let x = 2; x <= 16; x++) for (let y = x; x * y <= D.max; y++) {
-    const p = x * y;
-    if (p < D.min || bad(x) || bad(y)) continue;
-    if (x <= 10 && y <= 10) table.push([x, y]);
-    else if (D.noEasy && (x <= 9 || y <= 16)) ext.push([x, y]);
+const ZERO_SHARE = 0.1; // easy: about 1 in 10 multiplications is ×0
+function genMD(op, diff) {
+  if (op === 'mul' && diff === 'easy' && Math.random() < ZERO_SHARE) {
+    const n = rnd(2, 10); return Math.random() < 0.5 ? mkQ('mul', n, 0) : mkQ('mul', 0, n);
   }
-  return (POOLS[k] = { table, ext });
+  let P = mdPairs(diff);
+  if (diff === 'hardcore') { const d = pick(HC_D); P = P.filter(p => p[0] === d); } // every multiplier equally often
+  const [d, q] = pick(P);
+  if (op === 'div') return mkQ('div', d * q, d);
+  return Math.random() < 0.5 ? mkQ('mul', d, q) : mkQ('mul', q, d);
 }
-// share of "two-digit" pairs: none on simple/medium, some on difficult, only those on hardcore
-const EXT_SHARE = { simple: 0, medium: 0, difficult: 0.4, hardcore: 1 };
+function gen(op, diff) { return op === 'add' || op === 'sub' ? genAS(op, diff) : genMD(op, diff); }
+const POOLS = {};
 
-function gen(op, diff) {
-  if (op === 'add' || op === 'sub') {
-    const [a, b, ans] = pick(addSubPool(op, diff));
-    return { a, b, op, ans };
-  }
-  const P = mulPool(diff);
-  const useExt = P.ext.length > 0 && Math.random() < EXT_SHARE[diff];
-  let [x, y] = pick(useExt ? P.ext : P.table);
-  if (op === 'mul') {
-    if (Math.random() < 0.5) [x, y] = [y, x];
-    return { a: x, b: y, op, ans: x * y };
-  }
-  // division: usually divide by the one-digit factor; on hardcore sometimes by a two-digit one (156 ÷ 12)
-  let d = x, q = y;
-  if (!useExt ? Math.random() < 0.5 : (x > 9 && Math.random() < 0.5)) [d, q] = [y, x];
-  return { a: d * q, b: d, op, ans: q };
-}
 const qKey = q => q.a + q.op + q.b;
 const qText = q => `${q.a} ${SYM[q.op]} ${q.b}`;
 const mkQ = (op, a, b) => ({ a, b, op, ans: op === 'add' ? a + b : op === 'sub' ? a - b : op === 'mul' ? a * b : a / b });
@@ -1896,10 +1912,11 @@ function weakMiss(q, diff) {
 function weakHit(q) { delete S.weak[qKey(q)]; }
 // is this exercise one the generator could make for this operation and difficulty?
 function validQ(q, diff) {
-  if (!(q.a > 0 && q.b > 0 && Number.isInteger(q.ans) && q.ans > 0)) return false;
-  if (q.op === 'add' || q.op === 'sub') return addSubPool(q.op, diff).some(([a, b]) => a === q.a && b === q.b);
-  const P = mulPool(diff), has = (x, y) => [...P.table, ...(EXT_SHARE[diff] ? P.ext : [])].some(([m, n]) => (m === x && n === y) || (m === y && n === x));
-  return q.op === 'mul' ? has(q.a, q.b) : has(q.b, q.ans);
+  if (!AS[diff] || !(q.a >= 0 && q.b >= 0 && Number.isInteger(q.ans) && q.ans >= 0)) return false;
+  if (q.op === 'add' || q.op === 'sub') return asOK(q.op, q.a, q.b, diff);
+  if (q.op === 'mul' && diff === 'easy' && (q.a === 0 || q.b === 0)) return Math.max(q.a, q.b) >= 2 && Math.max(q.a, q.b) <= 10;
+  const has = (d, n) => mdPairs(diff).some(([x, y]) => x === d && y === n);
+  return q.op === 'mul' ? has(q.a, q.b) || has(q.b, q.a) : q.b > 0 && has(q.b, q.ans);
 }
 // similar exercises: one number stays, the other is ±1 (for ÷: same divisor and quotient ±1, or same quotient and divisor ±1)
 function neighbours(w, diff) {
@@ -1909,7 +1926,7 @@ function neighbours(w, diff) {
   return c.filter(q => validQ(q, diff));
 }
 function weakPick(o, diff) {
-  const ws = Object.values(S.weak).filter(w => w.op === o && w.diff === diff);
+  const ws = Object.values(S.weak).filter(w => w.op === o && w.diff === diff && validQ(mkQ(w.op, w.a, w.b), diff)); // levels changed in 1.8.0
   if (!ws.length || Math.random() >= WEAK_SHARE) return null;
   const w = pick(ws);
   if (Math.random() < 0.6) return mkQ(w.op, w.a, w.b);
@@ -2219,7 +2236,8 @@ function renderHome() {
   }
   $('#opCap').innerHTML = `<b>${t('op_' + st.op)}</b> · ${st.op === 'mix' ? sampleText : t('eg') + ' ' + sampleText}`;
   $$('#diffs button').forEach(b => { b.classList.toggle('sel', b.dataset.diff === st.diff); b.classList.toggle('off', !P.diffs.includes(b.dataset.diff)); });
-  $('#diffCap').textContent = t('dfd_' + st.diff);
+  const dfa = t('dfa_' + st.diff), dfm = t('dfm_' + st.diff);
+  $('#diffCap').innerHTML = st.op === 'add' || st.op === 'sub' ? dfa : st.op === 'mul' || st.op === 'div' ? dfm : `<b>+ −</b> ${dfa}<br><b>× ÷</b> ${dfm}`;
   $$('#mists button').forEach(b => { b.classList.toggle('sel', b.dataset.mist === st.mist); b.classList.toggle('off', !P.mists.includes(b.dataset.mist)); });
   $('#mistCap').textContent = t('mist_' + st.mist);
   if (!$('#times').children.length) $('#times').innerHTML = TIMES.map(s => `<button class="chip" data-time="${s}">${s || '∞'}</button>`).join('');
@@ -2502,16 +2520,22 @@ function stepsFor(q) {
     out[out.length - 1].cls = 'final';
     out.push({ t: t('check', { expr: op === 'add' ? `${ans} − ${small} = ${big}` : `${ans} + ${b} = ${a}` }), cls: 'check' });
   } else if (op === 'mul') {
-    const x = Math.min(a, b), y = Math.max(a, b);
-    if (y <= 10) {
-      if (y === 10) { out.push({ t: t('times10'), cls: 'intro' }); out.push({ t: `${x} × 10 = ${x * 10}`, cls: 'final' }); }
-      else if (x <= 5) out.push({ t: `${a} × ${b} = ${Array(x).fill(y).join(' + ')} = ${ans}`, cls: 'final' });
+    const x = Math.min(a, b), y = Math.max(a, b), roundBig = n => n > 10 && n % 10 === 0;
+    if (x === 0) { out.push({ t: t('times0'), cls: 'intro' }); out.push({ t: `${a} × ${b} = 0`, cls: 'final' }); }
+    else if (a === 100 || b === 100) { out.push({ t: t('times100'), cls: 'intro' }); out.push({ t: `${a} × ${b} = ${ans}`, cls: 'final' }); }
+    else if (a === 10 || b === 10) { out.push({ t: t('times10'), cls: 'intro' }); out.push({ t: `${a} × ${b} = ${ans}`, cls: 'final' }); }
+    else if (y <= 10) {
+      if (x <= 5) out.push({ t: `${a} × ${b} = ${Array(x).fill(y).join(' + ')} = ${ans}`, cls: 'final' });
       else {
         const r = y - 5;
         out.push({ t: t('split5', { b: y, r }), cls: 'intro' });
         out.push({ t: `${x} × 5 = ${x * 5}` }); out.push({ t: `${x} × ${r} = ${x * r}` });
         out.push({ t: `${x * 5} + ${x * r} = ${ans}`, cls: 'final' });
       }
+    } else if (roundBig(a) || roundBig(b)) { // 47 × 20 → 47 × 2 = 94, 94 × 10 = 940
+      const [n, o] = roundBig(b) ? [b, a] : [a, b], k = n / 10;
+      out.push({ t: t('roundMul', { n, k }), cls: 'intro' });
+      out.push({ t: `${o} × ${k} = ${o * k}` }); out.push({ t: `${o * k} × 10 = ${ans}`, cls: 'final' });
     } else { // a two-digit factor: split it into tens + ones
       const [m, s] = x <= 10 ? [x, y] : [y, x];
       const T = s - s % 10, O = s % 10;
@@ -2524,6 +2548,13 @@ function stepsFor(q) {
       out.push({ t: t('whichTimes', { d: b, a }), cls: 'intro' });
       out.push({ t: `${b} × ${ans} = ${a}` });
       out.push({ t: `${a} ÷ ${b} = ${ans}`, cls: 'final' });
+    } else if (b === 10 || b === 100) {
+      out.push({ t: t(b === 10 ? 'div10' : 'div100'), cls: 'intro' });
+      out.push({ t: `${a} ÷ ${b} = ${ans}`, cls: 'final' });
+    } else if (b > 10 && b % 10 === 0) { // 840 ÷ 20 → 840 ÷ 10 = 84, 84 ÷ 2 = 42
+      const k = b / 10;
+      out.push({ t: t('roundDiv', { n: b, k }), cls: 'intro' });
+      out.push({ t: `${a} ÷ 10 = ${a / 10}` }); out.push({ t: `${a / 10} ÷ ${k} = ${ans}`, cls: 'final' });
     } else {
       const q1 = ans - ans % 10, q2 = ans % 10, p1 = b * q1, p2 = b * q2;
       out.push({ t: t('splitInto', { n: a, parts: `${p1} + ${p2}` }), cls: 'intro' });
@@ -2594,6 +2625,7 @@ function tableHTML(q) {
   let row, other;
   if (op === 'mul') { if (a <= 10) { row = a; other = b; } else if (b <= 10) { row = b; other = a; } else return ''; }
   else { if (b > 10) return ''; row = b; other = ans; }
+  if (!other || other > 99) return ''; // ×0, or too big for the table (125 × 5, 7 × 100)
   const cols = other <= 10 ? [other] : [Math.floor(other / 10), other % 10].filter(Boolean);
   const head = `<tr><th>×</th>${[...Array(10).keys()].map(c => `<th class="${cols.includes(c + 1) ? 'col' : ''}">${c + 1}</th>`).join('')}</tr>`;
   const body = [...Array(10).keys()].map(r0 => {
@@ -2987,7 +3019,7 @@ function renderHistory() {
   const items = H.slice(0, 60).map(e => `
     <li class="h-item ${e.completed ? '' : 'failed'}">
       <div class="op" style="background:${OP_COLOR[e.op]}">${opIcon(e.op)}</div>
-      <div class="mid"><b>${t('op_' + e.op)}${e.diff ? ' · ' + t('df_' + e.diff) : e.level ? ' · ' + t('lv_' + e.level) : ''}</b>
+      <div class="mid"><b>${t('op_' + e.op)}${e.diff ? ' · ' + t('df_' + (e.diff === 'simple' ? 'beginner' : e.diff)) : e.level ? ' · ' + t('lv_' + e.level) : ''}</b>
         <small>${df.format(new Date(e.t))} · ⏱ ${fmtTime(e.think)}${e.time ? ' / ' + fmtTime(e.time * 1000) : ''}${e.mist === undefined ? '' : e.mist === 'inf' ? ' · ∞' : e.mist === '3' ? ' · 🍊3' : ' · ⚡0'}${e.completed ? '' : ' · ' + (e.reason === 'time' ? t('timeout') : e.reason === 'rest' ? '🧘 ' + t('restShort') : t('notFinished'))}</small></div>
       <div class="right">${e.correct}/${e.count}<small>${e.completed ? '⭐'.repeat(e.stars) || '—' : '💤'}</small></div>
     </li>`).join('');

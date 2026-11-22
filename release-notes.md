@@ -1,5 +1,18 @@
 # Capy Math: release notes
 
+## 1.8.0 (22 Nov 2026)
+
+- **Five difficulty levels** instead of four: 🐣 Beginner (the old Simple),
+  🌱 Easy (up to 50, no crossing a ten), 🌿 Medium (up to 100, crossing a
+  ten), 🔥 Difficult (up to 200, only the tens carry) and 🌋 Hardcore (up to
+  999, any carrying). × and ÷ have their own rules per level; Easy adds ×0,
+  Hardcore uses big numbers only with 5, 10, 20 … 100. See spec.md.
+- The caption under the levels now explains the level for the chosen
+  operation.
+- "Show me how" explains ×0, ×100, × and ÷ by 20, 30 … 90, and ÷10 / ÷100.
+- Saved settings move over: Simple becomes Beginner; if a parent allowed all
+  old levels, all five are allowed.
+
 ## 1.7.1 (21 Nov 2026)
 
 - The praise and "oops" words no longer sit in a speech bubble that could be
