@@ -20,6 +20,34 @@ changes them often, so re-check Play Console messages as you go.
 
 ---
 
+## Branches and hosting
+
+The live web app must not change because of Play work, so:
+
+- **`main`** — the live app at `https://stasleo.github.io/capy-math/`, as
+  today. Fixes for everyone still go here.
+- **`google-play`** — the Play version: analytics, privacy page, own font,
+  Play-only tweaks. All Play work from Step 0 on is committed here. From time
+  to time `main` is merged into `google-play` so Play users also get new
+  features and fixes.
+
+The TWA has to open a real URL, and GitHub Pages "deploy from a branch" can
+serve only one branch per repo. Plan:
+
+1. 👤 In **Settings → Pages**, switch **Source** to **"GitHub Actions"**.
+2. 🤖 Claude adds a workflow that, on every push to either branch, builds one
+   site from both: `main` → `/capy-math/` (same address as now, nothing
+   changes for current users), `google-play` → `/capy-math/play/`. The TWA
+   opens `https://stasleo.github.io/capy-math/play/`.
+3. 🤖 One small, safe change on `main` first: `sw.js` deletes **every** cache
+   that is not its own when it updates. Both versions live on the same
+   domain (and share storage inside Chrome), so the live app would wipe the
+   Play version's offline copy and the other way round. Each version must
+   delete only its own old caches and use its own cache names.
+
+Until step 1 is done, `google-play` is just a branch: work can start there,
+but nothing is published from it.
+
 ## Step 0. Prepare the web app 🤖
 
 Before anything goes to Google, the app must pass the Families (kids) rules.
@@ -36,7 +64,7 @@ Before anything goes to Google, the app must pass the Families (kids) rules.
    at least EN + the main ones): what is stored (progress, settings, only on
    the phone), what is sent (nothing), no ads, no accounts, contact email,
    how a parent can delete data (clear app data / uninstall). It must be at a
-   public URL: `https://stasleo.github.io/capy-math/privacy.html`.
+   public URL: `https://stasleo.github.io/capy-math/play/privacy.html`.
 4. Check the manifest (`manifest.webmanifest`): name, icons (512 px and
    maskable are already there), `start_url`, `scope`, theme colours. ✅ Mostly
    done.
@@ -129,7 +157,7 @@ The fingerprint comes from Step 4, so this file is finished after that.
 Bubblewrap is Google's command-line tool that turns a PWA into a TWA project.
 
 1. Needs Node.js; Bubblewrap downloads Java (JDK) and the Android SDK itself.
-2. `npx @bubblewrap/cli init --manifest https://stasleo.github.io/capy-math/manifest.webmanifest`
+2. `npx @bubblewrap/cli init --manifest https://stasleo.github.io/capy-math/play/manifest.webmanifest`
 3. Answers: package name e.g. **`io.github.stasleo.capymath`** (permanent,
    cannot be changed later), app name "Capy Math", orientation portrait,
    no location delegation, no Play Billing (for now).
@@ -227,8 +255,9 @@ stays locked until it is done.
 
 ## After publishing
 
-- Web updates (`index.html` on `main`) reach Play users automatically, like
-  today. Bump the version as usual.
+- Web updates pushed to `google-play` reach Play users automatically, like
+  `main` does for the web. Merge `main` into `google-play` to bring over new
+  features. Bump the version as usual.
 - New `.aab` only when the wrapper changes (icon, name, new Android target
   API each year — Google raises the target every August).
 - Answer Play Console policy emails; kids apps get checked more often.
