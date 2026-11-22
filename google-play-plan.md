@@ -24,13 +24,11 @@ changes them often, so re-check Play Console messages as you go.
 
 Before anything goes to Google, the app must pass the Families (kids) rules.
 
-1. **Remove or switch off analytics in the Play version.** `index.html` loads
-   GoatCounter (`gc.zgo.at/count.js`). It is privacy-friendly, but an app
-   aimed only at children may not include any SDK/API not approved for
-   child-directed services, and everything sent must be declared. Simplest:
-   do not count visits when the app runs inside the Play wrapper (detect it by
-   `document.referrer` starting with `android-app://`), or drop GoatCounter
-   entirely.
+1. **Replace GoatCounter with product analytics that is allowed in a kids
+   app** (see "Product analytics" below). GoatCounter only counts page views
+   and rough daily visitors; it cannot give DAU/MAU per user, retention or
+   events like "lesson finished". The new tool must be in place before the
+   closed test, so we have numbers from day one.
 2. **Host the font ourselves.** The page loads Google Fonts from
    `fonts.googleapis.com`, which sends the child's IP address to Google. Put
    the font file in the repo instead. This also makes the app fully offline.
@@ -43,6 +41,56 @@ Before anything goes to Google, the app must pass the Families (kids) rules.
    maskable are already there), `start_url`, `scope`, theme colours. ✅ Mostly
    done.
 5. Make sure links that leave the app (if any) are behind the parent gate ⚙.
+
+## Product analytics (DAU, MAU, retention) 🤖 + 👤
+
+Goal: from the first day of the closed test, see DAU, WAU, MAU, retention
+(day 1 / day 7 / day 30), lessons per user, which levels and operations are
+played, where children stop, mistakes rate, language and app version.
+
+**Rules that limit the choice (kids app in the Families policy):**
+- Only tools approved for child-directed services; no advertising ID (AAID),
+  no device IDs (IMEI, MAC …), no location, no ads features, no
+  remarketing.
+- Everything collected must be in the privacy policy and the Data safety
+  form.
+- The Families "self-certified SDK" list covers **ads SDKs only**; there is no
+  official list of approved analytics tools, so we pick one that can be set
+  up without personal data and document that setup.
+- Our app is a web page inside the TWA, so we use the tool's **JavaScript**
+  version in `index.html`, not an Android SDK. That keeps the Android
+  wrapper free of any SDK at all, which makes the Play review simpler.
+
+**Options:**
+
+| Tool | DAU/MAU, retention, funnels | Kids-app fit | Cost |
+|---|---|---|---|
+| **PostHog (EU cloud)** ✅ recommended | Yes, built in; also funnels and per-event breakdowns | Can run without cookies (`persistence: 'localStorage'`), with "discard client IP", no ads features at all; data stays in the EU | Free up to 1M events/month |
+| Amplitude | Yes, very good | Possible with IP and device-ID tracking turned off; EU data center; heavier script | Free tier, then expensive |
+| Firebase / Google Analytics 4 | Yes | Part of Google's ads ecosystem; must disable Google signals, ads personalization and data sharing; the Android Firebase SDK reads more device data than we want | Free |
+| Umami / Plausible (self-hosted or cloud) | Visitors and pages only, no real per-user retention | Very privacy-friendly | Free self-hosted / ~€9 month |
+| GoatCounter (now) | Page views only | Fine | Free |
+
+**Recommendation: PostHog (EU cloud), set up like this:**
+1. 👤 Create a free PostHog account in the **EU** region, a project "Capy
+   Math", turn on "Discard client IP data"; give Claude the project API key
+   (it is public by design, safe to put in `index.html`).
+2. 🤖 Load PostHog from `index.html` with `persistence: 'localStorage'`,
+   `autocapture: false`, `disable_session_recording: true`,
+   `person_profiles: 'identified_only'` (no person profiles), and an
+   anonymous random ID created by the app (no name, no email, no
+   Google account).
+3. 🤖 Send a few clear events: `app_open`, `lesson_start`, `lesson_finish`
+   (operation, level, mistakes, time), `mistake_review`, `language_change`,
+   with properties `app_version`, `language`, `platform` (`play` / `web`).
+4. 🤖 Queue events while offline and send them later (the app works offline).
+5. 🤖 A switch **"Send anonymous usage statistics"** in the parent settings ⚙,
+   and a paragraph about it in the privacy policy (EU rules on children's
+   data). Default on or off: 👤 decide, ideally after asking a lawyer; "off
+   until a parent turns it on" is the safest.
+6. 👤 In PostHog, build a dashboard: DAU / WAU / MAU, retention, lessons per
+   user, levels and operations, version adoption.
+7. Remove GoatCounter once PostHog works.
 
 ## Step 1. Google Play developer account 👤
 
@@ -120,7 +168,7 @@ Claude writes a cheat sheet with exact answers; you click through them.
 | Ads | No ads |
 | Content rating (IARC questionnaire) | Category "Game" or "Education"; no violence etc. Expect "Everyone" / PEGI 3 |
 | Target audience | Choose only the ages the app is made for, e.g. **6–8** and **9–12** (not "5 & under" unless you mean it). → App joins the **Families** policy |
-| Data safety | "No data collected, no data shared" — true only after Step 0 (no analytics, no Google Fonts) |
+| Data safety | Collected: **App activity → App interactions** and **Device or other IDs** (our random app ID), purpose **Analytics**, not shared, not linked to identity, encrypted in transit. Nothing else (after Step 0: own font, no GoatCounter) |
 | Government app / financial features / health | No |
 | News app | No |
 | Families: "Appeals to children" | Yes |
@@ -189,7 +237,7 @@ stays locked until it is done.
 
 | Week | What |
 |---|---|
-| 1 | Account + ID check (👤), web app fixes and privacy page (🤖) |
+| 1 | Account + ID check (👤), web app fixes, analytics and privacy page (🤖) |
 | 1–2 | Bubblewrap build, assetlinks, Play Console forms, listing |
 | 2–4 | Closed test, 14 days minimum |
 | 4–5 | Production review, publish |
@@ -232,4 +280,5 @@ Only if the free version finds users.
 - [Target API level requirement](https://developer.android.com/google/play/requirements/target-sdk)
 - [Families policy](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en)
 - [20 → 12 testers change (Android Authority, Dec 2024)](https://www.androidauthority.com/google-play-app-testing-requirement-3510580)
+- [Families Self-Certified Ads SDK list (ads SDKs only)](https://support.google.com/googleplay/android-developer/answer/12955712)
 - [Trusted Web Activity: Android concepts for web developers](https://developer.chrome.com/docs/android/trusted-web-activity/android-for-web-devs)
