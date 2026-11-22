@@ -1,5 +1,16 @@
 # Capy Math: release notes
 
+## 1.13.0 (22 Nov 2026)
+
+- **Streak and watermelons are now two separate cards** on the start screen:
+  🔥 days in a row on the left, 🍉 magic watermelons and progress on the right.
+- **New "My streak" screen:** tap the 🔥 card to see the streak, whether today
+  is done, and a calendar of practised days (😊 practised, 🍉 saved, ✕ missed).
+  ‹ › buttons show earlier months. Tapping the 🍉 card still shows the
+  watermelon tip. New title text in all 10 languages.
+- Version jumps from 1.10.0 to 1.13.0 because 1.11 and 1.12 are used on the
+  Google Play branch.
+
 ## 1.10.0 (22 Nov 2026)
 
 - **Update button:** tap the version at the bottom of the start screen

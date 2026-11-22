@@ -61,10 +61,19 @@ Every game has 10 exercises.
 ## Daily streak and magic watermelon
 
 - A day counts when at least one exercise is answered right (any mode).
-- The streak card on the start screen shows 🔥 days in a row (today counts
-  once done; until then it shows "Solve an exercise today!"), the number of
-  🍉 magic watermelons and the progress towards the next one. Tapping it
-  shows a tip below the card explaining the watermelon.
+- The start screen shows two separate cards side by side:
+  - **Streak card** (🔥, wider, with a › arrow): days in a row (today counts
+    once done; until then the fire is grey and it says "Solve an exercise
+    today!"). Tapping it opens the **My streak** screen.
+  - **Watermelon card** (🍉): the number of magic watermelons and the
+    progress towards the next one (⭐⭐⭐ n/3, or "🍉 got today"). Tapping it
+    shows a tip below the cards explaining the watermelon.
+- **My streak** screen (back arrow returns to the start screen): a big 🔥
+  with the number of days (grey if today is not done yet), "days in a row!",
+  a green "✓ Done today" or orange "Solve an exercise today!" badge, the
+  calendar (same marks as on the streak screen after a lesson) with ‹ ›
+  buttons to look at earlier months (not before the month of the first
+  practice, not after the current month), and how many watermelons are left.
 - **Magic watermelon:** 3 perfect normal lessons (10/10, ⭐⭐⭐) in a row give
   one watermelon, at most once a day. A lesson that is not perfect resets the
   count.
