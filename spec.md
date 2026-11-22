@@ -2,6 +2,10 @@
 
 The whole app is `index.html`. Version: `VERSION` in `index.html`, shown in
 small grey text at the bottom of the start screen (raise it with every change).
+Tapping the version checks for an update: it loads `index.html?fresh=…` from
+the network (the service worker skips its cache for `?fresh`), compares
+`VERSION`, and if it differs puts the new page into the cache and reloads.
+Otherwise it shows "Latest version ✓" or "No internet" for 2.5 s.
 
 ## Practice settings
 

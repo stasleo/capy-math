@@ -1,5 +1,12 @@
 # Capy Math: release notes
 
+## 1.10.0 (22 Nov 2026)
+
+- **Update button:** tap the version at the bottom of the start screen
+  ("Capy Math v1.10.0 ↻") to check for a new version. If there is one, the
+  app downloads it and restarts; otherwise it says "Latest version ✓" (or
+  "No internet" when offline). Texts in all 10 languages.
+
 ## 1.9.0 (22 Nov 2026)
 
 - **Six new languages:** German, Spanish, French, Portuguese (Brazilian),

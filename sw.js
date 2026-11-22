@@ -42,6 +42,7 @@ self.addEventListener('fetch', e => {
   }
 
   if (url.origin !== location.origin) return;
+  if (url.searchParams.has('fresh')) return; // "check for updates" in the app: always ask the network
 
   // App files: cached copy first, update in the background
   e.respondWith(
