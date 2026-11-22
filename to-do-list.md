@@ -1,6 +1,6 @@
 # Capy Math — to-do list
 
-Finished work is listed in [release-notes.md](release-notes.md).
+Finished work is listed in [release-notes.md](release-notes.md). Plan for Google Play: [google-play-plan.md](google-play-plan.md).
 
 ## Maybe later
 - Pictures for younger kids (apples, oranges) next to the numbers.
