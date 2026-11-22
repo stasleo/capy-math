@@ -60,15 +60,18 @@ Before anything goes to Google, the app must pass the Families (kids) rules.
 2. **Host the font ourselves.** The page loads Google Fonts from
    `fonts.googleapis.com`, which sends the child's IP address to Google. Put
    the font file in the repo instead. This also makes the app fully offline.
-3. **Privacy policy page** `privacy.html` in the repo (all 10 languages, or
-   at least EN + the main ones): what is stored (progress, settings, only on
-   the phone), what is sent (nothing), no ads, no accounts, contact email,
-   how a parent can delete data (clear app data / uninstall). It must be at a
-   public URL: `https://stasleo.github.io/capy-math/play/privacy.html`.
-4. Check the manifest (`manifest.webmanifest`): name, icons (512 px and
+3. ✅ (v1.11.0, `google-play` branch) **Welcome wizard** on first launch:
+   language → parent (math lock) → rules, privacy and statistics consent →
+   first settings. Consent is stored on the device; statistics are off unless
+   a parent ticks them.
+4. ✅ (v1.11.0) **Rules and privacy policy page** `privacy.html`, all 10
+   languages. Public URL after hosting is set up:
+   `https://stasleo.github.io/capy-math/play/privacy.html`. Update it when
+   PostHog replaces GoatCounter and when the font is self-hosted.
+5. Check the manifest (`manifest.webmanifest`): name, icons (512 px and
    maskable are already there), `start_url`, `scope`, theme colours. ✅ Mostly
    done.
-5. Make sure links that leave the app (if any) are behind the parent gate ⚙.
+6. Make sure links that leave the app (if any) are behind the parent gate ⚙.
 
 ## Product analytics (DAU, MAU, retention) 🤖 + 👤
 
@@ -112,10 +115,9 @@ played, where children stop, mistakes rate, language and app version.
    (operation, level, mistakes, time), `mistake_review`, `language_change`,
    with properties `app_version`, `language`, `platform` (`play` / `web`).
 4. 🤖 Queue events while offline and send them later (the app works offline).
-5. 🤖 A switch **"Send anonymous usage statistics"** in the parent settings ⚙,
-   and a paragraph about it in the privacy policy (EU rules on children's
-   data). Default on or off: 👤 decide, ideally after asking a lawyer; "off
-   until a parent turns it on" is the safest.
+5. ✅ (v1.11.0) Consent is asked in the welcome wizard: **off unless a parent
+   ticks it**, switchable in ⚙, described in the privacy policy. PostHog must
+   only start when `S.consent.stats` is true (same as GoatCounter now).
 6. 👤 In PostHog, build a dashboard: DAU / WAU / MAU, retention, lessons per
    user, levels and operations, version adoption.
 7. Remove GoatCounter once PostHog works.
