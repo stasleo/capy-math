@@ -11,15 +11,3 @@ wrong answers in a row. It is one HTML file that works offline, keeps results
 only on the device, and speaks 10 languages.
 
 Full feature list: [spec.md](spec.md) · What changed: [release-notes.md](release-notes.md) · Plans: [to-do-list.md](to-do-list.md)
-
-## Install
-
-1. In the repository: **Settings → Pages → Source: "Deploy from a branch" → Branch: `main`, `/ (root)` → Save**.
-2. After 1–2 minutes the app is at `https://YOUR-GITHUB-NAME.github.io/capy-math/`.
-3. On the phone, open that address in Chrome and tap the purple **Install**
-   button in the app (or Chrome menu → "Add to Home screen" / "Install app";
-   on iPhone: Share → "Add to Home Screen").
-
-To try it on a computer, just open `index.html` in a browser; there is no
-build step. Updates: push a new `index.html` to `main`; the installed app picks
-it up in the background and shows it on the next launch.
