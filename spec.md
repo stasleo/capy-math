@@ -164,6 +164,11 @@ While more screens follow, the result screen shows **Next** instead of
   a narrow phone) get a slightly smaller font, the same for the whole row,
   instead of being cut off.
 - Sound effects with an on/off button, capybara facts (tap the capybara).
+- Moving from the old address: on `*.github.io` a "Capy Math has moved" card
+  covers the app; its button opens `https://capy-math.stasleo1987.workers.dev/`
+  with the saved data in the link (`#move=…`, not sent to any server). The new
+  address saves it unless it already has more games, removes it from the
+  address bar and shows "Progress moved ✓" for 4 seconds.
 - Works offline (service worker `sw.js`) and installs as an app (`manifest.webmanifest`).
 - Everything is kept on the device only (localStorage key `capymath.v1`:
   settings, history, weak list, `parent`, `daily` (days, filled, food, perfRow, checked, streakShown), `wrongRow`, `lockUntil`).

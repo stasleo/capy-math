@@ -1,5 +1,15 @@
 # Capy Math: release notes
 
+## 1.15.0 (28 Nov 2026)
+
+- **Moving progress to the new address.** The old address (github.io) now
+  shows a "Capy Math has moved" card. Its button opens the new Cloudflare
+  address and carries the saved progress along in the link (history, streak,
+  watermelons, settings and parent limits). The new address saves it and says
+  "Progress moved ✓". If the new address already has more games, it keeps its
+  own. Texts in all 10 languages.
+- Version jumps to 1.15.0 because 1.14 is used on the Google Play branch.
+
 ## 1.13.2 (28 Nov 2026)
 
 - Wrangler's temporary files are no longer uploaded to Cloudflare.

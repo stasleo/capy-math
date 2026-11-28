@@ -653,6 +653,13 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+#moveCard{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(58,38,24,.45)}
+#moveCard .mv-box{background:var(--card);border-radius:28px;padding:28px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 0 var(--line)}
+#moveCard .mv-capy{font-size:64px;line-height:1.1}
+#moveCard h2{font-size:26px;font-weight:900;margin:10px 0 8px}
+#moveCard p{color:var(--muted);font-size:17px;line-height:1.35;margin-bottom:20px}
+#moveCard .mv-btn{display:block;text-decoration:none;text-align:center}
+#movedTip{position:fixed;white-space:nowrap;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-size:17px;box-shadow:0 4px 0 var(--green-d)}
 </style>
 </head>
 <body>
@@ -1454,6 +1461,59 @@ function load() {
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(S)); storageOK = true; } catch (e) { storageOK = false; }
 }
+/* ---- moving from GitHub to Cloudflare (1.15.0) ----
+   The old address (github.io) shows a "we moved" card; its button opens the new
+   address with the saved progress in the link (#move=…, never sent to a server).
+   The new address saves that progress on this device, unless it already has more games. */
+const NEW_HOME = 'https://capy-math.stasleo1987.workers.dev/';
+const OLD_HOME = /\.github\.io$/.test(location.hostname);
+let movedIn = false;
+(function importMoved() {
+  const m = location.hash.match(/^#move=(.+)$/);
+  if (!m) return;
+  try {
+    const d = JSON.parse(decodeURIComponent(m[1]));
+    if (d && typeof d === 'object' && !Array.isArray(d)) {
+      let cur = null; try { cur = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+      const games = x => (x && Array.isArray(x.history) ? x.history.length : 0);
+      if (!cur || games(d) >= games(cur)) localStorage.setItem(KEY, JSON.stringify(d));
+      movedIn = true;
+    }
+  } catch (e) {}
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+})();
+const MOVE_TXT = {
+  en: ['Capy Math has moved! 🚚', 'The app now lives at a new address. Tap the button: the progress, streak and settings move along.', 'Open the new Capy Math', 'Progress moved ✓'],
+  ru: ['Capy Math переехала! 🚚', 'Теперь приложение живёт по новому адресу. Нажми на кнопку: прогресс, серия и настройки переедут вместе с ним.', 'Открыть новую Capy Math', 'Прогресс перенесён ✓'],
+  pl: ['Capy Math się przeprowadziła! 🚚', 'Aplikacja ma teraz nowy adres. Naciśnij przycisk: postępy, seria i ustawienia przeniosą się razem z nią.', 'Otwórz nową Capy Math', 'Postępy przeniesione ✓'],
+  be: ['Capy Math пераехала! 🚚', 'Цяпер праграма жыве па новым адрасе. Націсні на кнопку: прагрэс, серыя і налады пераедуць разам з ёй.', 'Адкрыць новую Capy Math', 'Прагрэс перанесены ✓'],
+  de: ['Capy Math ist umgezogen! 🚚', 'Die App hat jetzt eine neue Adresse. Tippe auf den Knopf: Fortschritt, Serie und Einstellungen ziehen mit um.', 'Neue Capy Math öffnen', 'Fortschritt übertragen ✓'],
+  es: ['¡Capy Math se ha mudado! 🚚', 'La app tiene una nueva dirección. Toca el botón: el progreso, la racha y los ajustes se mudan con ella.', 'Abrir la nueva Capy Math', 'Progreso trasladado ✓'],
+  fr: ['Capy Math a déménagé ! 🚚', 'L’appli a une nouvelle adresse. Appuie sur le bouton : la progression, la série et les réglages suivent.', 'Ouvrir la nouvelle Capy Math', 'Progression transférée ✓'],
+  pt: ['O Capy Math mudou de casa! 🚚', 'O app agora tem um novo endereço. Toque no botão: o progresso, a sequência e as configurações vão junto.', 'Abrir o novo Capy Math', 'Progresso transferido ✓'],
+  uk: ['Capy Math переїхала! 🚚', 'Тепер застосунок живе за новою адресою. Натисни кнопку: прогрес, серія і налаштування переїдуть разом із ним.', 'Відкрити нову Capy Math', 'Прогрес перенесено ✓'],
+  zh: ['Capy Math 搬家啦！🚚', '应用现在有了新地址。点击按钮：进度、连续天数和设置都会一起搬过去。', '打开新的 Capy Math', '进度已转移 ✓']
+};
+function showMoveCard() {
+  const tx = MOVE_TXT[S.settings.lang] || MOVE_TXT.en;
+  let raw = ''; try { raw = localStorage.getItem(KEY) || ''; } catch (e) {}
+  const el = document.createElement('div');
+  el.id = 'moveCard';
+  el.innerHTML = '<div class="mv-box"><div class="mv-capy">🦫</div><h2></h2><p></p><a class="big-btn mv-btn"></a></div>';
+  el.querySelector('h2').textContent = tx[0];
+  el.querySelector('p').textContent = tx[1];
+  const a = el.querySelector('a');
+  a.textContent = tx[2];
+  a.href = NEW_HOME + (raw ? '#move=' + encodeURIComponent(raw) : '');
+  document.body.appendChild(el);
+}
+function showMovedTip() {
+  const tx = MOVE_TXT[S.settings.lang] || MOVE_TXT.en;
+  const el = document.createElement('div');
+  el.id = 'movedTip'; el.textContent = tx[3];
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
 const S = load();
 
 const t = (k, vars) => {
@@ -1874,7 +1934,7 @@ function plusOne(target) {
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
 const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
-const VERSION = '1.13.2'; // shown at the bottom of the start screen; raise it with every change
+const VERSION = '1.15.0'; // shown at the bottom of the start screen; raise it with every change
 const COUNT = 10; // exercises per game
 const TIMES = ALL.times;
 
@@ -3210,6 +3270,8 @@ try { navigator.storage && navigator.storage.persist && navigator.storage.persis
 fixSettings();
 renderHome();
 if (isLocked()) show('rest');
+if (OLD_HOME) showMoveCard();
+else if (movedIn) showMovedTip();
 })();
 </script>
 </body>
