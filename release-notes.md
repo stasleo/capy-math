@@ -1,5 +1,11 @@
 # Capy Math: release notes
 
+## 1.13.1 (28 Nov 2026)
+
+- **Hosting moves to Cloudflare.** The app is now deployed from `main` to
+  Cloudflare automatically (`wrangler.jsonc`, `.assetsignore`). The app itself
+  does not change.
+
 ## 1.13.0 (22 Nov 2026)
 
 - **Streak and watermelons are now two separate cards** on the start screen:

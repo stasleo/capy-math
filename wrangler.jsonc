@@ -1,0 +1,6 @@
+// Cloudflare hosting: the app is a static site, served as-is from this folder.
+{
+  "name": "capy-math",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "." }
+}

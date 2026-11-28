@@ -179,4 +179,5 @@ While more screens follow, the result screen shows **Next** instead of
 | `index.html` | The whole app (also works on its own if opened as a file) |
 | `manifest.webmanifest` | App name, colours, icons |
 | `sw.js` | Offline support (service worker) |
+| `wrangler.jsonc`, `.assetsignore` | Cloudflare hosting: every push to `main` deploys the app; `.md` files and git files are not uploaded |
 | `icon-*.png`, `apple-touch-icon.png` | App icons |
