@@ -1,5 +1,9 @@
 # Capy Math: release notes
 
+## 1.13.2 (28 Nov 2026)
+
+- Wrangler's temporary files are no longer uploaded to Cloudflare.
+
 ## 1.13.1 (28 Nov 2026)
 
 - **Hosting moves to Cloudflare.** The app is now deployed from `main` to
