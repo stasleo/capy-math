@@ -686,6 +686,12 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .sh-on{position:absolute;top:5px;right:6px;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:14px;display:grid;place-items:center}
 .sh-item.own:not(.sel) svg{opacity:.9}
 .sh-hint{margin-top:12px;text-align:center}
+.sh-grp{grid-column:1/-1;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:6px 2px -2px}
+.sh-item.edit{border-color:var(--purple);box-shadow:0 4px 0 var(--purple-d)}
+.sh-pal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:10px;background:#fff;border:2px solid var(--line);border-radius:18px}
+.sh-dot{width:32px;height:32px;border-radius:50%;border:2px solid rgba(58,38,24,.18);flex:none}
+.sh-dot.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--purple)}
+.sh-off{margin-left:auto;padding:7px 12px;font-size:15px;font-weight:900}
 #shStore{position:relative}
 #shTip{position:relative;top:auto;margin-top:10px}
 #shTip::after{display:none}
@@ -902,6 +908,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
         <button class="chip" data-tab="acc">🎀 <span data-i="tabAcc"></span></button>
         <button class="chip" data-tab="home">🏠 <span data-i="tabHome"></span></button>
       </div>
+      <div class="sh-pal hidden" id="shPal"></div>
       <div class="fact hidden" id="shTip"></div>
       <div class="sh-grid" id="shGrid"></div>
       <p class="cap sh-hint" data-i="shopHint"></p>
@@ -1464,6 +1471,16 @@ Object.assign(I18N.fr, {"shopTitle": "Boutique", "tabClothes": "Habits", "tabAcc
 Object.assign(I18N.pt, {"shopTitle": "Loja", "tabClothes": "Roupas", "tabAcc": "Acessórios", "tabHome": "Casa", "needMore": "Faltam {n} 🍊. Cada lição terminada dá uma laranja!", "tiredTitle": "A capivara está cansada 😴", "tiredLine": "Ela quer tirar uma soneca. A loja abre de novo amanhã!", "shopHint": "Cada lição terminada = 1 🍊. Toque numa coisa para comprar. De novo: tirar ou guardar.", "stOranges": "Laranjas", "pShop": "Loja da capivara", "pShopOn": "Lig.", "pShopOff": "Desl.", "pShopTime": "Tempo na loja por dia", "pShopCap": "1 🍊 por lição terminada, com ou sem erros. Até {t} por dia na loja; depois a capivara dorme até amanhã.", "pShopNoLimit": "1 🍊 por lição terminada, com ou sem erros. Sem limite de tempo na loja.", "pShopOffCap": "A loja está escondida. As laranjas continuam sendo ganhas.", "pOranges": "Laranjas"});
 Object.assign(I18N.uk, {"shopTitle": "Крамниця", "tabClothes": "Одяг", "tabAcc": "Аксесуари", "tabHome": "Для дому", "needMore": "Треба ще {n} 🍊. За кожен пройдений урок — апельсин!", "tiredTitle": "Капібара втомилася 😴", "tiredLine": "Вона хоче поспати. Крамниця знову відкриється завтра!", "shopHint": "Кожен пройдений урок = 1 🍊. Натисни на річ, щоб купити. Ще раз — зняти чи прибрати.", "stOranges": "Апельсини", "pShop": "Крамниця капібари", "pShopOn": "Увімк", "pShopOff": "Вимк", "pShopTime": "Час у крамниці на день", "pShopCap": "1 🍊 за кожен пройдений урок, з помилками чи без. У крамниці не більше {t} на день, потім капібара спить до завтра.", "pShopNoLimit": "1 🍊 за кожен пройдений урок, з помилками чи без. Час у крамниці не обмежено.", "pShopOffCap": "Крамницю приховано. Апельсини все одно збираються.", "pOranges": "Апельсини"});
 Object.assign(I18N.zh, {"shopTitle": "商店", "tabClothes": "衣服", "tabAcc": "配饰", "tabHome": "家居", "needMore": "还需要 {n} 🍊。每完成一课就得一个橙子！", "tiredTitle": "水豚累了 😴", "tiredLine": "它想睡一会儿。商店明天再开！", "shopHint": "每完成一课 = 1 🍊。点一下物品就能买，再点一下可以脱下或收起。", "stOranges": "橙子", "pShop": "水豚商店", "pShopOn": "开", "pShopOff": "关", "pShopTime": "每天在商店的时间", "pShopCap": "每完成一课得 1 🍊，无论对错。每天在商店最多 {t}，之后水豚睡到明天。", "pShopNoLimit": "每完成一课得 1 🍊，无论对错。商店不限时间。", "pShopOffCap": "商店已隐藏。橙子仍会累积。", "pOranges": "橙子"});
+Object.assign(I18N.en, {"grp_under": "Underwear", "grp_top": "Tops & dresses", "grp_bottom": "Trousers & skirts", "grp_outer": "Jackets", "grp_feet": "Socks & shoes", "grp_head": "Head", "grp_eyes": "Glasses", "grp_neck": "Neck", "takeOff": "Take off", "shopHint": "Every finished lesson = 1 🍊. Tap a thing to buy it or put it on, then pick a colour."});
+Object.assign(I18N.ru, {"grp_under": "Бельё", "grp_top": "Кофты, рубашки, платья", "grp_bottom": "Брюки, джинсы, шорты", "grp_outer": "Верхняя одежда", "grp_feet": "Носки и обувь", "grp_head": "Голова", "grp_eyes": "Очки", "grp_neck": "Шея", "takeOff": "Снять", "shopHint": "Каждый пройденный урок = 1 🍊. Нажми на вещь, чтобы купить или надеть, и выбери цвет."});
+Object.assign(I18N.pl, {"grp_under": "Bielizna", "grp_top": "Bluzy, koszule, sukienki", "grp_bottom": "Spodnie, dżinsy, szorty", "grp_outer": "Kurtki", "grp_feet": "Skarpetki i buty", "grp_head": "Głowa", "grp_eyes": "Okulary", "grp_neck": "Szyja", "takeOff": "Zdejmij", "shopHint": "Każda ukończona lekcja = 1 🍊. Dotknij rzeczy, aby ją kupić lub założyć, i wybierz kolor."});
+Object.assign(I18N.be, {"grp_under": "Бялізна", "grp_top": "Кофты, кашулі, сукенкі", "grp_bottom": "Штаны, джынсы, шорты", "grp_outer": "Верхняе адзенне", "grp_feet": "Шкарпэткі і абутак", "grp_head": "Галава", "grp_eyes": "Акуляры", "grp_neck": "Шыя", "takeOff": "Зняць", "shopHint": "Кожны пройдзены ўрок = 1 🍊. Націсні на рэч, каб купіць ці надзець, і выберы колер."});
+Object.assign(I18N.de, {"grp_under": "Unterwäsche", "grp_top": "Pullis, Hemden, Kleider", "grp_bottom": "Hosen, Jeans, Shorts", "grp_outer": "Jacken", "grp_feet": "Socken und Schuhe", "grp_head": "Kopf", "grp_eyes": "Brillen", "grp_neck": "Hals", "takeOff": "Ausziehen", "shopHint": "Jede fertige Lektion = 1 🍊. Tippe auf ein Ding, um es zu kaufen oder anzuziehen, und wähle eine Farbe."});
+Object.assign(I18N.es, {"grp_under": "Ropa interior", "grp_top": "Jerséis, camisas, vestidos", "grp_bottom": "Pantalones, vaqueros, shorts", "grp_outer": "Chaquetas", "grp_feet": "Calcetines y zapatos", "grp_head": "Cabeza", "grp_eyes": "Gafas", "grp_neck": "Cuello", "takeOff": "Quitar", "shopHint": "Cada lección terminada = 1 🍊. Toca una cosa para comprarla o ponérsela y elige un color."});
+Object.assign(I18N.fr, {"grp_under": "Sous-vêtements", "grp_top": "Pulls, chemises, robes", "grp_bottom": "Pantalons, jeans, shorts", "grp_outer": "Vestes", "grp_feet": "Chaussettes et chaussures", "grp_head": "Tête", "grp_eyes": "Lunettes", "grp_neck": "Cou", "takeOff": "Enlever", "shopHint": "Chaque leçon terminée = 1 🍊. Touche un objet pour l’acheter ou le mettre, puis choisis une couleur."});
+Object.assign(I18N.pt, {"grp_under": "Roupa íntima", "grp_top": "Blusas, camisas, vestidos", "grp_bottom": "Calças, jeans, shorts", "grp_outer": "Casacos", "grp_feet": "Meias e sapatos", "grp_head": "Cabeça", "grp_eyes": "Óculos", "grp_neck": "Pescoço", "takeOff": "Tirar", "shopHint": "Cada lição terminada = 1 🍊. Toque numa coisa para comprar ou vestir e escolha uma cor."});
+Object.assign(I18N.uk, {"grp_under": "Білизна", "grp_top": "Кофти, сорочки, сукні", "grp_bottom": "Штани, джинси, шорти", "grp_outer": "Верхній одяг", "grp_feet": "Шкарпетки і взуття", "grp_head": "Голова", "grp_eyes": "Окуляри", "grp_neck": "Шия", "takeOff": "Зняти", "shopHint": "Кожен пройдений урок = 1 🍊. Натисни на річ, щоб купити чи вдягнути, і вибери колір."});
+Object.assign(I18N.zh, {"grp_under": "内衣", "grp_top": "上衣和裙装", "grp_bottom": "裤子和短裤", "grp_outer": "外套", "grp_feet": "袜子和鞋", "grp_head": "头部", "grp_eyes": "眼镜", "grp_neck": "脖子", "takeOff": "脱下", "shopHint": "每完成一课 = 1 🍊。点一下物品就能买或穿上，再选个颜色。"});
 const LOCALE = { en: 'en-GB', ru: 'ru-RU', pl: 'pl-PL', be: 'be-BY', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', uk: 'uk-UA', zh: 'zh-CN' };
 // the language picklist, sorted by the code shown on the button
 const LANGS = [['be', 'BY', 'Беларуская'], ['de', 'DE', 'Deutsch'], ['en', 'EN', 'English'], ['es', 'ES', 'Español'], ['fr', 'FR', 'Français'],
@@ -1496,7 +1513,7 @@ const REST_OPTS = [0, 10, 30, 60, 180, 360, 720, 1440]; // minutes of rest after
 const SHOP_MINS = [5, 10, 15, 30, 0]; // minutes a day in the capybara shop (0 = no limit)
 const defParent = () => ({ ops: ALL.ops.slice(), diffs: ALL.diffs.slice(), mists: ALL.mists.slice(), times: ALL.times.slice(), rest: 30, shop: true, shopMin: 15 });
 const defDaily = () => ({ days: [], filled: [], food: 0, foodDay: '', perfRow: 0 });
-const defShop = () => ({ n: 0, own: [], wear: {}, home: [], day: '', used: 0 });
+const defShop = () => ({ n: 0, own: [], wear: {}, col: {}, home: [], day: '', used: 0 });
 function load() {
   const def = { settings: { op: 'add', diff: 'easy', mist: '3', time: 0, lang: detectLang(), sound: true }, history: [], weak: {},
     parent: defParent(), daily: defDaily(), shop: defShop(), wrongRow: 0, lockUntil: 0 };
@@ -1535,7 +1552,9 @@ function load() {
     const ids = a => Array.isArray(a) ? a.filter(x => typeof x === 'string') : [];
     sh.own = ids(sh.own); sh.home = ids(sh.home);
     const w = sh.wear && typeof sh.wear === 'object' ? sh.wear : {};
-    sh.wear = {}; for (const k of ['head', 'eyes', 'neck', 'body']) if (typeof w[k] === 'string') sh.wear[k] = w[k];
+    sh.wear = {}; for (const k of ['under', 'tank', 'bottom', 'top', 'outer', 'socks', 'shoes', 'neck', 'head', 'eyes']) if (typeof w[k] === 'string') sh.wear[k] = w[k];
+    const c = sh.col && typeof sh.col === 'object' ? sh.col : {};
+    sh.col = {}; for (const k in c) if (typeof c[k] === 'string') sh.col[k] = c[k];
     sh.used = Math.max(0, +sh.used || 0); if (typeof sh.day !== 'string') sh.day = '';
     const dl = Object.assign(defDaily(), d.daily || {});
     if (!Array.isArray(dl.days)) dl.days = [];
@@ -1664,7 +1683,7 @@ function orangeSVG(cx, cy, r, cls = '') {
 const frontPaws = y => `<g class="fpaws">${[78, 122].map(x => `<g transform="translate(${x} ${y})"><ellipse rx="11.5" ry="9.5" fill="#8A5532"/><path d="M-5 3 v4 M0 4 v4 M5 3 v4" stroke="#6A3C22" stroke-width="2" stroke-linecap="round"/></g>`).join('')}</g>`;
 let capyId = 0;
 function capy({ mood = 'normal', acc = [], water = false, onHead = '', over = '', under = '', wear = null, paws = true } = {}) {
-  const W = s => wear && wear[s] && ITEM[wear[s]] ? ITEM[wear[s]] : null; // clothes from the shop win over the streak extras
+  const WP = wearParts(wear); // clothes from the shop (their head and eye things win over the streak extras)
   const C = { body: '#A86C42', head: '#B97F52', muz: '#D3A377', ear: '#8A5532', earIn: '#6A3C22', nose: '#4E2D1A', ink: '#2A1A10' };
   const has = a => acc.includes(a);
   const sw = `stroke="${C.ink}" stroke-width="4" stroke-linecap="round" fill="none"`;
@@ -1710,21 +1729,20 @@ function capy({ mood = 'normal', acc = [], water = false, onHead = '', over = ''
       eyes = dots(6, 0, 4);
       break;
   }
-  const glasses = W('eyes') ? W('eyes').svg : has('glasses') ? `<g>
+  const glasses = WP.eyes ? WP.eyes : has('glasses') ? `<g>
     <path d="M62 76 l-15 -5 M138 76 l15 -5" stroke="#1E1B2E" stroke-width="3.5" stroke-linecap="round"/>
     <rect x="61" y="68" width="32" height="22" rx="9" fill="#1E1B2E"/><rect x="107" y="68" width="32" height="22" rx="9" fill="#1E1B2E"/>
     <path d="M93 76 q7 -4 14 0" stroke="#1E1B2E" stroke-width="4" fill="none"/>
     <path d="M67 74 l9 0 M113 74 l9 0" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/></g>` : '';
   let top = '';
-  if (W('head')) top = W('head').svg;
+  if (WP.top) top = WP.top;
   else if (has('crown')) top = `<g><path d="M72 42 L76 13 L89 27 L100 6 L111 27 L124 13 L128 42 Z" fill="#FFC83D" stroke="#E29B00" stroke-width="2.5" stroke-linejoin="round"/>
     <circle cx="100" cy="31" r="4.5" fill="#EF5148"/><circle cx="85" cy="34" r="3.2" fill="#22A6B3"/><circle cx="115" cy="34" r="3.2" fill="#22A6B3"/>
     <circle cx="76" cy="13" r="3" fill="#FFE08A"/><circle cx="100" cy="6" r="3" fill="#FFE08A"/><circle cx="124" cy="13" r="3" fill="#FFE08A"/></g>`;
   else if (has('hat')) top = `<g transform="rotate(-10 100 40)"><path d="M100 -14 L124 40 Q100 50 76 40 Z" fill="#7C5CFF"/>
     <path d="M88 14 L112 14 M82 27 L118 27" stroke="#FFD23F" stroke-width="5"/><circle cx="100" cy="-14" r="7" fill="#FFD23F"/></g>`;
   else if (has('orange')) top = orangeSVG(100, 25, 16);
-  const pid = 'pool' + (++capyId), body = W('body'), neck = W('neck'), bcl = 'bc' + capyId;
-  const bodyIn = body && body.torso ? `<defs><clipPath id="${bcl}"><rect x="30" y="96" width="140" height="104" rx="50"/></clipPath></defs>${body.torso(bcl)}` : '';
+  const pid = 'pool' + (++capyId);
   const water1 = water ? `
     <defs><clipPath id="${pid}"><rect x="4" y="126" width="192" height="82" rx="36"/></clipPath></defs>
     <g clip-path="url(#${pid})"><g class="wave">
@@ -1737,13 +1755,13 @@ function capy({ mood = 'normal', acc = [], water = false, onHead = '', over = ''
     <path d="M22 128 q-6 -9 0 -18 q6 -9 0 -18"/><path d="M180 132 q-6 -9 0 -18 q6 -9 0 -18"/><path d="M160 126 q-5 -8 0 -16 q5 -8 0 -16"/></g>` : '';
   return `<svg viewBox="0 -22 200 232" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     ${steam}
-    <g class="torso">${under}${body && body.under || ''}
+    <g class="torso">${under}${WP.under}
     <rect x="30" y="96" width="140" height="104" rx="50" fill="${C.body}"/>
     <ellipse cx="100" cy="172" rx="42" ry="22" fill="#C38D5E" opacity=".55"/>
     <path d="M44 150 q6 -4 11 0 M146 162 q6 -4 11 0 M52 172 q6 -4 11 0" stroke="${C.ear}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/>
-    ${bodyIn}
+    ${WP.torso}
     ${water ? '' : `<ellipse cx="72" cy="199" rx="17" ry="9" fill="${C.ear}"/><ellipse cx="128" cy="199" rx="17" ry="9" fill="${C.ear}"/>
-      <path d="M64 201 v-4 M72 202 v-5 M80 201 v-4 M120 201 v-4 M128 202 v-5 M136 201 v-4" stroke="${C.earIn}" stroke-width="2" stroke-linecap="round"/>`}
+      <path d="M64 201 v-4 M72 202 v-5 M80 201 v-4 M120 201 v-4 M128 202 v-5 M136 201 v-4" stroke="${C.earIn}" stroke-width="2" stroke-linecap="round"/>${WP.feet}`}
     </g>
     <g class="head">
     <g class="ear-l"><circle cx="63" cy="49" r="12" fill="${C.ear}"/><circle cx="63" cy="50" r="5.5" fill="${C.earIn}"/></g>
@@ -1756,7 +1774,7 @@ function capy({ mood = 'normal', acc = [], water = false, onHead = '', over = ''
     <ellipse cx="62" cy="103" rx="9" ry="5.5" fill="#F4978E" opacity=".6"/>
     <ellipse cx="138" cy="103" rx="9" ry="5.5" fill="#F4978E" opacity=".6"/>
     ${mouth}${eyes}${glasses}${top}${extra}${onHead}
-    </g>${body && body.neck || ''}${neck ? neck.svg : ''}${paws && !water ? frontPaws(163) : ''}${water1}${paws && water ? frontPaws(147) : ''}${over}
+    </g>${WP.neck}${paws && !water ? frontPaws(163) : ''}${water1}${paws && water ? frontPaws(147) : ''}${over}
   </svg>`;
 }
 /* restart a CSS animation on an element */
@@ -1963,7 +1981,7 @@ function playScene(host, kind, onEnd, name) {
   const id = 'sc' + (++sceneN), p = SCENES[kind][name](id + 'x'), d = p.d || SCENE_MS;
   const layer = (cls, c) => c ? `<svg class="sc-l ${cls}" viewBox="0 -22 200 232" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${c}</svg>` : '';
   host.innerHTML = `<div class="scene sc-${kind[0]}-${name}${p.clip ? ' sc-clip' : ''}" data-id="${id}" style="--d:${d}ms">
-    ${layer('sc-back', p.back)}<div class="sc-body">${capy({ mood: p.mood, acc: p.acc, onHead: p.onHead || '', over: p.over || '', under: p.under || '', wear: outfit(['neck', 'body']), paws: !/\bpw\b/.test([p.back, p.front, p.over, p.under, p.onHead].join('')) })}</div>${layer('sc-front', p.front)}</div>`;
+    ${layer('sc-back', p.back)}<div class="sc-body">${capy({ mood: p.mood, acc: p.acc, onHead: p.onHead || '', over: p.over || '', under: p.under || '', wear: outfit(['head', 'eyes']), paws: !/\bpw\b/.test([p.back, p.front, p.over, p.under, p.onHead].join('')) })}</div>${layer('sc-front', p.front)}</div>`;
   if (host.id === 'gCapy') capySig = '';
   const alive = () => host.querySelector(`[data-id="${id}"]`);
   (p.sfx || []).forEach(([n, ms]) => setTimeout(() => { if (alive()) sfx(n); }, ms));
@@ -3138,7 +3156,7 @@ function renderResult(e) {
   wrap.classList.remove('anim-dance', 'bob');
   const acc = e.stars === 3 ? ['crown', 'glasses'] : e.stars === 2 ? ['hat'] : ['orange'];
   // the clothes from the shop; after a perfect game the crown stays on the head
-  const still = e.completed ? capy({ mood: 'happy', acc, wear: outfit(e.stars === 3 ? ['eyes', 'neck', 'body'] : undefined) }) : capy({ mood: 'sleep', acc: ['orange'], water: true });
+  const still = e.completed ? capy({ mood: 'happy', acc, wear: outfit(e.stars === 3 ? ['head'] : []) }) : capy({ mood: 'sleep', acc: ['orange'], water: true });
   // end of the game: a "right" scene, or a gentle "mistake" scene if the game was lost; then the usual capybara
   playScene(rc, e.completed ? 'good' : 'bad', () => { rc.innerHTML = still; wrap.classList.add(e.completed ? 'anim-dance' : 'bob'); });
   $('#rTitle').textContent = !e.completed ? (e.reason === 'time' ? t('timeUp') : t('resOver')) : e.stars === 3 ? t('resPerfect') : e.stars === 2 ? t('resGreat') : t('resOk');
@@ -3249,12 +3267,11 @@ $('#menuBtn').addEventListener('click', () => { sfx('tap'); goHome(); });
 
 /* =====================================================================
    CAPYBARA SHOP (1.17.0): 1 🍊 for every finished lesson (with or without mistakes),
-   clothes and accessories for the capybara and things for her room with a pool.
-   S.shop = { n: oranges, own: [ids], wear: { head, eyes, neck, body }, home: [ids placed],
+   clothes in layers, accessories, things for her room with a pool, and calm colours.
+   S.shop = { n: oranges, own: [ids], wear: { slot: id }, col: { id: colour }, home: [ids placed],
               day: 'YYYY-MM-DD', used: ms spent in the shop that day }
    Parent: S.parent.shop (on/off), S.parent.shopMin (minutes a day, 0 = no limit).
    ===================================================================== */
-const SHOP_SLOTS = ['head', 'eyes', 'neck', 'body'];
 const beadsSVG = (n, r, colors) => {
   let s = '';
   for (let i = 0; i < n; i++) {
@@ -3274,117 +3291,185 @@ const wreathSVG = () => {
 };
 const starAt = (x, y, r, fill, stroke) => `<path transform="translate(${x} ${y})" d="${starPath(r)}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>`;
 const clipped = (cl, inner) => `<g clip-path="url(#${cl})">${inner}</g>`;
-// tab: clothes | acc | home. slot: where it goes on the capybara (or 'home'). vb: the preview's viewBox.
-const ITEMS = [
-  // ---- clothes (body) ----
-  { id: 'tee', tab: 'clothes', slot: 'body', price: 2,
-    torso: cl => clipped(cl, '<rect x="20" y="122" width="160" height="66" fill="#EF5148"/><rect x="20" y="182" width="160" height="6" fill="#C93A33"/>') + starAt(100, 166, 11, '#FFC83D', '#E29B00') },
-  { id: 'sweater', tab: 'clothes', slot: 'body', price: 3,
-    torso: cl => clipped(cl, '<rect x="20" y="118" width="160" height="76" fill="#3B8FD0"/><rect x="20" y="148" width="160" height="7" fill="#fff"/><rect x="20" y="164" width="160" height="7" fill="#fff"/><rect x="20" y="184" width="160" height="10" fill="#2C6EA6"/><path d="M40 186 v6 M52 186 v6 M64 186 v6 M76 186 v6 M88 186 v6 M100 186 v6 M112 186 v6 M124 186 v6 M136 186 v6 M148 186 v6 M160 186 v6" stroke="#1F5585" stroke-width="2"/>') },
-  { id: 'raincoat', tab: 'clothes', slot: 'body', price: 3,
-    torso: cl => clipped(cl, '<rect x="20" y="116" width="160" height="80" fill="#FFD23F"/><rect x="97" y="116" width="6" height="80" fill="#E2B21F"/><rect x="56" y="166" width="26" height="18" rx="4" fill="#F2C21F"/><rect x="118" y="166" width="26" height="18" rx="4" fill="#F2C21F"/>')
-      + '<circle cx="110" cy="152" r="3.5" fill="#3A2618"/><circle cx="110" cy="170" r="3.5" fill="#3A2618"/><circle cx="110" cy="188" r="3.5" fill="#3A2618"/>' },
-  { id: 'dress', tab: 'clothes', slot: 'body', price: 4,
-    torso: cl => clipped(cl, '<rect x="20" y="120" width="160" height="46" fill="#F78FB3"/>')
-      + '<path d="M44 160 L156 160 L180 199 Q100 210 20 199 Z" fill="#F78FB3"/><rect x="40" y="156" width="120" height="9" rx="4" fill="#E25C9B"/>'
-      + '<g fill="#fff" opacity=".85"><circle cx="56" cy="182" r="3.5"/><circle cx="80" cy="192" r="3.5"/><circle cx="100" cy="176" r="3.5"/><circle cx="122" cy="192" r="3.5"/><circle cx="146" cy="182" r="3.5"/><circle cx="76" cy="146" r="3"/><circle cx="126" cy="146" r="3"/></g>' },
-  { id: 'cape', tab: 'clothes', slot: 'body', price: 5,
-    under: '<path d="M46 106 Q24 160 10 206 Q100 216 190 206 Q176 160 154 106 Z" fill="#D63A3A"/><path d="M60 120 Q42 166 34 204" stroke="#B82E2E" stroke-width="3" fill="none"/><path d="M140 120 Q158 166 166 204" stroke="#B82E2E" stroke-width="3" fill="none"/>',
-    neck: '<path d="M58 130 Q100 158 142 130" stroke="#D63A3A" stroke-width="9" fill="none" stroke-linecap="round"/>' + starAt(100, 146, 9, '#FFC83D', '#E29B00') },
-  // ---- accessories: head, eyes, neck ----
-  { id: 'bow', tab: 'acc', slot: 'head', price: 1, vb: '102 10 64 58',
-    svg: '<g transform="translate(134 40) rotate(20)"><path d="M0 0 L-19 -12 Q-24 0 -19 12 Z M0 0 L19 -12 Q24 0 19 12 Z" fill="#FF5E9C"/><path d="M-6 -3 L-15 -7 M6 -3 L15 -7" stroke="#E2357A" stroke-width="2" stroke-linecap="round"/><circle r="6" fill="#E2357A"/></g>' },
-  { id: 'party', tab: 'acc', slot: 'head', price: 1,
-    svg: '<g transform="rotate(-8 100 40)"><path d="M78 44 L100 -10 L122 44 Z" fill="#2DB86A"/><circle cx="93" cy="26" r="3.5" fill="#FFD23F"/><circle cx="106" cy="10" r="3" fill="#FF5E6C"/><circle cx="106" cy="33" r="3.5" fill="#fff"/><circle cx="96" cy="8" r="2.5" fill="#fff"/><path d="M78 44 Q100 50 122 44" stroke="#FFD23F" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="-11" r="7" fill="#FF5E6C"/></g>' },
-  { id: 'cap', tab: 'acc', slot: 'head', price: 2,
-    svg: '<path d="M62 47 Q62 6 100 6 Q138 6 138 47 Z" fill="#3B8FD0"/><path d="M128 43 Q158 34 172 47 Q150 54 124 49 Z" fill="#2C6EA6"/><path d="M100 8 V45 M80 12 Q73 28 73 46 M120 12 Q127 28 127 46" stroke="#2C6EA6" stroke-width="2.5" fill="none"/><circle cx="100" cy="7" r="4.5" fill="#2C6EA6"/><path d="M84 30 h14 v8 h-14 z" fill="#fff" opacity=".9"/>' },
-  { id: 'wreath', tab: 'acc', slot: 'head', price: 2, svg: wreathSVG() },
-  { id: 'beanie', tab: 'acc', slot: 'head', price: 2,
-    svg: '<path d="M62 48 Q58 2 100 2 Q142 2 138 48 Z" fill="#EF5148"/><path d="M80 10 V40 M100 4 V40 M120 10 V40" stroke="#C93A33" stroke-width="3" fill="none"/><rect x="57" y="36" width="86" height="15" rx="7.5" fill="#C93A33"/><circle cx="100" cy="-2" r="11" fill="#fff"/><circle cx="96" cy="-5" r="4" fill="#F1F1F1"/>' },
-  { id: 'tophat', tab: 'acc', slot: 'head', price: 4,
-    svg: '<g transform="rotate(-6 100 40)"><ellipse cx="100" cy="41" rx="40" ry="8" fill="#2A1A10"/><rect x="76" y="-10" width="48" height="50" rx="4" fill="#2A1A10"/><rect x="76" y="26" width="48" height="9" fill="#EF5148"/><ellipse cx="100" cy="-10" rx="24" ry="5" fill="#45301F"/>' + flowerSVG(116, 30, '#FFC83D', 6) + '</g>' },
-  { id: 'specs', tab: 'acc', slot: 'eyes', price: 1,
-    svg: '<g fill="#fff" fill-opacity=".25" stroke="#7A4B2A" stroke-width="4"><circle cx="77" cy="80" r="15"/><circle cx="123" cy="80" r="15"/></g><path d="M92 78 q8 -5 16 0 M62 77 l-13 -5 M138 77 l13 -5" stroke="#7A4B2A" stroke-width="4" fill="none" stroke-linecap="round"/>' },
-  { id: 'hearts', tab: 'acc', slot: 'eyes', price: 2,
-    svg: '<path d="M90 78 q10 -6 20 0 M63 76 l-14 -5 M137 76 l14 -5" stroke="#C2185B" stroke-width="3.5" fill="none" stroke-linecap="round"/>' + heartSVG(77, 81, 1.2, '#FF4F7A') + heartSVG(123, 81, 1.2, '#FF4F7A') + '<path d="M68 74 l6 -3 M114 74 l6 -3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>' },
-  { id: 'stars', tab: 'acc', slot: 'eyes', price: 3,
-    svg: '<path d="M90 80 q10 -6 20 0 M62 78 l-14 -5 M138 78 l14 -5" stroke="#E29B00" stroke-width="3.5" fill="none" stroke-linecap="round"/>' + starAt(77, 81, 18, '#FFC83D', '#E29B00') + starAt(123, 81, 18, '#FFC83D', '#E29B00') },
-  { id: 'bowtie', tab: 'acc', slot: 'neck', price: 1,
-    svg: '<path d="M100 146 L82 135 Q77 146 82 157 Z M100 146 L118 135 Q123 146 118 157 Z" fill="#7C5CFF"/><rect x="93" y="139" width="14" height="14" rx="5" fill="#5A3ED6"/><circle cx="88" cy="146" r="2" fill="#fff"/><circle cx="112" cy="146" r="2" fill="#fff"/>' },
-  { id: 'beads', tab: 'acc', slot: 'neck', price: 2,
-    svg: beadsSVG(11, 4.5, ['#FF5E6C', '#FFC83D', '#5BB7F0', '#2DB86A']) + heartSVG(100, 158, .75, '#FF4F7A') },
-  { id: 'scarf', tab: 'acc', slot: 'neck', price: 2,
-    svg: '<path d="M116 146 l18 -6 l10 48 l-18 5 Z" fill="#1E95A1"/><path d="M128 192 l2 8 M135 190 l2 8 M142 188 l2 8" stroke="#1E95A1" stroke-width="3" stroke-linecap="round"/><path d="M50 126 Q100 154 150 126 L153 141 Q100 172 47 141 Z" fill="#22A6B3"/><path d="M66 134 l2 12 M84 141 l1 13 M116 141 l-1 13 M134 134 l-2 12" stroke="#fff" stroke-width="4" opacity=".7"/>' },
-  { id: 'medal', tab: 'acc', slot: 'neck', price: 4,
-    svg: '<path d="M82 130 L100 162 L118 130" stroke="#3B8FD0" stroke-width="9" fill="none" stroke-linejoin="round"/><circle cx="100" cy="170" r="14" fill="#FFC83D" stroke="#E29B00" stroke-width="3"/>' + starAt(100, 170, 8, '#FFF2B0', '#E29B00') },
+// slots in drawing order (lowest layer first); one thing per slot
+const WEAR_ORDER = ['under', 'tank', 'bottom', 'top', 'outer', 'socks', 'shoes', 'neck', 'head', 'eyes'];
+// calm colours that go together in families (cream/beige/camel/brown, olive/sage/forest, sky/navy, terra/mustard/rose)
+const CLOTH = {
+  white: '#F4F1EA', cream: '#EDE3CF', beige: '#D8C3A0', camel: '#B98B5E', brown: '#6F4E37',
+  sage: '#A3B18A', olive: '#7D7F4A', forest: '#4E6B50', sky: '#93AFC4', navy: '#3D4F6B',
+  terra: '#C2714F', mustard: '#D1A447', rose: '#D79B9B', charcoal: '#4A4A4F'
+};
+const mixHex = (a, b, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - f) + parseInt(b.substr(i, 2), 16) * f).toString(16).padStart(2, '0')).join('');
+const colorSet = k => { const m = CLOTH[k] || CLOTH.beige; return { m, d: mixHex(m, '#2A1A10', .28), l: mixHex(m, '#FFFFFF', .4) }; };
+const CAPY_BODY = '#A86C42';
+const bothFeet = f => f(72) + f(128);
+const CLOTHES = [
+  // ---- underwear ----
+  { id: 'briefs', grp: 'under', slot: 'under', price: 1, col: 'white',
+    draw: (P, cl) => ({ torso: clipped(cl, `<path d="M20 164 H180 V176 L158 188 Q128 184 110 199 H90 Q72 184 42 188 L20 176 Z" fill="${P.m}"/><rect x="20" y="164" width="160" height="5" fill="${P.d}"/>`) }) },
+  { id: 'tank', grp: 'under', slot: 'tank', price: 1, col: 'white',
+    draw: (P, cl) => ({ torso: clipped(cl, `<path d="M56 114 H144 L150 168 H50 Z" fill="${P.m}"/><path d="M50 165 H150" stroke="${P.d}" stroke-width="3"/><path d="M64 146 V163 M76 146 V163 M124 146 V163 M136 146 V163" stroke="${P.d}" stroke-width="1.5" opacity=".45"/>`) }) },
+  // ---- tops and dresses ----
+  { id: 'tee', grp: 'top', slot: 'top', price: 1, col: 'terra',
+    draw: (P, cl) => ({ torso: clipped(cl, `<rect x="20" y="114" width="160" height="54" fill="${P.m}"/><path d="M20 165 H180" stroke="${P.d}" stroke-width="4"/><path d="M48 126 Q54 140 50 154 M152 126 Q146 140 150 154" stroke="${P.d}" stroke-width="2.5" fill="none"/>`) }) },
+  { id: 'shirt', grp: 'top', slot: 'top', price: 2, col: 'sky',
+    draw: (P, cl) => ({ torso: clipped(cl, `<path d="M20 114 H180 V164 Q140 174 100 168 Q60 174 20 164 Z" fill="${P.m}"/><path d="M100 150 V168" stroke="${P.d}" stroke-width="2"/><rect x="118" y="146" width="16" height="13" rx="2" fill="none" stroke="${P.d}" stroke-width="2"/>`)
+      + `<circle cx="104" cy="158" r="2.2" fill="${P.d}"/><circle cx="104" cy="164" r="2.2" fill="${P.d}"/><path d="M84 137 L100 152 L91 157 Z M116 137 L100 152 L109 157 Z" fill="${P.l}" stroke="${P.d}" stroke-width="1.5" stroke-linejoin="round"/>` }) },
+  { id: 'sweater', grp: 'top', slot: 'top', price: 2, col: 'sage',
+    draw: (P, cl) => ({ torso: clipped(cl, `<rect x="20" y="112" width="160" height="60" fill="${P.m}"/><path d="M20 152 ${Array.from({ length: 20 }, (_, i) => `l8 ${i % 2 ? 6 : -6}`).join(' ')}" stroke="${P.l}" stroke-width="3.5" fill="none"/><rect x="20" y="163" width="160" height="9" fill="${P.d}"/><path d="${Array.from({ length: 16 }, (_, i) => `M${30 + i * 9} 164 v7`).join(' ')}" stroke="${P.m}" stroke-width="1.5"/>`) }) },
+  { id: 'dress', grp: 'top', slot: 'top', price: 3, col: 'rose',
+    draw: (P, cl) => ({ torso: clipped(cl, `<rect x="20" y="116" width="160" height="52" fill="${P.m}"/>`)
+      + `<path d="M44 160 L156 160 L180 199 Q100 210 20 199 Z" fill="${P.m}"/><rect x="40" y="157" width="120" height="8" rx="4" fill="${P.d}"/>`
+      + `<g fill="${P.l}"><circle cx="56" cy="182" r="3.5"/><circle cx="80" cy="193" r="3.5"/><circle cx="100" cy="177" r="3.5"/><circle cx="122" cy="193" r="3.5"/><circle cx="146" cy="182" r="3.5"/><circle cx="76" cy="146" r="3"/><circle cx="126" cy="146" r="3"/></g>` }) },
+  // ---- trousers, jeans, shorts, skirt ----
+  { id: 'shorts', grp: 'bottom', slot: 'bottom', price: 1, col: 'beige',
+    draw: (P, cl) => ({ torso: clipped(cl, `<rect x="20" y="157" width="160" height="30" fill="${P.m}"/><rect x="20" y="183" width="160" height="4" fill="${P.d}"/><rect x="20" y="157" width="160" height="5" fill="${P.d}"/>`) + `<path d="M100 162 V187" stroke="${P.d}" stroke-width="2"/>` }) },
+  { id: 'pants', grp: 'bottom', slot: 'bottom', price: 2, col: 'olive',
+    draw: (P, cl) => ({ torso: clipped(cl, `<rect x="20" y="157" width="160" height="48" fill="${P.m}"/><rect x="20" y="157" width="160" height="5" fill="${P.d}"/><path d="M60 164 V200 M140 164 V200" stroke="${P.d}" stroke-width="1.5" opacity=".6"/>`) + `<path d="M93 201 L100 178 L107 201 Z" fill="${CAPY_BODY}"/>` }) },
+  { id: 'jeans', grp: 'bottom', slot: 'bottom', price: 2, col: 'navy',
+    draw: (P, cl) => ({ torso: clipped(cl, `<rect x="20" y="157" width="160" height="48" fill="${P.m}"/><rect x="20" y="157" width="160" height="5" fill="${P.d}"/><path d="M46 164 Q56 176 70 167 M154 164 Q144 176 130 167 M58 166 V200 M142 166 V200" stroke="#D1A447" stroke-width="1.6" stroke-dasharray="3 2.5" fill="none"/>`) + `<path d="M93 201 L100 178 L107 201 Z" fill="${CAPY_BODY}"/><circle cx="100" cy="160" r="2.2" fill="#D1A447"/>` }) },
+  { id: 'skirt', grp: 'bottom', slot: 'bottom', price: 2, col: 'mustard',
+    draw: P => ({ torso: `<path d="M46 157 L154 157 L168 194 Q100 203 32 194 Z" fill="${P.m}"/><rect x="45" y="156" width="110" height="7" rx="3" fill="${P.d}"/><path d="M70 164 L62 196 M85 164 L82 198 M100 164 V199 M115 164 L118 198 M130 164 L138 196" stroke="${P.d}" stroke-width="1.6" opacity=".6"/>` }) },
+  // ---- jackets ----
+  { id: 'jacket', grp: 'outer', slot: 'outer', price: 3, col: 'forest',
+    draw: (P, cl) => ({ torso: clipped(cl, `<path d="M20 110 H88 V184 H20 Z M112 110 H180 V184 H112 Z" fill="${P.m}"/><rect x="20" y="176" width="68" height="8" fill="${P.d}"/><rect x="112" y="176" width="68" height="8" fill="${P.d}"/><path d="M86 140 V184 M114 140 V184" stroke="${P.d}" stroke-width="3"/><path d="M42 160 h24 M134 160 h24" stroke="${P.d}" stroke-width="3" stroke-linecap="round"/>`) }) },
+  { id: 'blazer', grp: 'outer', slot: 'outer', price: 3, col: 'camel',
+    draw: (P, cl) => ({ torso: clipped(cl, `<path d="M20 110 H95 L90 150 L97 186 H20 Z M180 110 H105 L110 150 L103 186 H180 Z" fill="${P.m}"/><path d="M95 138 L80 152 L90 162 Z M105 138 L120 152 L110 162 Z" fill="${P.d}"/><path d="M128 152 h16" stroke="${P.d}" stroke-width="2.5"/>`) + `<circle cx="93" cy="174" r="2.8" fill="${P.d}"/>` }) },
+  { id: 'raincoat', grp: 'outer', slot: 'outer', price: 3, col: 'mustard',
+    draw: (P, cl) => ({ torso: clipped(cl, `<rect x="20" y="112" width="160" height="84" fill="${P.m}"/><rect x="97" y="112" width="6" height="84" fill="${P.d}"/><rect x="54" y="166" width="26" height="18" rx="4" fill="${P.d}" opacity=".5"/><rect x="120" y="166" width="26" height="18" rx="4" fill="${P.d}" opacity=".5"/>`)
+      + '<circle cx="110" cy="154" r="3.2" fill="#3A2618"/><circle cx="110" cy="172" r="3.2" fill="#3A2618"/><circle cx="110" cy="190" r="3.2" fill="#3A2618"/>' }) },
+  { id: 'cape', grp: 'outer', slot: 'outer', price: 4, col: 'terra',
+    draw: P => ({ under: `<path d="M46 106 Q24 160 10 206 Q100 216 190 206 Q176 160 154 106 Z" fill="${P.m}"/><path d="M60 120 Q42 166 34 204 M140 120 Q158 166 166 204" stroke="${P.d}" stroke-width="3" fill="none"/>`,
+      neck: `<path d="M58 130 Q100 158 142 130" stroke="${P.m}" stroke-width="9" fill="none" stroke-linecap="round"/>` + starAt(100, 146, 9, '#FFC83D', '#E29B00') }) },
+  // ---- socks and shoes ----
+  { id: 'socks', grp: 'feet', slot: 'socks', price: 1, col: 'cream',
+    draw: P => ({ feet: bothFeet(x => `<rect x="${x - 11}" y="182" width="22" height="16" rx="5" fill="${P.m}"/><rect x="${x - 11}" y="185" width="22" height="3" fill="${P.d}"/><ellipse cx="${x}" cy="199" rx="17" ry="9" fill="${P.m}"/>`) }) },
+  { id: 'sneakers', grp: 'feet', slot: 'shoes', price: 2, col: 'white',
+    draw: P => ({ feet: bothFeet(x => `<path d="M${x - 19} 202 Q${x - 19} 188 ${x - 4} 188 Q${x + 12} 188 ${x + 19} 200 L${x + 19} 203 L${x - 19} 203 Z" fill="${P.m}" stroke="${P.d}" stroke-width="1.5"/><rect x="${x - 20}" y="202" width="40" height="6" rx="3" fill="${P.d}"/><path d="M${x - 9} 193 h9 M${x - 7} 197 h9" stroke="${P.d}" stroke-width="2" stroke-linecap="round"/>`) }) },
+  { id: 'boots', grp: 'feet', slot: 'shoes', price: 3, col: 'brown',
+    draw: P => ({ feet: bothFeet(x => `<path d="M${x - 14} 178 H${x + 12} V195 Q${x + 20} 197 ${x + 20} 203 V206 H${x - 18} V198 Z" fill="${P.m}"/><rect x="${x - 15}" y="177" width="28" height="6" rx="3" fill="${P.l}"/><rect x="${x - 19}" y="203" width="40" height="5" rx="2.5" fill="${P.d}"/>`) }) }
+].map(it => Object.assign(it, { tab: 'clothes' }));
+const ACCS = [
+  { id: 'bow', tab: 'acc', grp: 'head', slot: 'head', price: 1, vb: '102 10 64 58',
+    draw: () => ({ top: '<g transform="translate(134 40) rotate(20)"><path d="M0 0 L-19 -12 Q-24 0 -19 12 Z M0 0 L19 -12 Q24 0 19 12 Z" fill="#FF5E9C"/><path d="M-6 -3 L-15 -7 M6 -3 L15 -7" stroke="#E2357A" stroke-width="2" stroke-linecap="round"/><circle r="6" fill="#E2357A"/></g>' }) },
+  { id: 'party', tab: 'acc', grp: 'head', slot: 'head', price: 1,
+    draw: () => ({ top: '<g transform="rotate(-8 100 40)"><path d="M78 44 L100 -10 L122 44 Z" fill="#2DB86A"/><circle cx="93" cy="26" r="3.5" fill="#FFD23F"/><circle cx="106" cy="10" r="3" fill="#FF5E6C"/><circle cx="106" cy="33" r="3.5" fill="#fff"/><circle cx="96" cy="8" r="2.5" fill="#fff"/><path d="M78 44 Q100 50 122 44" stroke="#FFD23F" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="100" cy="-11" r="7" fill="#FF5E6C"/></g>' }) },
+  { id: 'cap', tab: 'acc', grp: 'head', slot: 'head', price: 2, col: 'navy',
+    draw: P => ({ top: `<path d="M62 47 Q62 6 100 6 Q138 6 138 47 Z" fill="${P.m}"/><path d="M128 43 Q158 34 172 47 Q150 54 124 49 Z" fill="${P.d}"/><path d="M100 8 V45 M80 12 Q73 28 73 46 M120 12 Q127 28 127 46" stroke="${P.d}" stroke-width="2.5" fill="none"/><circle cx="100" cy="7" r="4.5" fill="${P.d}"/><path d="M84 30 h14 v8 h-14 z" fill="${P.l}"/>` }) },
+  { id: 'wreath', tab: 'acc', grp: 'head', slot: 'head', price: 2,
+    draw: () => ({ top: wreathSVG() }) },
+  { id: 'beanie', tab: 'acc', grp: 'head', slot: 'head', price: 2, col: 'terra',
+    draw: P => ({ top: `<path d="M62 48 Q58 2 100 2 Q142 2 138 48 Z" fill="${P.m}"/><path d="M80 10 V40 M100 4 V40 M120 10 V40" stroke="${P.d}" stroke-width="3" fill="none"/><rect x="57" y="36" width="86" height="15" rx="7.5" fill="${P.d}"/><circle cx="100" cy="-2" r="11" fill="${P.l}"/>` }) },
+  { id: 'tophat', tab: 'acc', grp: 'head', slot: 'head', price: 4,
+    draw: () => ({ top: '<g transform="rotate(-6 100 40)"><ellipse cx="100" cy="41" rx="40" ry="8" fill="#2A1A10"/><rect x="76" y="-10" width="48" height="50" rx="4" fill="#2A1A10"/><rect x="76" y="26" width="48" height="9" fill="#EF5148"/><ellipse cx="100" cy="-10" rx="24" ry="5" fill="#45301F"/>' + flowerSVG(116, 30, '#FFC83D', 6) + '</g>' }) },
+  { id: 'specs', tab: 'acc', grp: 'eyes', slot: 'eyes', price: 1,
+    draw: () => ({ eyes: '<g fill="#fff" fill-opacity=".25" stroke="#7A4B2A" stroke-width="4"><circle cx="77" cy="80" r="15"/><circle cx="123" cy="80" r="15"/></g><path d="M92 78 q8 -5 16 0 M62 77 l-13 -5 M138 77 l13 -5" stroke="#7A4B2A" stroke-width="4" fill="none" stroke-linecap="round"/>' }) },
+  { id: 'hearts', tab: 'acc', grp: 'eyes', slot: 'eyes', price: 2,
+    draw: () => ({ eyes: '<path d="M90 78 q10 -6 20 0 M63 76 l-14 -5 M137 76 l14 -5" stroke="#C2185B" stroke-width="3.5" fill="none" stroke-linecap="round"/>' + heartSVG(77, 81, 1.2, '#FF4F7A') + heartSVG(123, 81, 1.2, '#FF4F7A') + '<path d="M68 74 l6 -3 M114 74 l6 -3" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>' }) },
+  { id: 'stars', tab: 'acc', grp: 'eyes', slot: 'eyes', price: 3,
+    draw: () => ({ eyes: '<path d="M90 80 q10 -6 20 0 M62 78 l-14 -5 M138 78 l14 -5" stroke="#E29B00" stroke-width="3.5" fill="none" stroke-linecap="round"/>' + starAt(77, 81, 18, '#FFC83D', '#E29B00') + starAt(123, 81, 18, '#FFC83D', '#E29B00') }) },
+  { id: 'bowtie', tab: 'acc', grp: 'neck', slot: 'neck', price: 1, col: 'navy',
+    draw: P => ({ neck: `<path d="M100 146 L82 135 Q77 146 82 157 Z M100 146 L118 135 Q123 146 118 157 Z" fill="${P.m}"/><rect x="93" y="139" width="14" height="14" rx="5" fill="${P.d}"/><circle cx="88" cy="146" r="2" fill="${P.l}"/><circle cx="112" cy="146" r="2" fill="${P.l}"/>` }) },
+  { id: 'beads', tab: 'acc', grp: 'neck', slot: 'neck', price: 2,
+    draw: () => ({ neck: beadsSVG(11, 4.5, ['#FF5E6C', '#FFC83D', '#5BB7F0', '#2DB86A']) + heartSVG(100, 158, .75, '#FF4F7A') }) },
+  { id: 'scarf', tab: 'acc', grp: 'neck', slot: 'neck', price: 2, col: 'forest',
+    draw: P => ({ neck: `<path d="M116 146 l18 -6 l10 48 l-18 5 Z" fill="${P.d}"/><path d="M128 192 l2 8 M135 190 l2 8 M142 188 l2 8" stroke="${P.d}" stroke-width="3" stroke-linecap="round"/><path d="M50 126 Q100 154 150 126 L153 141 Q100 172 47 141 Z" fill="${P.m}"/><path d="M66 134 l2 12 M84 141 l1 13 M116 141 l-1 13 M134 134 l-2 12" stroke="${P.l}" stroke-width="4"/>` }) },
+  { id: 'medal', tab: 'acc', grp: 'neck', slot: 'neck', price: 4,
+    draw: () => ({ neck: '<path d="M82 130 L100 162 L118 130" stroke="#3B8FD0" stroke-width="9" fill="none" stroke-linejoin="round"/><circle cx="100" cy="170" r="14" fill="#FFC83D" stroke="#E29B00" stroke-width="3"/>' + starAt(100, 170, 8, '#FFF2B0', '#E29B00') }) }
+];
+const HOMES = [
   // ---- for the home (drawn in the room, 360 × 300) ----
-  { id: 'duck', tab: 'home', slot: 'home', price: 1, vb: '272 222 44 40', layer: 'front',
+  { id: 'duck', tab: 'home', slot: 'home', at: [-118, 126, 1.4], price: 1, vb: '272 222 44 40', layer: 'front',
     svg: '<ellipse cx="292" cy="252" rx="15" ry="9" fill="#FFD23F"/><path d="M279 248 q-6 -6 -2 -10 q4 6 8 6z" fill="#FFD23F"/><circle cx="301" cy="240" r="9" fill="#FFD23F"/><path d="M309 239 l8 2 l-8 3z" fill="#FF9A1F"/><circle cx="303" cy="238" r="1.8" fill="#2A1A10"/><path d="M286 250 q6 4 12 0" stroke="#E2B21F" stroke-width="2" fill="none"/>' },
-  { id: 'ball', tab: 'home', slot: 'home', price: 1, vb: '186 259 38 38', layer: 'front',
+  { id: 'ball', tab: 'home', slot: 'home', at: [-61.5, 156.6, 1.3], price: 1, vb: '186 259 38 38', layer: 'front',
     svg: '<circle cx="205" cy="278" r="15" fill="#fff"/><path d="M205 263 A15 15 0 0 1 220 278 L205 278 Z" fill="#EF5148"/><path d="M205 293 A15 15 0 0 1 190 278 L205 278 Z" fill="#3B8FD0"/><path d="M190 278 A15 15 0 0 1 205 263 L205 278 Z" fill="#FFD23F"/><circle cx="205" cy="278" r="15" fill="none" stroke="#C9B9A6" stroke-width="1.5"/><circle cx="205" cy="278" r="3" fill="#fff"/>' },
-  { id: 'plant', tab: 'home', slot: 'home', price: 2, vb: '8 206 64 92', layer: 'front',
+  { id: 'plant', tab: 'home', slot: 'home', at: [0, 180, 1.2], price: 2, vb: '8 206 64 92', layer: 'front',
     svg: '<path d="M40 262 q-22 -18 -26 -44 q18 10 26 44z" fill="#4CAF50"/><path d="M40 262 q20 -22 30 -42 q-18 6 -30 42z" fill="#43A047"/><path d="M40 262 q-4 -30 4 -52 q8 24 -4 52z" fill="#66BB6A"/><path d="M40 262 q-14 -10 -22 -10 q8 10 22 10z" fill="#81C784"/><path d="M22 262 h36 l-5 32 h-26 z" fill="#E07A3F"/><rect x="19" y="258" width="42" height="9" rx="3" fill="#C9652E"/>' },
-  { id: 'picture', tab: 'home', slot: 'home', price: 2, vb: '244 26 92 74', layer: 'back',
+  { id: 'picture', tab: 'home', slot: 'home', at: [-95, 30, 1.3], price: 2, vb: '244 26 92 74', layer: 'back',
     svg: '<rect x="250" y="32" width="80" height="62" rx="5" fill="#C98A55"/><rect x="257" y="39" width="66" height="48" fill="#CFF1FF"/><circle cx="306" cy="52" r="7" fill="#FFC83D"/><path d="M257 87 L278 60 L292 76 L302 66 L323 87 Z" fill="#6BBF3A"/><path d="M257 87 L278 60 L284 67 L270 87 Z" fill="#5B8C2A"/>' },
-  { id: 'rug', tab: 'home', slot: 'home', price: 2, vb: '50 234 200 52', layer: 'floor',
+  { id: 'rug', tab: 'home', slot: 'home', at: [-50, 126, 1.4], price: 2, vb: '50 234 200 52', layer: 'floor',
     svg: '<ellipse cx="150" cy="260" rx="96" ry="21" fill="#B69CFF"/><ellipse cx="150" cy="260" rx="78" ry="15" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 8"/><ellipse cx="150" cy="260" rx="54" ry="9" fill="#9C7CF5"/>' },
-  { id: 'garland', tab: 'home', slot: 'home', price: 3, vb: '0 0 360 48', layer: 'back',
+  { id: 'garland', tab: 'home', slot: 'home', at: [0, 0, 1], price: 3, vb: '0 0 360 48', layer: 'back',
     svg: '<path d="M0 6 Q180 46 360 6" stroke="#8D735E" stroke-width="2" fill="none"/>' + Array.from({ length: 11 }, (_, i) => {
       const u = (i + .5) / 11, x = 360 * u, y = (1 - u) * (1 - u) * 6 + 2 * (1 - u) * u * 46 + u * u * 6;
       return `<path d="M${(x - 9).toFixed(1)} ${y.toFixed(1)} L${(x + 9).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y + 18).toFixed(1)} Z" fill="${['#EF5148', '#FFC83D', '#2DB86A', '#3B8FD0', '#B69CFF'][i % 5]}"/>`;
     }).join('') },
-  { id: 'lamp', tab: 'home', slot: 'home', price: 3, vb: '300 74 64 136', layer: 'back',
+  { id: 'lamp', tab: 'home', slot: 'home', at: [-206, 36, 1.6], price: 3, vb: '300 74 64 136', layer: 'back',
     svg: '<ellipse cx="334" cy="206" rx="16" ry="5" fill="#8D735E"/><rect x="332" y="112" width="4" height="94" fill="#8D735E"/><path d="M314 118 L354 118 L345 86 L323 86 Z" fill="#FFD23F"/><path d="M314 118 L354 118" stroke="#E2B21F" stroke-width="3"/><ellipse class="lamp-glow" cx="334" cy="124" rx="26" ry="9" fill="#FFF3B0" opacity=".55"/>' },
-  { id: 'bed', tab: 'home', slot: 'home', price: 5, vb: '2 140 112 90', layer: 'back',
+  { id: 'bed', tab: 'home', slot: 'home', at: [-4, 37, 1.6], price: 5, vb: '2 140 112 90', layer: 'back',
     svg: '<rect x="8" y="150" width="14" height="72" rx="5" fill="#C98A55"/><rect x="96" y="180" width="10" height="42" rx="4" fill="#C98A55"/><rect x="14" y="186" width="88" height="26" rx="8" fill="#fff"/><rect x="42" y="182" width="62" height="32" rx="9" fill="#7C5CFF"/><path d="M48 196 h50 M48 205 h50" stroke="#9C84FF" stroke-width="3"/><ellipse cx="32" cy="184" rx="16" ry="8" fill="#FFF4E2" stroke="#F0DDC2" stroke-width="2"/>' }
 ];
+const ITEMS = CLOTHES.concat(ACCS, HOMES);
 const ITEM = Object.fromEntries(ITEMS.map(it => [it.id, it]));
-const SHOP_VB = { head: '48 -24 128 80', eyes: '46 56 108 50', neck: '40 118 120 86', body: '4 94 192 120' };
-// the clothes the capybara wears now (only when the parent has the shop on); slots: which slots to use
-function outfit(slots = SHOP_SLOTS) {
+const GROUPS = { clothes: ['under', 'top', 'bottom', 'outer', 'feet'], acc: ['head', 'eyes', 'neck'], home: [''] };
+const SHOP_VB = { head: '48 -24 128 80', eyes: '46 56 108 50', neck: '40 118 120 86', torso: '4 94 192 120', feet: '44 170 112 42' };
+const itemColor = it => it.col ? (CLOTH[S.shop.col[it.id]] ? S.shop.col[it.id] : it.col) : null;
+// what the capybara wears now: { slot: [id, colour] } (only when the parent has the shop on); skip: slots to leave out
+function outfit(skip = []) {
   if (!S.parent.shop) return null;
   const w = {};
-  for (const s of slots) { const id = S.shop.wear[s]; if (id && ITEM[id] && ITEM[id].slot === s && S.shop.own.includes(id)) w[s] = id; }
+  for (const s of WEAR_ORDER) {
+    const id = S.shop.wear[s];
+    if (!skip.includes(s) && id && ITEM[id] && ITEM[id].slot === s && S.shop.own.includes(id)) w[s] = [id, itemColor(ITEM[id])];
+  }
   return w;
 }
-// the shop's room: wall, window, floor, pool, the things she bought, and the capybara in the middle
+let wearN = 0;
+// the drawing of an outfit, split into the layers of capy(): under (behind the body), torso, feet, neck, top (head), eyes
+function wearParts(wear) {
+  const P = { under: '', torso: '', feet: '', neck: '', top: '', eyes: '' };
+  if (!wear) return P;
+  const cl = 'wc' + (++wearN);
+  for (const s of WEAR_ORDER) {
+    const w = wear[s], it = w && ITEM[w[0]];
+    if (!it) continue;
+    const o = it.draw(colorSet(w[1]), cl);
+    for (const k in o) P[k] += o[k];
+  }
+  if (P.torso) P.torso = `<defs><clipPath id="${cl}"><rect x="30" y="96" width="140" height="104" rx="50"/></clipPath></defs>` + P.torso;
+  return P;
+}
+const atHome = it => it.at ? `<g transform="translate(${it.at[0]} ${it.at[1]}) scale(${it.at[2]})">${it.svg}</g>` : it.svg;
+// the shop's room (360 × 540): wall, window, floor, pool, the things she bought, and a big capybara in the middle
 function roomSVG(mood, sleeping) {
-  const placed = ITEMS.filter(it => it.slot === 'home' && S.shop.own.includes(it.id) && S.shop.home.includes(it.id));
-  const L = layer => placed.filter(it => it.layer === layer).map(it => it.svg).join('');
-  const cap = capy({ mood, acc: [], wear: outfit() }).replace('<svg ', '<svg class="room-capy" x="70" y="84" width="160" height="185.6" ');
+  const placed = HOMES.filter(it => S.shop.own.includes(it.id) && S.shop.home.includes(it.id));
+  const L = layer => placed.filter(it => it.layer === layer).map(atHome).join('');
+  const cap = capy({ mood, acc: [], wear: outfit() }).replace('<svg ', '<svg class="room-capy" x="30" y="191" width="260" height="301.6" ');
   const sky = sleeping ? '#2B3770' : '#BDE8FF';
   const winExtra = sleeping
-    ? '<circle cx="92" cy="50" r="11" fill="#FFF3B0"/><circle cx="97" cy="46" r="10" fill="#2B3770"/><circle cx="44" cy="44" r="1.8" fill="#fff"/><circle cx="62" cy="80" r="1.5" fill="#fff"/><circle cx="100" cy="86" r="1.6" fill="#fff"/>'
-    : '<circle cx="94" cy="48" r="10" fill="#FFD23F"/><g fill="#fff"><ellipse cx="50" cy="70" rx="16" ry="7"/><ellipse cx="62" cy="65" rx="11" ry="8"/></g>';
-  return `<svg viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect width="360" height="204" fill="#FFE9CC"/>
-    <g fill="#FFDDB0" opacity=".6">${Array.from({ length: 8 }, (_, i) => `<circle cx="${20 + i * 46}" cy="${150 + (i % 2) * 22}" r="4"/>`).join('')}</g>
-    <rect x="22" y="26" width="96" height="80" rx="8" fill="${sky}"/>${winExtra}
-    <path d="M70 26 V106 M22 66 H118" stroke="#fff" stroke-width="5"/><rect x="22" y="26" width="96" height="80" rx="8" fill="none" stroke="#fff" stroke-width="7"/>
-    <rect y="200" width="360" height="100" fill="#E9C79C"/><rect y="198" width="360" height="7" fill="#D9AE7E"/>
-    <path d="M0 232 H360 M0 266 H360 M60 205 V232 M180 205 V232 M300 205 V232 M120 232 V266 M240 232 V266 M40 266 V300 M200 266 V300 M330 266 V300" stroke="#D9B285" stroke-width="2"/>
+    ? '<circle cx="112" cy="88" r="13" fill="#FFF3B0"/><circle cx="118" cy="83" r="12" fill="#2B3770"/><circle cx="46" cy="82" r="2" fill="#fff"/><circle cx="66" cy="136" r="1.6" fill="#fff"/><circle cx="120" cy="140" r="1.8" fill="#fff"/>'
+    : '<circle cx="114" cy="86" r="12" fill="#FFD23F"/><g fill="#fff"><ellipse cx="54" cy="122" rx="19" ry="8"/><ellipse cx="68" cy="116" rx="13" ry="9"/></g>';
+  return `<svg viewBox="0 0 360 540" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect width="360" height="364" fill="#FFE9CC"/>
+    <g fill="#FFDDB0" opacity=".6">${Array.from({ length: 16 }, (_, i) => `<circle cx="${20 + (i % 8) * 46 + (i > 7 ? 23 : 0)}" cy="${i > 7 ? 300 : 250}" r="4"/>`).join('')}</g>
+    <rect x="24" y="60" width="116" height="100" rx="9" fill="${sky}"/>${winExtra}
+    <path d="M82 60 V160 M24 110 H140" stroke="#fff" stroke-width="6"/><rect x="24" y="60" width="116" height="100" rx="9" fill="none" stroke="#fff" stroke-width="8"/>
+    <rect y="360" width="360" height="180" fill="#E9C79C"/><rect y="358" width="360" height="8" fill="#D9AE7E"/>
+    <path d="M0 404 H360 M0 450 H360 M0 496 H360 M70 366 V404 M190 366 V404 M310 366 V404 M130 404 V450 M250 404 V450 M40 450 V496 M200 450 V496 M330 450 V496 M110 496 V540 M270 496 V540" stroke="#D9B285" stroke-width="2"/>
     ${L('back')}${L('floor')}
-    <rect x="232" y="218" width="124" height="76" rx="30" fill="#E9F6F8"/>
-    <rect x="240" y="225" width="108" height="62" rx="24" fill="#5CC8D7"/>
-    <path d="M254 246 q10 -5 20 0 t20 0 M300 270 q10 -5 20 0 t20 0" stroke="#B5EEF3" stroke-width="3" fill="none" stroke-linecap="round"/>
-    ${sleeping ? '<rect width="360" height="300" fill="#1E2550" opacity=".42"/>' : ''}
+    <rect x="228" y="432" width="128" height="96" rx="34" fill="#E9F6F8"/>
+    <rect x="237" y="441" width="110" height="78" rx="27" fill="#5CC8D7"/>
+    <path d="M252 466 q10 -5 20 0 t20 0 M296 500 q10 -5 20 0 t20 0" stroke="#B5EEF3" stroke-width="3" fill="none" stroke-linecap="round"/>
+    ${sleeping ? '<rect width="360" height="540" fill="#1E2550" opacity=".42"/>' : ''}
     ${cap}${L('front')}
   </svg>`;
 }
 function itemPreview(it) {
-  const id = 'pv' + (++capyId);
-  if (it.slot === 'home') return `<svg viewBox="${it.vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${it.svg}</svg>`;
-  if (it.slot === 'body') return `<svg viewBox="${SHOP_VB.body}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs><clipPath id="${id}"><rect x="30" y="96" width="140" height="104" rx="50"/></clipPath></defs>
-    ${it.under || ''}<rect x="30" y="96" width="140" height="104" rx="50" fill="#A86C42"/>${it.torso ? it.torso(id) : ''}${it.neck || ''}</svg>`;
-  return `<svg viewBox="${it.vb || SHOP_VB[it.slot]}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${it.svg}</svg>`;
+  const svg = (vb, inner) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
+  if (it.slot === 'home') return svg(it.vb, it.svg);
+  const cl = 'pv' + (++wearN), o = it.draw(colorSet(itemColor(it)), cl);
+  if (it.tab === 'clothes' && it.grp === 'feet') return svg(SHOP_VB.feet,
+    bothFeet(x => `<ellipse cx="${x}" cy="199" rx="17" ry="9" fill="#8A5532"/>`) + o.feet);
+  if (it.tab === 'clothes') return svg(SHOP_VB.torso, `<defs><clipPath id="${cl}"><rect x="30" y="96" width="140" height="104" rx="50"/></clipPath></defs>
+    ${o.under || ''}<rect x="30" y="96" width="140" height="104" rx="50" fill="${CAPY_BODY}"/>${o.torso || ''}${o.neck || ''}`);
+  return svg(it.vb || SHOP_VB[it.slot], o.top || o.eyes || o.neck || '');
 }
 const isWorn = it => it.slot === 'home' ? S.shop.home.includes(it.id) : S.shop.wear[it.slot] === it.id;
 // time in the shop: counted only while the shop screen is open and visible; resets every day
 const shopLimit = () => S.parent.shopMin * 60000;
 function shopDay() { if (S.shop.day !== today()) { S.shop.day = today(); S.shop.used = 0; } }
 const shopTired = () => { shopDay(); return !!S.parent.shopMin && S.shop.used >= shopLimit(); };
-let shopTab = 'clothes', shopTick = 0, shopLast = 0, shopWasTired = false;
+let shopTab = 'clothes', shopTick = 0, shopLast = 0, shopWasTired = false, shopSel = null;
 function shopCount() { // add the time since the last tick
   const now = Date.now();
   if (shopLast && cur === 'shop' && !document.hidden) { shopDay(); S.shop.used += Math.min(now - shopLast, 5000); }
@@ -3402,11 +3487,21 @@ function renderShop() {
   $('#shStore').classList.toggle('hidden', tired);
   if (tired) return;
   $$('#shTabs button').forEach(b => b.classList.toggle('sel', b.dataset.tab === shopTab));
-  $('#shGrid').innerHTML = ITEMS.filter(it => it.tab === shopTab).map(it => {
-    const own = S.shop.own.includes(it.id), on = own && isWorn(it);
-    const tag = own ? (on ? '<span class="sh-on">✓</span>' : '') : `<b class="sh-price${S.shop.n < it.price ? ' low' : ''}">🍊 ${it.price}</b>`;
-    return `<button class="chip sh-item${on ? ' sel' : ''}${own ? ' own' : ''}" data-id="${it.id}">${itemPreview(it)}${tag}</button>`;
-  }).join('');
+  // the colour palette (and "take off") for the thing that was tapped last
+  const sel = shopSel && ITEM[shopSel];
+  const showPal = sel && sel.slot !== 'home' && sel.tab === shopTab && S.shop.own.includes(sel.id) && isWorn(sel);
+  $('#shPal').classList.toggle('hidden', !showPal);
+  if (showPal) {
+    const c = itemColor(sel);
+    $('#shPal').innerHTML = (sel.col ? Object.keys(CLOTH).map(k => `<button class="sh-dot${k === c ? ' on' : ''}" data-col="${k}" style="background:${CLOTH[k]}" aria-label="${k}"></button>`).join('') : '')
+      + `<button class="chip sh-off" data-off="1">✕ ${t('takeOff')}</button>`;
+  }
+  $('#shGrid').innerHTML = GROUPS[shopTab].map(g => (g ? `<h3 class="sh-grp">${t('grp_' + g)}</h3>` : '')
+    + ITEMS.filter(it => it.tab === shopTab && (it.grp || '') === g).map(it => {
+      const own = S.shop.own.includes(it.id), on = own && isWorn(it);
+      const tag = own ? (on ? '<span class="sh-on">✓</span>' : '') : `<b class="sh-price${S.shop.n < it.price ? ' low' : ''}">🍊 ${it.price}</b>`;
+      return `<button class="chip sh-item${on ? ' sel' : ''}${own ? ' own' : ''}${on && showPal && it.id === shopSel ? ' edit' : ''}" data-id="${it.id}">${itemPreview(it)}${tag}</button>`;
+    }).join('')).join('');
 }
 function renderShopTime() {
   const el = $('#shTime');
@@ -3417,7 +3512,7 @@ function renderShopTime() {
   el.classList.toggle('low', left < 60000);
 }
 function openShop() {
-  shopLast = Date.now();
+  shopLast = Date.now(); shopSel = null;
   show('shop');
   clearInterval(shopTick);
   shopTick = setInterval(() => {
@@ -3441,20 +3536,25 @@ function shopHappy() {
 $('#shGrid').addEventListener('click', e => {
   const b = e.target.closest('.sh-item'); if (!b || shopTired()) return;
   const it = ITEM[b.dataset.id];
-  if (!S.shop.own.includes(it.id)) {
+  if (!S.shop.own.includes(it.id)) { // buy it and put it on
     if (S.shop.n < it.price) { sfx('bad'); anim(b, 'anim-shakex'); shopSay(t('needMore', { n: it.price - S.shop.n })); return; }
     S.shop.n -= it.price; S.shop.own.push(it.id);
-    if (it.slot === 'home') S.shop.home.push(it.id); else S.shop.wear[it.slot] = it.id;
+    if (it.slot === 'home') S.shop.home.push(it.id); else { S.shop.wear[it.slot] = it.id; shopSel = it.id; }
     track('shop-buy-' + it.id, 'Shop: bought ' + it.id);
     save(); sfx('win'); confetti(40); renderShop(); shopHappy();
     return;
   }
   if (it.slot === 'home') { const i = S.shop.home.indexOf(it.id); i >= 0 ? S.shop.home.splice(i, 1) : S.shop.home.push(it.id); }
-  else if (S.shop.wear[it.slot] === it.id) delete S.shop.wear[it.slot];
-  else S.shop.wear[it.slot] = it.id;
+  else { S.shop.wear[it.slot] = it.id; shopSel = it.id; } // put on (a thing in the same slot comes off) and pick its colour
   save(); sfx('tap'); renderShop(); if (isWorn(it)) shopHappy();
 });
-$('#shTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; shopTab = b.dataset.tab; sfx('tap'); renderShop(); $('#shop').scrollTop = 0; });
+$('#shPal').addEventListener('click', e => {
+  const b = e.target.closest('button'), it = shopSel && ITEM[shopSel]; if (!b || !it) return;
+  if (b.dataset.off) { delete S.shop.wear[it.slot]; shopSel = null; }
+  else S.shop.col[it.id] = b.dataset.col;
+  save(); sfx('tap'); renderShop();
+});
+$('#shTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; shopTab = b.dataset.tab; shopSel = null; sfx('tap'); renderShop(); $('#shop').scrollTop = 0; });
 $('#room').addEventListener('click', () => { if (shopTired()) { sfx('tap'); return; } sfx('boing'); shopHappy(); });
 $('#shBack').addEventListener('click', () => { sfx('tap'); goHome(); });
 $('#shopBtn').addEventListener('click', () => { sfx('tap'); hideFact(); openShop(); });

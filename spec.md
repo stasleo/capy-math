@@ -67,19 +67,32 @@ Every game has 10 exercises.
   result screen shows "🍊 +1".
 - **Shop button** (🛍️ Shop 🍊 N) under the title on the start screen. Hidden
   when the parent switches the shop off.
-- **Shop screen:** the capybara's room with a window, a pool, and whatever
-  she wears; the balance 🍊 and (with a time limit) the time left ⏳ m:ss in
-  the header. Three tabs:
-  - 👕 Clothes: T-shirt 2, sweater 3, raincoat 3, dress 4, superhero cape 5.
+- **Shop screen:** the capybara's room (tall: 360 × 540, about 1.8 times the
+  first version) with a window, a pool, the things she bought and a big
+  capybara wearing her clothes; the balance 🍊 and (with a time limit) the
+  time left ⏳ m:ss in the header. Three tabs, with group headings:
+  - 👕 Clothes, worn in layers (one thing per layer, all layers at once):
+    underwear (briefs 1, vest 1); tops and dresses (T-shirt 1, shirt 2,
+    sweater 2, dress 3); trousers and skirts (shorts 1, trousers 2, jeans 2,
+    skirt 2); jackets (jacket 3, blazer 3, raincoat 3, superhero cape 4);
+    socks 1 and shoes (sneakers 2, boots 3). Drawing order: underwear, vest,
+    trousers, top, jacket, socks, shoes, so for example briefs + vest +
+    shirt + jeans + cap can all be worn together.
   - 🎀 Extras: head (bow 1, party hat 1, cap 2, flower wreath 2, beanie 2,
-    top hat 4), eyes (round glasses 1, heart glasses 2, star glasses 3),
-    neck (bow tie 1, bead necklace 2, scarf 2, medal 4).
+    top hat 4), glasses (round 1, hearts 2, stars 3), neck (bow tie 1, bead
+    necklace 2, scarf 2, medal 4).
   - 🏠 Home: rubber duck 1, ball 1, plant 2, picture 2, rug 2,
     flag garland 3, floor lamp 3, bed 5.
-  Tapping a thing that is not bought buys it (if there are enough oranges)
-  and puts it on / in the room right away. Without enough oranges: "You need
-  N more 🍊". Tapping a bought thing puts it on or takes it off (one thing per
-  slot: head, eyes, neck, clothes; home things can all be out at once).
+- **Colours:** every piece of clothing, plus the cap, beanie, scarf and bow
+  tie, can be any of 14 calm colours: white, cream, beige, camel, brown, sage,
+  olive, forest green, sky blue, navy, terracotta, mustard, dusty rose,
+  charcoal. They come in families that go together (for example beige, olive,
+  forest green and brown). Each thing remembers its colour.
+- **Buying and wearing:** tapping a thing that is not bought buys it (if
+  there are enough oranges; otherwise "You need N more 🍊") and puts it on.
+  Tapping a bought thing puts it on (replacing the thing in the same layer)
+  and opens the colour row under the tabs, with "✕ Take off". Home things
+  are put in the room or taken away with a tap; they can all be out at once.
   Tapping the capybara makes her hop.
 - **Clothes in the game:** the capybara in the game screen wears what was
   chosen in the shop. Her own head and eye things win over the streak extras

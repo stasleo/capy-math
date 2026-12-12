@@ -4,9 +4,12 @@
 
 - **Oranges 🍊:** 1 orange for every finished lesson (10 exercises), with or
   without mistakes ("🍊 +1" on the result screen).
-- **Capybara shop 🛍️:** a new screen with the capybara's room and pool.
-  Oranges buy clothes (5), accessories for the head, eyes and neck (13) and
-  things for the room (8), for 1 to 5 oranges. Tap to buy, tap again to put on or take off.
+- **Capybara shop 🛍️:** a new screen with a big picture of the capybara's
+  room and pool. Clothes come in layers (underwear and vest, tops and
+  dresses, trousers and skirts, jackets, socks, shoes) and can all be worn
+  together; every piece comes in 14 calm colours that match in families
+  (e.g. beige, green and brown). Also hats, glasses and neck things, and 8
+  things for the room. Everything costs 1 to 5 oranges.
 - **The capybara wears the chosen clothes during the game** (and on the
   result screen; a perfect game still gives the crown).
 - **The capybara now has front paws** everywhere: on her tummy (over the
