@@ -1,5 +1,20 @@
 # Capy Math: release notes
 
+## 1.17.0 (12 Dec 2026)
+
+- **Oranges 🍊:** 1 orange for every exercise that is done, with or without
+  mistakes ("+1 🍊" in the game, "🍊 +N" on the result screen).
+- **Capybara shop 🛍️:** a new screen with the capybara's room and pool.
+  Oranges buy clothes (5), accessories for the head, eyes and neck (13) and
+  things for the room (8). Tap to buy, tap again to put on or take off.
+- **The capybara wears the chosen clothes during the game** (and on the
+  result screen; a perfect game still gives the crown).
+- **Parent settings:** shop on/off, time in the shop per day (5, 10, 15, 30
+  min or no limit; default 15 min), and the number of oranges. When the time
+  is up, the capybara is tired and sleeps until tomorrow.
+- Texts in all 10 languages. Version jumps to 1.17.0 because 1.16 is used on
+  the Google Play version.
+
 ## 1.15.0 (28 Nov 2026)
 
 - **Moving progress to the new address.** The old address (github.io) now

@@ -58,6 +58,47 @@ Every game has 10 exercises.
   parent settings.
 - "🎯 My mistakes" is always available (it is not limited by these settings).
 
+## Oranges and the capybara shop
+
+- **Oranges 🍊** are the app's money. The child gets 1 orange for every
+  exercise that is done, right or wrong: in a normal game (also when the
+  answer was wrong and the game moves on) and in "My mistakes" (when it is
+  solved or after the last try). Exercises in the retry round and an exercise
+  cut off by "time is up" give nothing. Oranges stay even if the child quits
+  the game. With the shop on, a right answer shows "+1 🍊" (a wrong one shows
+  it a moment later) and the result screen shows "🍊 +N".
+- **Shop button** (🛍️ Shop 🍊 N) under the title on the start screen. Hidden
+  when the parent switches the shop off.
+- **Shop screen:** the capybara's room with a window, a pool, and whatever
+  she wears; the balance 🍊 and (with a time limit) the time left ⏳ m:ss in
+  the header. Three tabs:
+  - 👕 Clothes: T-shirt 10, sweater 20, raincoat 25, dress 30, superhero cape 40.
+  - 🎀 Extras: head (bow 5, party hat 8, cap 12, flower wreath 15, beanie 18,
+    top hat 30), eyes (round glasses 10, heart glasses 18, star glasses 20),
+    neck (bow tie 8, bead necklace 12, scarf 15, medal 35).
+  - 🏠 Home: rubber duck 5, ball 8, plant 12, picture 15, rug 18,
+    flag garland 20, floor lamp 25, bed 40.
+  Tapping a thing that is not bought buys it (if there are enough oranges)
+  and puts it on / in the room right away. Without enough oranges: "You need
+  N more 🍊". Tapping a bought thing puts it on or takes it off (one thing per
+  slot: head, eyes, neck, clothes; home things can all be out at once).
+  Tapping the capybara makes her hop.
+- **Clothes in the game:** the capybara in the game screen wears what was
+  chosen in the shop. Her own head and eye things win over the streak extras
+  (🍊 on the head, glasses, hat, crown); empty slots still get them. In the
+  short scenes she keeps her clothes and neck thing. On the result screen she
+  wears them too; after a perfect game the crown stays on her head.
+- **Time limit:** counted only while the shop screen is open and the app is
+  visible, per calendar day. When it runs out the room gets dark, the
+  capybara sleeps ("The capybara is tired 😴 · It wants to take a nap. The
+  shop opens again tomorrow!") and nothing can be bought until tomorrow.
+- **Parent settings → 🛍️ Capybara shop:** On / Off (default On); time in the
+  shop per day: 5, 10, 15 (default), 30 min or ∞; the number of oranges with
+  − / + buttons. With the shop off, the capybara wears nothing from it, but
+  oranges are still collected.
+- Oranges, bought things, what she wears and today's shop time are saved with
+  the rest of the progress (also moved along by the "Capy Math has moved" link).
+
 ## Daily streak and magic watermelon
 
 - A day counts when at least one exercise is answered right (any mode).
