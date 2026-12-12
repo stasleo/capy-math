@@ -61,23 +61,21 @@ Every game has 10 exercises.
 ## Oranges and the capybara shop
 
 - **Oranges 🍊** are the app's money. The child gets 1 orange for every
-  exercise that is done, right or wrong: in a normal game (also when the
-  answer was wrong and the game moves on) and in "My mistakes" (when it is
-  solved or after the last try). Exercises in the retry round and an exercise
-  cut off by "time is up" give nothing. Oranges stay even if the child quits
-  the game. With the shop on, a right answer shows "+1 🍊" (a wrong one shows
-  it a moment later) and the result screen shows "🍊 +N".
+  finished lesson (all exercises done), with or without mistakes, in a normal
+  game and in "My mistakes". A lesson lost on mistakes or time, or quit,
+  gives nothing; the retry round gives nothing extra. With the shop on, the
+  result screen shows "🍊 +1".
 - **Shop button** (🛍️ Shop 🍊 N) under the title on the start screen. Hidden
   when the parent switches the shop off.
 - **Shop screen:** the capybara's room with a window, a pool, and whatever
   she wears; the balance 🍊 and (with a time limit) the time left ⏳ m:ss in
   the header. Three tabs:
-  - 👕 Clothes: T-shirt 10, sweater 20, raincoat 25, dress 30, superhero cape 40.
-  - 🎀 Extras: head (bow 5, party hat 8, cap 12, flower wreath 15, beanie 18,
-    top hat 30), eyes (round glasses 10, heart glasses 18, star glasses 20),
-    neck (bow tie 8, bead necklace 12, scarf 15, medal 35).
-  - 🏠 Home: rubber duck 5, ball 8, plant 12, picture 15, rug 18,
-    flag garland 20, floor lamp 25, bed 40.
+  - 👕 Clothes: T-shirt 2, sweater 3, raincoat 3, dress 4, superhero cape 5.
+  - 🎀 Extras: head (bow 1, party hat 1, cap 2, flower wreath 2, beanie 2,
+    top hat 4), eyes (round glasses 1, heart glasses 2, star glasses 3),
+    neck (bow tie 1, bead necklace 2, scarf 2, medal 4).
+  - 🏠 Home: rubber duck 1, ball 1, plant 2, picture 2, rug 2,
+    flag garland 3, floor lamp 3, bed 5.
   Tapping a thing that is not bought buys it (if there are enough oranges)
   and puts it on / in the room right away. Without enough oranges: "You need
   N more 🍊". Tapping a bought thing puts it on or takes it off (one thing per
@@ -90,8 +88,8 @@ Every game has 10 exercises.
   wears them too; after a perfect game the crown stays on her head.
 - **Front paws:** since 1.17.0 the capybara has two small front paws resting
   on her tummy, drawn over the clothes and neck things. A scene that shows
-  its own paws (thumbs up, confetti, …) hides them; in the pool they are
-  under water.
+  its own paws (thumbs up, confetti, …) hides them; in the pool (start
+  screen, hot-spring scene) they rest on the water.
 - **Time limit:** counted only while the shop screen is open and the app is
   visible, per calendar day. When it runs out the room gets dark, the
   capybara sleeps ("The capybara is tired 😴 · It wants to take a nap. The
