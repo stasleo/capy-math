@@ -1661,7 +1661,7 @@ function orangeSVG(cx, cy, r, cls = '') {
   <path d="M${cx + 1} ${cy - r} q${r * .55} ${-r * .6} ${r * 1.0} ${-r * .15} q${-r * .5} ${r * .4} ${-r * 1.0} ${r * .15}z" fill="#6BBF3A"/></g>`;
 }
 let capyId = 0;
-function capy({ mood = 'normal', acc = [], water = false, onHead = '', over = '', under = '', wear = null } = {}) {
+function capy({ mood = 'normal', acc = [], water = false, onHead = '', over = '', under = '', wear = null, paws = true } = {}) {
   const W = s => wear && wear[s] && ITEM[wear[s]] ? ITEM[wear[s]] : null; // clothes from the shop win over the streak extras
   const C = { body: '#A86C42', head: '#B97F52', muz: '#D3A377', ear: '#8A5532', earIn: '#6A3C22', nose: '#4E2D1A', ink: '#2A1A10' };
   const has = a => acc.includes(a);
@@ -1754,7 +1754,7 @@ function capy({ mood = 'normal', acc = [], water = false, onHead = '', over = ''
     <ellipse cx="62" cy="103" rx="9" ry="5.5" fill="#F4978E" opacity=".6"/>
     <ellipse cx="138" cy="103" rx="9" ry="5.5" fill="#F4978E" opacity=".6"/>
     ${mouth}${eyes}${glasses}${top}${extra}${onHead}
-    </g>${body && body.neck || ''}${neck ? neck.svg : ''}${water1}${over}
+    </g>${body && body.neck || ''}${neck ? neck.svg : ''}${paws && !water ? `<g class="fpaws">${[78, 122].map(x => `<g transform="translate(${x} 163)"><ellipse rx="11.5" ry="9.5" fill="${C.ear}"/><path d="M-5 3 v4 M0 4 v4 M5 3 v4" stroke="${C.earIn}" stroke-width="2" stroke-linecap="round"/></g>`).join('')}</g>` : ''}${water1}${over}
   </svg>`;
 }
 /* restart a CSS animation on an element */
@@ -1774,8 +1774,8 @@ function anim(el, cls) {
 const SCENE_MS = 2600;
 const PAWC = '#8A5532', TOEC = '#6A3C22', ARMC = '#A86C42';
 const at = (x, y, inner, extra = '') => `<g transform="translate(${x} ${y})${extra}">${inner}</g>`;
-const paw = (cls = '', s = 1) => `<g class="${cls}"><ellipse rx="${13 * s}" ry="${11 * s}" fill="${PAWC}"/><path d="M${-6 * s} ${-6 * s} v${4 * s} M0 ${-8 * s} v${4 * s} M${6 * s} ${-6 * s} v${4 * s}" stroke="${TOEC}" stroke-width="${2.2 * s}" stroke-linecap="round"/></g>`;
-const thumbUp = (cls = '') => `<g class="${cls}"><rect x="-13" y="-9" width="26" height="22" rx="10" fill="${PAWC}"/><rect x="-6" y="-29" width="11" height="24" rx="5.5" fill="${PAWC}"/><path d="M-13 -1 h12 M-13 5 h12" stroke="${TOEC}" stroke-width="2" stroke-linecap="round"/></g>`;
+const paw = (cls = '', s = 1) => `<g class="${cls} pw"><ellipse rx="${13 * s}" ry="${11 * s}" fill="${PAWC}"/><path d="M${-6 * s} ${-6 * s} v${4 * s} M0 ${-8 * s} v${4 * s} M${6 * s} ${-6 * s} v${4 * s}" stroke="${TOEC}" stroke-width="${2.2 * s}" stroke-linecap="round"/></g>`;
+const thumbUp = (cls = '') => `<g class="${cls} pw"><rect x="-13" y="-9" width="26" height="22" rx="10" fill="${PAWC}"/><rect x="-6" y="-29" width="11" height="24" rx="5.5" fill="${PAWC}"/><path d="M-13 -1 h12 M-13 5 h12" stroke="${TOEC}" stroke-width="2" stroke-linecap="round"/></g>`;
 const birdSVG = (cls = '') => `<g class="${cls}">
   <path d="M-12 2 l-10 -5 l2 10z" fill="#3B8FD0"/>
   <ellipse rx="13" ry="10" fill="#5BB7F0"/><ellipse cx="2" cy="3" rx="8" ry="6" fill="#CFEFFF"/>
@@ -1961,7 +1961,7 @@ function playScene(host, kind, onEnd, name) {
   const id = 'sc' + (++sceneN), p = SCENES[kind][name](id + 'x'), d = p.d || SCENE_MS;
   const layer = (cls, c) => c ? `<svg class="sc-l ${cls}" viewBox="0 -22 200 232" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${c}</svg>` : '';
   host.innerHTML = `<div class="scene sc-${kind[0]}-${name}${p.clip ? ' sc-clip' : ''}" data-id="${id}" style="--d:${d}ms">
-    ${layer('sc-back', p.back)}<div class="sc-body">${capy({ mood: p.mood, acc: p.acc, onHead: p.onHead || '', over: p.over || '', under: p.under || '', wear: outfit(['neck', 'body']) })}</div>${layer('sc-front', p.front)}</div>`;
+    ${layer('sc-back', p.back)}<div class="sc-body">${capy({ mood: p.mood, acc: p.acc, onHead: p.onHead || '', over: p.over || '', under: p.under || '', wear: outfit(['neck', 'body']), paws: !/\bpw\b/.test([p.back, p.front, p.over, p.under, p.onHead].join('')) })}</div>${layer('sc-front', p.front)}</div>`;
   if (host.id === 'gCapy') capySig = '';
   const alive = () => host.querySelector(`[data-id="${id}"]`);
   (p.sfx || []).forEach(([n, ms]) => setTimeout(() => { if (alive()) sfx(n); }, ms));

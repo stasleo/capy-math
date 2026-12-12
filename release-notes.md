@@ -9,6 +9,8 @@
   things for the room (8). Tap to buy, tap again to put on or take off.
 - **The capybara wears the chosen clothes during the game** (and on the
   result screen; a perfect game still gives the crown).
+- **The capybara now has front paws** resting on her tummy (over the
+  clothes). Scenes where she uses her paws hide them.
 - **Parent settings:** shop on/off, time in the shop per day (5, 10, 15, 30
   min or no limit; default 15 min), and the number of oranges. When the time
   is up, the capybara is tired and sleeps until tomorrow.

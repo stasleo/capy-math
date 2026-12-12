@@ -88,6 +88,10 @@ Every game has 10 exercises.
   (🍊 on the head, glasses, hat, crown); empty slots still get them. In the
   short scenes she keeps her clothes and neck thing. On the result screen she
   wears them too; after a perfect game the crown stays on her head.
+- **Front paws:** since 1.17.0 the capybara has two small front paws resting
+  on her tummy, drawn over the clothes and neck things. A scene that shows
+  its own paws (thumbs up, confetti, …) hides them; in the pool they are
+  under water.
 - **Time limit:** counted only while the shop screen is open and the app is
   visible, per calendar day. When it runs out the room gets dark, the
   capybara sleeps ("The capybara is tired 😴 · It wants to take a nap. The
