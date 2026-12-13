@@ -1,5 +1,23 @@
 # Capy Math: release notes
 
+## 1.19.0 (13 Dec 2026)
+
+- **Grown-ups menu:** the ⚙️ gear (start screen and rest screen) still asks
+  the grown-ups sum first, then opens a menu: ⚙️ Parent settings, ✉️ Contact
+  us, ℹ️ About the app.
+- **About the app:** capybara, name, version and "Web", a short
+  description, the contact address capymathapp@gmail.com and a
+  "Contact us" button.
+- **Contact us:** reason (🐞 Bug, 💡 Idea, 💬 Other), message, up to 4
+  pictures with a "no names or faces" warning, and a box "Add system info"
+  (off by default; shows exactly what is added: app version and platform,
+  screen size, system and browser). "Send" opens the parent's own email app
+  with everything filled in; where the device can share files (Chrome on
+  Android, Safari on iPhone) the pictures go through the share sheet,
+  otherwise the parent attaches them in the email app. The app itself sends
+  nothing, so nothing changes for privacy.
+- New texts in all 10 languages.
+
 ## 1.18.2 (13 Dec 2026)
 
 - **Parent check ("For grown-ups"):** a new kind of sum with squares of 2 to

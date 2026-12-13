@@ -48,6 +48,23 @@ Every game has 10 exercises.
 
 ## Parent controls
 
+- **Grown-ups menu (1.19.0):** the ⚙️ gear opens the grown-ups check, then a
+  bottom sheet with ⚙️ Parent settings, ✉️ Contact us and ℹ️ About the app
+  (a tap outside or Back closes it).
+- **ℹ️ About the app:** capybara, "Capy Math", version and platform, a short
+  description, capymathapp@gmail.com, and a
+  "✉️ Contact us" button.
+- **✉️ Contact us:** reason (🐞 Bug / 💡 Idea / 💬 Other), a message (required),
+  up to 4 pictures (thumbnails with ✕; warning "Make sure the pictures show no
+  names or faces"), and "Add system info" (off by default; the exact text is
+  shown: `Capy Math <version> (<platform>)`, screen size and pixel ratio,
+  OS and browser; no ids, no game data). **Send** builds an email to
+  capymathapp@gmail.com, subject "Capy Math: Bug/Idea/Other": with pictures
+  on a device that can share files it opens the share sheet (address in the
+  text), otherwise a `mailto:` link opens the email app and the note asks to
+  attach pictures there. Nothing is sent by the app itself and nothing is
+  stored; pictures stay in memory only.
+
 - **⚙️ gear** in the top right corner of the start screen (and of the rest
   screen). It opens a "For grown-ups" check: a random sum that is easy for an
   adult but too hard for a young child, for example `(5 × 5 + 2) × 10 − 250`,
