@@ -2109,7 +2109,7 @@ function plusOne(target) {
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
 const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
-const VERSION = '1.18.1'; // shown at the bottom of the start screen; raise it with every change
+const VERSION = '1.18.2'; // shown at the bottom of the start screen; raise it with every change
 const COUNT = 10; // exercises per game
 const TIMES = ALL.times;
 
@@ -2315,7 +2315,12 @@ function renderRest() {
 /* ---- the gate: a sum that is easy for a grown-up but too hard for a young child ---- */
 let gateAns = null;
 function gateQuestion() {
-  const k = rnd(0, 2);
+  const k = rnd(0, 3);
+  if (k === 3) { // squares of 2–5 (1.18.2): 4² + 4, 3² + 5²
+    const a = rnd(2, 5);
+    if (rnd(0, 1)) { const b = rnd(2, 5); return { text: `${a}² + ${b}²`, ans: a * a + b * b }; }
+    const b = rnd(2, 9); return { text: `${a}² + ${b}`, ans: a * a + b };
+  }
   if (k === 0) { // (5 × 5 + 2) × 10 − 250
     const a = rnd(3, 9), b = rnd(3, 9), c = rnd(1, 9), v = (a * b + c) * 10, r = rnd(2, 9) * 10;
     return { text: `(${a} × ${b} + ${c}) × 10 − ${v - r}`, ans: r };

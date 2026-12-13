@@ -1,5 +1,10 @@
 # Capy Math: release notes
 
+## 1.18.2 (13 Dec 2026)
+
+- **Parent check ("For grown-ups"):** a new kind of sum with squares of 2 to
+  5, for example `4² + 4 = 20` or `3² + 5² = 34`, next to the three old kinds.
+
 ## 1.18.1 (13 Dec 2026)
 
 - The web app is now called **Capy Math (Web)** on the phone (home screen

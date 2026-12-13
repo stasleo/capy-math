@@ -51,7 +51,7 @@ Every game has 10 exercises.
 - **⚙️ gear** in the top right corner of the start screen (and of the rest
   screen). It opens a "For grown-ups" check: a random sum that is easy for an
   adult but too hard for a young child, for example `(5 × 5 + 2) × 10 − 250`,
-  `14 × 6 − 7 × 8` or `(17 + 25) × 4 − 139`. A wrong answer gives a new sum.
+  `14 × 6 − 7 × 8` or `(17 + 25) × 4 − 139`, or squares of 2 to 5 such as `4² + 4` or `3² + 5²`. A wrong answer gives a new sum.
 - **Allowed options:** the parent switches on or off each operation, level,
   mistake limit and time limit. At least one option of each stays on. The
   child can only pick from what is on; if the child's current choice is
