@@ -1,5 +1,13 @@
 # Capy Math: release notes
 
+## 1.19.1 (13 Dec 2026)
+
+- **Contact us:** the button "Open email ✉️" always opens the email app with
+  the address, the subject and the text filled in (before, on Android the
+  share sheet opened and put everything into the text). The picture picker is
+  gone; the email ends with "📎 Screenshots? Attach them to this email with
+  the paperclip." The small note under the button is gone too.
+
 ## 1.19.0 (13 Dec 2026)
 
 - **Grown-ups menu:** the ⚙️ gear (start screen and rest screen) still asks

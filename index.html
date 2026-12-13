@@ -219,18 +219,12 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .ct-reasons b{font-size:15px;font-weight:900}
 .ct-text{width:100%;font:inherit;font-weight:700;font-size:17px;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;resize:vertical;min-height:120px;user-select:text;-webkit-user-select:text}
 .ct-text:focus{outline:none;border-color:var(--purple)}
-.ct-pics{display:flex;flex-wrap:wrap;gap:8px}
-.ct-pics:empty{display:none}
-.ct-pic{position:relative;width:76px;height:76px;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#fff}
-.ct-pic img{width:100%;height:100%;object-fit:cover;display:block}
-.ct-pic button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:rgba(58,38,24,.75);color:#fff;font-size:13px;display:grid;place-items:center}
-.ct-add{display:inline-flex;align-self:flex-start;margin-top:8px;padding:10px 14px;font-size:16px;font-weight:900;border-radius:14px;cursor:pointer}
 .ct-sys{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:16px;cursor:pointer}
 .ct-sys input{width:24px;height:24px;accent-color:var(--purple)}
 .ct-sysinfo{margin-top:8px;padding:10px 12px;background:#fff;border:2px dashed var(--line);border-radius:14px;font:700 13px/1.4 ui-monospace,monospace;color:var(--muted);white-space:pre-wrap}
 .ct-err{margin-top:10px;color:var(--red-d);font-size:15px;text-align:center}
 .ct-send{margin-top:14px}
-.ct-note{text-align:center;margin-bottom:8px}
+.ct-send{margin-bottom:8px}
 .start::after{content:' 🚀'}
 .tricky.weak span{border-color:var(--teal)}
 .tricky.weak span small{color:var(--teal-d)}
@@ -939,15 +933,10 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     </div>
     <h2 class="sec" data-i="cMsg"></h2>
     <textarea class="ct-text" id="ctText" rows="5"></textarea>
-    <h2 class="sec" data-i="cPics"></h2>
-    <div class="ct-pics" id="ctPics"></div>
-    <label class="chip ct-add" id="ctAdd"><input type="file" id="ctFile" accept="image/*" multiple hidden><span data-i="cAddPic"></span></label>
-    <p class="cap" data-i="cPicWarn"></p>
     <label class="ct-sys"><input type="checkbox" id="ctSys"><span data-i="cSys"></span></label>
     <pre class="ct-sysinfo hidden" id="ctSysInfo"></pre>
     <p class="ct-err hidden" id="ctErr" data-i="cEmpty"></p>
     <button class="big-btn ct-send" id="ctSend"><span data-i="cSend"></span></button>
-    <p class="cap ct-note" id="ctNote"></p>
   </section>
 
   <section id="parent" class="screen">
@@ -1624,16 +1613,16 @@ Object.assign(I18N.pt, {"chg": "Mudar", "done": "Pronto ✓", "orHave": "Agora v
 Object.assign(I18N.uk, {"chg": "Змінити", "done": "Готово ✓", "orHave": "Тепер у тебе 🍊 {n}", "buyFor": "Купити за 🍊 {n}"});
 Object.assign(I18N.zh, {"chg": "更改", "done": "好了 ✓", "orHave": "你现在有 🍊 {n}", "buyFor": "用 🍊 {n} 购买"});
 // 1.19.0: grown-ups menu, About, Contact us
-Object.assign(I18N.en, {"mAbout": "About the app", "mContact": "Contact us", "aboutLine": "Capy Math helps children practise arithmetic with a friendly capybara. It is free, has no ads, and progress stays on this device.", "aboutMail": "Questions, ideas or a bug? Write to us:", "cReason": "What is it about?", "cBug": "Bug", "cIdea": "Idea", "cOther": "Other", "cMsg": "Your message", "cMsgPh": "Tell us what happened or what you would like…", "cPics": "Pictures (screenshots)", "cAddPic": "📷 Add a picture", "cPicWarn": "Make sure the pictures show no names or faces.", "cSys": "Add system info", "cSend": "Send ✉️", "cNoteMail": "Opens your email app with everything filled in, so you can check it before sending.", "cNotePics": "Pictures: please attach them in your email app.", "cEmpty": "Please write a few words first."});
-Object.assign(I18N.ru, {"mAbout": "О приложении", "mContact": "Написать нам", "aboutLine": "Capy Math помогает детям тренировать счёт вместе с доброй капибарой. Приложение бесплатное, без рекламы, прогресс хранится только на этом устройстве.", "aboutMail": "Вопрос, идея или ошибка? Напишите нам:", "cReason": "О чём письмо?", "cBug": "Ошибка", "cIdea": "Идея", "cOther": "Другое", "cMsg": "Ваше сообщение", "cMsgPh": "Расскажите, что случилось или чего бы вам хотелось…", "cPics": "Картинки (скриншоты)", "cAddPic": "📷 Добавить картинку", "cPicWarn": "Проверьте, что на картинках нет имён и лиц.", "cSys": "Добавить данные о системе", "cSend": "Отправить ✉️", "cNoteMail": "Откроется ваша почта с готовым письмом, его можно проверить перед отправкой.", "cNotePics": "Картинки прикрепите, пожалуйста, в почте.", "cEmpty": "Сначала напишите пару слов."});
-Object.assign(I18N.pl, {"mAbout": "O aplikacji", "mContact": "Napisz do nas", "aboutLine": "Capy Math pomaga dzieciom ćwiczyć liczenie razem z przyjazną kapibarą. Aplikacja jest bezpłatna, bez reklam, a postępy zostają na tym urządzeniu.", "aboutMail": "Pytanie, pomysł lub błąd? Napisz do nas:", "cReason": "Czego dotyczy wiadomość?", "cBug": "Błąd", "cIdea": "Pomysł", "cOther": "Inne", "cMsg": "Twoja wiadomość", "cMsgPh": "Opisz, co się stało albo czego potrzebujesz…", "cPics": "Obrazki (zrzuty ekranu)", "cAddPic": "📷 Dodaj obrazek", "cPicWarn": "Upewnij się, że na obrazkach nie ma imion ani twarzy.", "cSys": "Dodaj informacje o systemie", "cSend": "Wyślij ✉️", "cNoteMail": "Otworzy się Twoja poczta z gotową wiadomością, możesz ją sprawdzić przed wysłaniem.", "cNotePics": "Obrazki dołącz, proszę, w poczcie.", "cEmpty": "Najpierw napisz kilka słów."});
-Object.assign(I18N.be, {"mAbout": "Пра праграму", "mContact": "Напісаць нам", "aboutLine": "Capy Math дапамагае дзецям трэніраваць лік разам з добрай капібарай. Праграма бясплатная, без рэкламы, прагрэс захоўваецца толькі на гэтай прыладзе.", "aboutMail": "Пытанне, ідэя ці памылка? Напішыце нам:", "cReason": "Пра што ліст?", "cBug": "Памылка", "cIdea": "Ідэя", "cOther": "Іншае", "cMsg": "Ваша паведамленне", "cMsgPh": "Раскажыце, што здарылася або чаго б вам хацелася…", "cPics": "Малюнкі (скрыншоты)", "cAddPic": "📷 Дадаць малюнак", "cPicWarn": "Праверце, што на малюнках няма імёнаў і твараў.", "cSys": "Дадаць звесткі пра сістэму", "cSend": "Адправіць ✉️", "cNoteMail": "Адкрыецца ваша пошта з гатовым лістом, яго можна праверыць перад адпраўкай.", "cNotePics": "Малюнкі прымацуйце, калі ласка, у пошце.", "cEmpty": "Спачатку напішыце пару слоў."});
-Object.assign(I18N.de, {"mAbout": "Über die App", "mContact": "Schreib uns", "aboutLine": "Capy Math hilft Kindern, mit einem freundlichen Capybara das Rechnen zu üben. Kostenlos, ohne Werbung, und der Fortschritt bleibt auf diesem Gerät.", "aboutMail": "Frage, Idee oder Fehler? Schreiben Sie uns:", "cReason": "Worum geht es?", "cBug": "Fehler", "cIdea": "Idee", "cOther": "Sonstiges", "cMsg": "Ihre Nachricht", "cMsgPh": "Erzählen Sie, was passiert ist oder was Sie sich wünschen…", "cPics": "Bilder (Screenshots)", "cAddPic": "📷 Bild hinzufügen", "cPicWarn": "Achten Sie darauf, dass auf den Bildern keine Namen oder Gesichter zu sehen sind.", "cSys": "Systeminfos hinzufügen", "cSend": "Senden ✉️", "cNoteMail": "Öffnet Ihre E-Mail-App mit allem ausgefüllt, Sie können es vor dem Senden prüfen.", "cNotePics": "Bilder bitte in der E-Mail-App anhängen.", "cEmpty": "Bitte schreiben Sie zuerst ein paar Worte."});
-Object.assign(I18N.es, {"mAbout": "Sobre la app", "mContact": "Escríbenos", "aboutLine": "Capy Math ayuda a los niños a practicar cálculo con un capibara simpático. Es gratis, sin anuncios, y el progreso se queda en este dispositivo.", "aboutMail": "¿Una pregunta, una idea o un error? Escríbanos:", "cReason": "¿De qué se trata?", "cBug": "Error", "cIdea": "Idea", "cOther": "Otro", "cMsg": "Su mensaje", "cMsgPh": "Cuéntenos qué pasó o qué le gustaría…", "cPics": "Imágenes (capturas)", "cAddPic": "📷 Añadir imagen", "cPicWarn": "Asegúrese de que en las imágenes no aparezcan nombres ni caras.", "cSys": "Añadir información del sistema", "cSend": "Enviar ✉️", "cNoteMail": "Se abrirá su app de correo con todo rellenado, para revisarlo antes de enviar.", "cNotePics": "Adjunte las imágenes en su app de correo, por favor.", "cEmpty": "Escriba primero unas palabras."});
-Object.assign(I18N.fr, {"mAbout": "À propos", "mContact": "Nous écrire", "aboutLine": "Capy Math aide les enfants à s'entraîner au calcul avec un gentil capybara. Gratuit, sans pub, et la progression reste sur cet appareil.", "aboutMail": "Une question, une idée ou un bug ? Écrivez-nous :", "cReason": "C'est à quel sujet ?", "cBug": "Bug", "cIdea": "Idée", "cOther": "Autre", "cMsg": "Votre message", "cMsgPh": "Dites-nous ce qui s'est passé ou ce que vous aimeriez…", "cPics": "Images (captures d'écran)", "cAddPic": "📷 Ajouter une image", "cPicWarn": "Vérifiez que les images ne montrent ni noms ni visages.", "cSys": "Ajouter les infos système", "cSend": "Envoyer ✉️", "cNoteMail": "Ouvre votre messagerie avec tout prérempli, pour vérifier avant d'envoyer.", "cNotePics": "Joignez les images dans votre messagerie, s'il vous plaît.", "cEmpty": "Écrivez d'abord quelques mots."});
-Object.assign(I18N.pt, {"mAbout": "Sobre o app", "mContact": "Fale conosco", "aboutLine": "O Capy Math ajuda as crianças a praticar contas com uma capivara simpática. É grátis, sem anúncios, e o progresso fica neste aparelho.", "aboutMail": "Dúvida, ideia ou erro? Escreva para nós:", "cReason": "Sobre o que é?", "cBug": "Erro", "cIdea": "Ideia", "cOther": "Outro", "cMsg": "Sua mensagem", "cMsgPh": "Conte o que aconteceu ou o que você gostaria…", "cPics": "Imagens (capturas de tela)", "cAddPic": "📷 Adicionar imagem", "cPicWarn": "Confira se as imagens não mostram nomes nem rostos.", "cSys": "Adicionar informações do sistema", "cSend": "Enviar ✉️", "cNoteMail": "Abre seu app de e-mail com tudo preenchido, para você conferir antes de enviar.", "cNotePics": "Anexe as imagens no seu app de e-mail, por favor.", "cEmpty": "Escreva algumas palavras primeiro."});
-Object.assign(I18N.uk, {"mAbout": "Про застосунок", "mContact": "Написати нам", "aboutLine": "Capy Math допомагає дітям тренувати лічбу разом із доброю капібарою. Застосунок безкоштовний, без реклами, прогрес зберігається лише на цьому пристрої.", "aboutMail": "Питання, ідея чи помилка? Напишіть нам:", "cReason": "Про що лист?", "cBug": "Помилка", "cIdea": "Ідея", "cOther": "Інше", "cMsg": "Ваше повідомлення", "cMsgPh": "Розкажіть, що сталося або чого б вам хотілося…", "cPics": "Зображення (скриншоти)", "cAddPic": "📷 Додати зображення", "cPicWarn": "Перевірте, що на зображеннях немає імен та облич.", "cSys": "Додати дані про систему", "cSend": "Надіслати ✉️", "cNoteMail": "Відкриється ваша пошта з готовим листом, його можна перевірити перед надсиланням.", "cNotePics": "Зображення додайте, будь ласка, у пошті.", "cEmpty": "Спершу напишіть кілька слів."});
-Object.assign(I18N.zh, {"mAbout": "关于应用", "mContact": "联系我们", "aboutLine": "Capy Math 让孩子和可爱的水豚一起练习计算。免费、无广告，进度只保存在这台设备上。", "aboutMail": "有问题、想法或发现错误？请写信给我们：", "cReason": "关于什么？", "cBug": "错误", "cIdea": "想法", "cOther": "其他", "cMsg": "你的留言", "cMsgPh": "告诉我们发生了什么，或你希望有什么…", "cPics": "图片（截图）", "cAddPic": "📷 添加图片", "cPicWarn": "请确认图片中没有姓名或面孔。", "cSys": "附上系统信息", "cSend": "发送 ✉️", "cNoteMail": "会打开你的邮件应用并填好内容，发送前可以检查。", "cNotePics": "图片请在邮件应用中添加附件。", "cEmpty": "请先写几句话。"});
+Object.assign(I18N.en, {"mAbout": "About the app", "mContact": "Contact us", "aboutLine": "Capy Math helps children practise arithmetic with a friendly capybara. It is free, has no ads, and progress stays on this device.", "aboutMail": "Questions, ideas or a bug? Write to us:", "cReason": "What is it about?", "cBug": "Bug", "cIdea": "Idea", "cOther": "Other", "cMsg": "Your message", "cMsgPh": "Tell us what happened or what you would like…", "cSys": "Add system info", "cSend": "Open email ✉️", "cEmpty": "Please write a few words first.", "cAttach": "📎 Screenshots? Attach them to this email with the paperclip."});
+Object.assign(I18N.ru, {"mAbout": "О приложении", "mContact": "Написать нам", "aboutLine": "Capy Math помогает детям тренировать счёт вместе с доброй капибарой. Приложение бесплатное, без рекламы, прогресс хранится только на этом устройстве.", "aboutMail": "Вопрос, идея или ошибка? Напишите нам:", "cReason": "О чём письмо?", "cBug": "Ошибка", "cIdea": "Идея", "cOther": "Другое", "cMsg": "Ваше сообщение", "cMsgPh": "Расскажите, что случилось или чего бы вам хотелось…", "cSys": "Добавить данные о системе", "cSend": "Открыть почту ✉️", "cEmpty": "Сначала напишите пару слов.", "cAttach": "📎 Скриншоты? Прикрепите их к этому письму скрепкой."});
+Object.assign(I18N.pl, {"mAbout": "O aplikacji", "mContact": "Napisz do nas", "aboutLine": "Capy Math pomaga dzieciom ćwiczyć liczenie razem z przyjazną kapibarą. Aplikacja jest bezpłatna, bez reklam, a postępy zostają na tym urządzeniu.", "aboutMail": "Pytanie, pomysł lub błąd? Napisz do nas:", "cReason": "Czego dotyczy wiadomość?", "cBug": "Błąd", "cIdea": "Pomysł", "cOther": "Inne", "cMsg": "Twoja wiadomość", "cMsgPh": "Opisz, co się stało albo czego potrzebujesz…", "cSys": "Dodaj informacje o systemie", "cSend": "Otwórz pocztę ✉️", "cEmpty": "Najpierw napisz kilka słów.", "cAttach": "📎 Zrzuty ekranu? Dołącz je do tej wiadomości spinaczem."});
+Object.assign(I18N.be, {"mAbout": "Пра праграму", "mContact": "Напісаць нам", "aboutLine": "Capy Math дапамагае дзецям трэніраваць лік разам з добрай капібарай. Праграма бясплатная, без рэкламы, прагрэс захоўваецца толькі на гэтай прыладзе.", "aboutMail": "Пытанне, ідэя ці памылка? Напішыце нам:", "cReason": "Пра што ліст?", "cBug": "Памылка", "cIdea": "Ідэя", "cOther": "Іншае", "cMsg": "Ваша паведамленне", "cMsgPh": "Раскажыце, што здарылася або чаго б вам хацелася…", "cSys": "Дадаць звесткі пра сістэму", "cSend": "Адкрыць пошту ✉️", "cEmpty": "Спачатку напішыце пару слоў.", "cAttach": "📎 Скрыншоты? Прымацуйце іх да гэтага ліста сашчэпкай."});
+Object.assign(I18N.de, {"mAbout": "Über die App", "mContact": "Schreib uns", "aboutLine": "Capy Math hilft Kindern, mit einem freundlichen Capybara das Rechnen zu üben. Kostenlos, ohne Werbung, und der Fortschritt bleibt auf diesem Gerät.", "aboutMail": "Frage, Idee oder Fehler? Schreiben Sie uns:", "cReason": "Worum geht es?", "cBug": "Fehler", "cIdea": "Idee", "cOther": "Sonstiges", "cMsg": "Ihre Nachricht", "cMsgPh": "Erzählen Sie, was passiert ist oder was Sie sich wünschen…", "cSys": "Systeminfos hinzufügen", "cSend": "E-Mail öffnen ✉️", "cEmpty": "Bitte schreiben Sie zuerst ein paar Worte.", "cAttach": "📎 Screenshots? Hängen Sie sie mit der Büroklammer an diese E-Mail an."});
+Object.assign(I18N.es, {"mAbout": "Sobre la app", "mContact": "Escríbenos", "aboutLine": "Capy Math ayuda a los niños a practicar cálculo con un capibara simpático. Es gratis, sin anuncios, y el progreso se queda en este dispositivo.", "aboutMail": "¿Una pregunta, una idea o un error? Escríbanos:", "cReason": "¿De qué se trata?", "cBug": "Error", "cIdea": "Idea", "cOther": "Otro", "cMsg": "Su mensaje", "cMsgPh": "Cuéntenos qué pasó o qué le gustaría…", "cSys": "Añadir información del sistema", "cSend": "Abrir correo ✉️", "cEmpty": "Escriba primero unas palabras.", "cAttach": "📎 ¿Capturas? Adjúntelas a este correo con el clip."});
+Object.assign(I18N.fr, {"mAbout": "À propos", "mContact": "Nous écrire", "aboutLine": "Capy Math aide les enfants à s'entraîner au calcul avec un gentil capybara. Gratuit, sans pub, et la progression reste sur cet appareil.", "aboutMail": "Une question, une idée ou un bug ? Écrivez-nous :", "cReason": "C'est à quel sujet ?", "cBug": "Bug", "cIdea": "Idée", "cOther": "Autre", "cMsg": "Votre message", "cMsgPh": "Dites-nous ce qui s'est passé ou ce que vous aimeriez…", "cSys": "Ajouter les infos système", "cSend": "Ouvrir l'e-mail ✉️", "cEmpty": "Écrivez d'abord quelques mots.", "cAttach": "📎 Des captures ? Joignez-les à cet e-mail avec le trombone."});
+Object.assign(I18N.pt, {"mAbout": "Sobre o app", "mContact": "Fale conosco", "aboutLine": "O Capy Math ajuda as crianças a praticar contas com uma capivara simpática. É grátis, sem anúncios, e o progresso fica neste aparelho.", "aboutMail": "Dúvida, ideia ou erro? Escreva para nós:", "cReason": "Sobre o que é?", "cBug": "Erro", "cIdea": "Ideia", "cOther": "Outro", "cMsg": "Sua mensagem", "cMsgPh": "Conte o que aconteceu ou o que você gostaria…", "cSys": "Adicionar informações do sistema", "cSend": "Abrir e-mail ✉️", "cEmpty": "Escreva algumas palavras primeiro.", "cAttach": "📎 Capturas de tela? Anexe-as a este e-mail com o clipe."});
+Object.assign(I18N.uk, {"mAbout": "Про застосунок", "mContact": "Написати нам", "aboutLine": "Capy Math допомагає дітям тренувати лічбу разом із доброю капібарою. Застосунок безкоштовний, без реклами, прогрес зберігається лише на цьому пристрої.", "aboutMail": "Питання, ідея чи помилка? Напишіть нам:", "cReason": "Про що лист?", "cBug": "Помилка", "cIdea": "Ідея", "cOther": "Інше", "cMsg": "Ваше повідомлення", "cMsgPh": "Розкажіть, що сталося або чого б вам хотілося…", "cSys": "Додати дані про систему", "cSend": "Відкрити пошту ✉️", "cEmpty": "Спершу напишіть кілька слів.", "cAttach": "📎 Скриншоти? Додайте їх до цього листа скріпкою."});
+Object.assign(I18N.zh, {"mAbout": "关于应用", "mContact": "联系我们", "aboutLine": "Capy Math 让孩子和可爱的水豚一起练习计算。免费、无广告，进度只保存在这台设备上。", "aboutMail": "有问题、想法或发现错误？请写信给我们：", "cReason": "关于什么？", "cBug": "错误", "cIdea": "想法", "cOther": "其他", "cMsg": "你的留言", "cMsgPh": "告诉我们发生了什么，或你希望有什么…", "cSys": "附上系统信息", "cSend": "打开邮件 ✉️", "cEmpty": "请先写几句话。", "cAttach": "📎 有截图？请用回形针把它们附加到这封邮件。"});
 const LOCALE = { en: 'en-GB', ru: 'ru-RU', pl: 'pl-PL', be: 'be-BY', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', uk: 'uk-UA', zh: 'zh-CN' };
 // the language picklist, sorted by the code shown on the button
 const LANGS = [['be', 'BY', 'Беларуская'], ['de', 'DE', 'Deutsch'], ['en', 'EN', 'English'], ['es', 'ES', 'Español'], ['fr', 'FR', 'Français'],
@@ -2200,7 +2189,7 @@ function plusOne(target) {
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
 const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
-const VERSION = '1.19.0'; // shown at the bottom of the start screen; raise it with every change
+const VERSION = '1.19.1'; // shown at the bottom of the start screen; raise it with every change
 const COUNT = 10; // exercises per game
 const TIMES = ALL.times;
 
@@ -2498,8 +2487,7 @@ $('#pBack').addEventListener('click', () => { sfx('tap'); goHome(); });
 
 /* =====================================================================
    GROWN-UPS MENU (1.19.0): the gear → the grown-ups check → ⚙️ Settings, ✉️ Contact us, ℹ️ About.
-   "Contact us" sends nothing by itself: it opens the parent's own email app (or the share sheet,
-   when the device can share pictures), so the app collects no data.
+   "Contact us" sends nothing by itself: it opens the parent's own email app, so the app collects no data.
    ===================================================================== */
 const CONTACT_MAIL = 'capymathapp@gmail.com';
 const PLATFORM = 'Web';
@@ -2535,7 +2523,7 @@ function renderAbout() {
 $('#abBack').addEventListener('click', () => { sfx('tap'); goHome(); });
 $('#abContact').addEventListener('click', () => { sfx('tap'); show('contact'); });
 
-const CT = { reason: 'bug', pics: [] }; // pictures stay in memory only, until the email is made
+const CT = { reason: 'bug' };
 function sysInfo() {
   const ua = navigator.userAgent;
   const os = /Android ([\d.]+)/.exec(ua) ? 'Android ' + /Android ([\d.]+)/.exec(ua)[1]
@@ -2548,39 +2536,25 @@ function sysInfo() {
     : /Safari\//.test(ua) ? 'Safari ' + ((/Version\/(\d+)/.exec(ua) || [, ''])[1]) : 'other';
   return `Capy Math ${VERSION} (${PLATFORM})\nScreen: ${screen.width}×${screen.height} @${Math.round(devicePixelRatio * 100) / 100}x\nSystem: ${os} · ${br}`;
 }
-const canShareFiles = () => { try { return !!(navigator.canShare && CT.pics.length && navigator.canShare({ files: CT.pics.map(p => p.file) })); } catch (e) { return false; } };
 function renderContact() {
   applyTexts();
   $('#ctText').placeholder = t('cMsgPh');
   $$('#ctReasons button').forEach(b => b.classList.toggle('sel', b.dataset.r === CT.reason));
-  $('#ctPics').innerHTML = CT.pics.map((p, i) => `<div class="ct-pic"><img src="${p.url}" alt=""><button data-del="${i}" aria-label="✕">✕</button></div>`).join('');
-  $('#ctAdd').classList.toggle('hidden', CT.pics.length >= 4);
   $('#ctSysInfo').textContent = sysInfo();
   $('#ctSysInfo').classList.toggle('hidden', !$('#ctSys').checked);
-  $('#ctNote').textContent = t('cNoteMail') + (CT.pics.length && !canShareFiles() ? ' ' + t('cNotePics') : '');
 }
 $('#ctReasons').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; CT.reason = b.dataset.r; sfx('tap'); renderContact(); });
-$('#ctFile').addEventListener('change', e => {
-  for (const f of [...e.target.files].slice(0, 4 - CT.pics.length)) if (/^image\//.test(f.type)) CT.pics.push({ file: f, url: URL.createObjectURL(f) });
-  e.target.value = ''; renderContact();
-});
-$('#ctPics').addEventListener('click', e => {
-  const b = e.target.closest('[data-del]'); if (!b) return;
-  const [p] = CT.pics.splice(+b.dataset.del, 1); URL.revokeObjectURL(p.url); sfx('tap'); renderContact();
-});
 $('#ctSys').addEventListener('change', renderContact);
 $('#ctText').addEventListener('input', () => $('#ctErr').classList.add('hidden'));
-$('#ctSend').addEventListener('click', async () => {
+// 1.19.1: always a mailto: link, so the email app opens with To, Subject and the text filled in
+// (the share sheet put them all into the text); screenshots are attached in the email itself
+$('#ctSend').addEventListener('click', () => {
   const msg = $('#ctText').value.trim();
   if (!msg) { sfx('bad'); $('#ctErr').classList.remove('hidden'); anim($('#ctText'), 'anim-shakex'); return; }
   const kind = { bug: 'Bug', idea: 'Idea', other: 'Other' }[CT.reason];
   const subject = `Capy Math: ${kind}`;
-  const body = msg + ($('#ctSys').checked ? '\n\n---\n' + sysInfo() : '');
+  const body = msg + '\n\n' + t('cAttach') + ($('#ctSys').checked ? '\n\n---\n' + sysInfo() : '');
   sfx('ok');
-  if (canShareFiles()) { // the share sheet can carry the pictures; the address goes into the text
-    try { await navigator.share({ title: subject, text: `To: ${CONTACT_MAIL}\n${subject}\n\n${body}`, files: CT.pics.map(p => p.file) }); return; }
-    catch (e) { if (e && e.name === 'AbortError') return; }
-  }
   const a = document.createElement('a');
   a.href = `mailto:${CONTACT_MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   a.click();
