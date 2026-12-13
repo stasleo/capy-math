@@ -248,6 +248,9 @@ has "Play again" and "Menu".
   address saves it unless it already has more games, removes it from the
   address bar and shows "Progress moved ✓" for 4 seconds.
 - Works offline (service worker `sw.js`) and installs as an app (`manifest.webmanifest`).
+  The installed web app is called **Capy Math (Web)** (manifest name, page
+  title, iOS home-screen title), so it is easy to tell apart from the Google
+  Play app "Capy Math" on the same phone.
 - Everything is kept on the device only (localStorage key `capymath.v1`:
   settings, history, weak list, `parent`, `daily` (days, filled, food, perfRow, checked, streakShown), `wrongRow`, `lockUntil`).
 - Anonymous visit counts with [GoatCounter](https://www.goatcounter.com/):

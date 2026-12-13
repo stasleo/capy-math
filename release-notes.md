@@ -1,5 +1,12 @@
 # Capy Math: release notes
 
+## 1.18.1 (13 Dec 2026)
+
+- The web app is now called **Capy Math (Web)** on the phone (home screen
+  icon, app switcher, browser tab), so it is easy to tell apart from the
+  Google Play app. An icon that is already installed may keep the old name
+  until it is added to the home screen again.
+
 ## 1.18.0 (13 Dec 2026)
 
 UX update after a review of the whole app (mock-ups approved by Stanislav).

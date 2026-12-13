@@ -1,6 +1,6 @@
 {
-  "name": "Capy Math",
-  "short_name": "Capy Math",
+  "name": "Capy Math (Web)",
+  "short_name": "Capy Math (Web)",
   "description": "Math practice with a capybara: addition, subtraction, multiplication and division.",
   "id": "./",
   "start_url": "./",
