@@ -1,5 +1,26 @@
 # Capy Math: release notes
 
+## 1.18.0 (13 Dec 2026)
+
+UX update after a review of the whole app (mock-ups approved by Stanislav).
+
+- **Quick start:** the start screen fits a phone without scrolling: a summary
+  card of the settings with "✎ Change", a big "Let's go!" button and tiles
+  for Shop, My mistakes and My results. The settings open in a bottom sheet.
+- **Time limits:** 5 choices (∞, 30, 60, 90, 120 s) instead of 10. Old
+  choices move to the next longer one (also in the parent settings).
+- **Lives are hearts ❤️** (in the game, the settings and the history), so
+  they are not mixed up with the oranges you spend in the shop.
+- **Game:** progress as 10 segments (green right, red wrong), a bigger
+  exercise and capybara.
+- **Result:** the orange reward comes first ("🍊 +1 · You have 🍊 N now"),
+  4 numbers in one row, "Play again" next to "Menu".
+- **Shop:** tapping a thing opens a sheet with a big picture, the capybara
+  trying it on, all 14 colours and one button "Buy for 🍊 N". Tapping a worn
+  thing again takes it off.
+- **Easier to read:** darker grey text and darker green/teal buttons.
+- New texts in all 10 languages.
+
 ## 1.17.0 (12 Dec 2026)
 
 - **Oranges 🍊:** 1 orange for every finished lesson (10 exercises), with or

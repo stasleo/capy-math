@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
-  --bg:#FFF4E2; --card:#FFFFFF; --ink:#3A2618; --muted:#8D735E; --line:#F0DDC2;
+  --bg:#FFF4E2; --card:#FFFFFF; --ink:#3A2618; --muted:#76604F; --line:#F0DDC2;
   --orange:#FF9A1F; --orange-d:#D97706; --teal:#22A6B3; --teal-d:#157F89;
   --green:#2DB86A; --green-d:#1E8A4D; --red:#EF5148; --red-d:#B8332C; --purple:#7C5CFF; --purple-d:#5A3ED6;
   --gold:#FFC83D;
@@ -62,11 +62,13 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .chip.sel:active{box-shadow:0 1px 0 var(--orange-d)}
 .big-btn{
   display:block;width:100%;padding:16px;border-radius:22px;font-size:24px;font-weight:900;letter-spacing:.3px;
-  background:var(--green);color:#fff;box-shadow:0 6px 0 var(--green-d);transition:transform .08s,box-shadow .08s;
+  background:var(--green-d);color:#fff;box-shadow:0 6px 0 #146B3A;transition:transform .08s,box-shadow .08s;
 }
-.big-btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--green-d)}
-.big-btn.alt{background:var(--teal);box-shadow:0 6px 0 var(--teal-d)}
-.big-btn.alt:active{box-shadow:0 1px 0 var(--teal-d)}
+.big-btn:active{transform:translateY(5px);box-shadow:0 1px 0 #146B3A}
+.big-btn.alt{background:var(--teal-d);box-shadow:0 6px 0 #0E5B62}
+.big-btn.alt:active{box-shadow:0 1px 0 #0E5B62}
+.big-btn.soft{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 6px 0 var(--line)}
+.big-btn.soft:active{box-shadow:0 1px 0 var(--line)}
 .big-btn.red{background:var(--red);box-shadow:0 6px 0 var(--red-d)}
 .big-btn.red:active{box-shadow:0 1px 0 var(--red-d)}
 .icon-btn{
@@ -141,7 +143,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .sub{font-size:15px;color:var(--muted);margin-top:6px}
 .tap-hint{font-size:12px;color:var(--teal);margin-top:6px;animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.45}}
-.hero-capy{width:128px;height:146px;flex:none;cursor:pointer}
+.hero-capy{width:150px;height:172px;flex:none;cursor:pointer}
 .hero-capy .capy{width:100%;height:100%}
 .fact{
   position:absolute;left:0;right:0;top:100%;z-index:5;margin-top:-6px;
@@ -161,7 +163,6 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .counts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .counts button{padding:12px 0;font-size:24px;font-weight:900}
 #home h2.sec{margin:12px 2px 7px}
-.start-wrap{position:sticky;bottom:0;z-index:4;margin-top:10px;padding:10px 0 6px;background:linear-gradient(to bottom,rgba(255,244,226,0),var(--bg) 40%)}
 .diffs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .diffs button{padding:8px 2px 7px;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0}
 .diffs .ico{font-size:22px;line-height:1.1}
@@ -171,21 +172,31 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .times{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
 .times button{padding:8px 0;font-size:18px;font-weight:900}
 .times button[data-time="0"]{font-size:22px;line-height:1.1}
-.start{font-size:28px;padding:18px}
+.start-wrap{position:sticky;bottom:0;z-index:4;margin-top:10px;padding:10px 0 6px;background:linear-gradient(to bottom,rgba(255,244,226,0),var(--bg) 40%)}
+.start{font-size:28px;padding:18px;margin-top:14px;flex-shrink:0}
+/* 1.18.0: quick start: one summary card of the settings, which open in a bottom sheet */
+.set-sum{display:block;width:100%;margin-top:12px;padding:12px 14px;border-radius:20px;background:#fff;border:2px solid var(--line);box-shadow:0 4px 0 var(--line);text-align:left;flex-shrink:0}
+.set-sum:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.ss-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.ss-chg{color:var(--teal-d);text-transform:none;letter-spacing:0;font-size:16px;white-space:nowrap}
+.ss-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ss-chips span{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;background:var(--bg);border:2px solid var(--line);font-size:16px;font-weight:900;white-space:nowrap}
+.tiles{display:flex;gap:8px;margin-top:14px;flex-shrink:0}
+.tile{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px 8px;border-radius:18px}
+.tile .ico{font-size:24px;line-height:1.15}
+.tile b{font-size:14px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tile small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;min-height:16px}
+#shopBtn small{color:var(--orange-d)}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(58,38,24,.38);display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.sheet-box{width:100%;max-width:520px;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:8px 16px max(16px,env(safe-area-inset-bottom));animation:sheetUp .3s cubic-bezier(.2,1,.4,1);box-shadow:0 -8px 30px rgba(58,38,24,.2)}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+.sheet-grip{display:block;width:48px;height:5px;border-radius:9px;background:#D9C4A6;margin:0 auto 4px}
+.sheet-box h2.sec:first-of-type{margin-top:6px}
+.sheet-done{margin-top:16px;font-size:24px;padding:14px}
 .start::after{content:' 🚀'}
-.home-start{display:flex;gap:8px;align-items:stretch}
-.home-start .start{flex:1;min-width:0}
-.mine{flex:none;width:96px;padding:6px 4px;font-size:13px;line-height:1.1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
-.mine .ico{font-size:22px}
-.mine small{font-size:11px;opacity:.85}
 .tricky.weak span{border-color:var(--teal)}
 .tricky.weak span small{color:var(--teal-d)}
-.hist-link{
-  margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
-  padding:12px 14px;border-radius:18px;font-size:16px;
-}
-.hist-link small{color:var(--muted);font-size:13px;font-weight:800;text-align:right}
-.hist-link.chip:active{transform:translateY(3px)}
 .ver{margin:14px 0 4px;text-align:center;font-size:11px;color:#B5A796}
 .ver button{font:inherit;color:inherit;background:none;border:0;padding:6px 10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ver button:active{opacity:.6}
@@ -198,6 +209,11 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .g-prog-txt{font-size:15px;font-weight:900;color:var(--muted);margin-bottom:4px}
 .bar{height:12px;background:#fff;border:2px solid var(--line);border-radius:10px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#FFC65C);border-radius:8px;transition:width .4s ease}
+.segs{display:flex;gap:4px}
+.segs i{flex:1;height:12px;border-radius:8px;background:#fff;border:2px solid var(--line);transition:background .25s,border-color .25s}
+.segs i.ok{background:var(--green);border-color:var(--green-d)}
+.segs i.bad{background:var(--red);border-color:var(--red-d)}
+.segs i.cur{border-color:var(--orange);box-shadow:0 0 0 2px #FFE0B0}
 .lives{display:flex;gap:2px;align-items:center;min-width:44px;justify-content:flex-end}
 .lives .life{width:28px;height:28px;transition:transform .2s}
 .lives .life.lost{animation:lifeLost .9s forwards}
@@ -218,7 +234,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .timer.low span{color:var(--red);animation:flash .5s infinite}
 
 .g-stage{flex:1;min-height:120px;position:relative;display:flex;justify-content:center;align-items:flex-end}
-.g-capy{height:100%;max-height:200px;aspect-ratio:200/232;position:relative}
+.g-capy{height:100%;max-height:250px;aspect-ratio:200/232;position:relative}
 .g-capy .capy{width:100%;height:100%}
 .bubble{ /* praise / "oops" text that pops up above the capybara, centred */
   position:absolute;bottom:calc(100% - 16px);left:50%;z-index:3;text-align:center;
@@ -253,7 +269,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .q-card.wrong{border-color:var(--red);box-shadow:0 6px 0 var(--red-d)}
 .q-card.anim-shakex{animation:shakeX .45s}
 @keyframes shakeX{0%,100%{transform:none}20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(4px)}}
-.q{display:flex;justify-content:center;align-items:center;gap:clamp(6px,2.4vw,12px);font-size:clamp(40px,12.5vw,60px);font-weight:900;line-height:1.1;white-space:nowrap}
+.q{display:flex;justify-content:center;align-items:center;gap:clamp(6px,2.4vw,12px);font-size:clamp(42px,13.4vw,64px);font-weight:900;line-height:1.1;white-space:nowrap}
 .q .o{color:var(--orange)}
 .q .ans{
   min-width:1.9em;padding:0 .15em;border-bottom:5px solid var(--ink);text-align:center;color:var(--purple);
@@ -272,8 +288,8 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 }
 .pad button:active,.pad button.press{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
 .pad .del{color:var(--red);font-size:28px}
-.pad .ok{background:var(--green);border-color:var(--green-d);box-shadow:0 5px 0 var(--green-d);color:#fff}
-.pad .ok:active,.pad .ok.press{box-shadow:0 1px 0 var(--green-d)}
+.pad .ok{background:var(--green-d);border-color:#146B3A;box-shadow:0 5px 0 #146B3A;color:#fff}
+.pad .ok:active,.pad .ok.press{box-shadow:0 1px 0 #146B3A}
 
 /* ---------- help after a mistake ---------- */
 .wrong-panel{display:flex;flex-direction:column;gap:12px}
@@ -325,6 +341,20 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .stat{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 6px}
 .stat b{display:block;font-size:26px;font-weight:900}
 .stat small{font-size:13px;color:var(--muted)}
+/* 1.18.0: the reward first, then 4 numbers in one row, then "Again" next to "Menu" */
+#result .r-stats{grid-template-columns:repeat(4,1fr);gap:6px}
+#result .stat{padding:8px 2px}
+#result .stat b{font-size:20px;white-space:nowrap}
+#result .stat b span{display:block;font-size:12px;color:var(--muted);line-height:1.1}
+#result .stat small{font-size:12px;display:block;line-height:1.15}
+.r-gift{width:100%;margin-top:10px;display:flex;align-items:center;gap:12px;padding:10px 16px;border-radius:22px;background:linear-gradient(135deg,#FFF1D6,#FFE0B0);border:2px solid #F6CF95;box-shadow:0 4px 0 #F3C98A;text-align:left;animation:popIn .5s cubic-bezier(.3,1.6,.5,1) .9s both}
+.r-gift .gi{font-size:48px;line-height:1}
+.r-gift b{display:block;font-size:28px;font-weight:900}
+.r-gift small{font-size:15px;color:var(--muted)}
+.r-best{margin-top:8px;font-size:15px;color:var(--muted)}
+#result .r-btns{grid-template-columns:1fr 1fr;gap:10px}
+#result .r-btns .big-btn{font-size:21px;padding:15px 6px;white-space:nowrap}
+#result .r-btns .big-btn:only-child,#rNext:not(.hidden){grid-column:1/-1}
 .r-review{width:100%;margin-top:14px;text-align:left}
 .r-review h3{font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:0 2px 8px}
 .r-review ul{list-style:none;display:flex;flex-direction:column;gap:6px}
@@ -662,9 +692,6 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 #movedTip{position:fixed;white-space:nowrap;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;background:var(--green);color:#fff;padding:10px 18px;border-radius:999px;font-size:17px;box-shadow:0 4px 0 var(--green-d)}
 
 /* ---------- capybara shop (1.17.0) ---------- */
-.shop-btn{margin-top:8px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:16px;font-size:16px;font-weight:900;background:var(--card);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);white-space:nowrap}
-.shop-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
-.shop-btn b{color:var(--orange-d)}
 .shop-top h1{flex:1;min-width:0;font-size:26px}
 .sh-pill{flex:none;padding:6px 10px;border-radius:14px;background:#fff;border:2px solid var(--line);font-size:16px;font-weight:900;white-space:nowrap}
 .sh-pill.or{color:var(--orange-d)}
@@ -687,11 +714,21 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 .sh-item.own:not(.sel) svg{opacity:.9}
 .sh-hint{margin-top:12px;text-align:center}
 .sh-grp{grid-column:1/-1;font-size:14px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:6px 2px -2px}
-.sh-item.edit{border-color:var(--purple);box-shadow:0 4px 0 var(--purple-d)}
-.sh-pal{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:10px;background:#fff;border:2px solid var(--line);border-radius:18px}
-.sh-dot{width:32px;height:32px;border-radius:50%;border:2px solid rgba(58,38,24,.18);flex:none}
+.it-top{display:flex;align-items:center;gap:12px;margin-top:6px}
+.it-pv{width:96px;height:96px;flex:none;background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:0 4px 0 var(--line);display:grid;place-items:center;padding:6px}
+.it-pv svg{width:100%;height:100%}
+.it-capy{width:120px;height:139px;flex:none;margin-left:auto}
+.it-capy .capy{width:100%;height:100%}
+.it-name{font-size:20px;font-weight:900;line-height:1.15}
+.it-price{font-size:18px;font-weight:900;color:var(--orange-d);margin-top:4px}
+.it-pal{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px;padding:10px;background:#fff;border:2px solid var(--line);border-radius:18px;justify-content:center}
+.it-need{margin-top:12px;text-align:center;font-size:16px;color:var(--muted)}
+.it-btns{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:14px}
+.it-btns .big-btn{font-size:21px;padding:14px 6px;white-space:nowrap}
+.it-btns .big-btn:only-child{grid-column:1/-1}
+.big-btn.dim{background:#CDBFAE;box-shadow:0 6px 0 #B2A38F}
+.sh-dot{width:36px;height:36px;border-radius:50%;border:2px solid rgba(58,38,24,.18);flex:none}
 .sh-dot.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--purple)}
-.sh-off{margin-left:auto;padding:7px 12px;font-size:15px;font-weight:900}
 #shStore{position:relative}
 #shTip{position:relative;top:auto;margin-top:10px}
 #shTip::after{display:none}
@@ -727,7 +764,6 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
         <h1 class="logo">Capy<span>Math</span></h1>
         <p class="sub" data-i="appSub"></p>
         <p class="tap-hint" data-i="tapCapy"></p>
-        <button class="shop-btn hidden" id="shopBtn">🛍️ <span data-i="shopTitle"></span> <b id="shopN"></b></button>
       </div>
       <div class="hero-capy bob" id="heroWrap"><div class="capy" id="heroCapy"></div></div>
       <div class="fact hidden" id="fact"></div>
@@ -745,41 +781,54 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     <div class="fact tip hidden" id="dTip"></div>
     </div>
 
-    <h2 class="sec" data-i="whatPractice"></h2>
-    <div class="ops" id="ops">
-      <button class="chip" data-op="add" aria-label="+">+</button>
-      <button class="chip" data-op="sub" aria-label="−">−</button>
-      <button class="chip" data-op="mul" aria-label="×">×</button>
-      <button class="chip" data-op="div" aria-label="÷">÷</button>
-      <button class="chip" data-op="mix" aria-label="mix"><span class="mix">+&thinsp;−<br>×&thinsp;÷</span></button>
+    <button class="set-sum" id="setSum" aria-haspopup="dialog">
+      <span class="ss-head"><span data-i="whatPractice"></span><span class="ss-chg">✎ <span data-i="chg"></span></span></span>
+      <span class="ss-chips" id="ssChips"></span>
+    </button>
+    <button class="big-btn start" id="startBtn"><span data-i="start"></span></button>
+    <div class="tiles" id="tiles">
+      <button class="chip tile hidden" id="shopBtn"><span class="ico">🛍️</span><b data-i="shopTitle"></b><small id="shopN"></small></button>
+      <button class="chip tile hidden" id="mineBtn"><span class="ico">🎯</span><b data-i="mistBtn"></b><small id="mineCnt"></small></button>
+      <button class="chip tile" id="histBtn"><span class="ico">📒</span><b data-i="history"></b><small id="lastRes"></small></button>
     </div>
-    <p class="cap" id="opCap"></p>
-
-    <h2 class="sec" data-i="level"></h2>
-    <div class="diffs" id="diffs">
-      <button class="chip" data-diff="beginner"><span class="ico">🐣</span><b data-i="df_beginner"></b></button>
-      <button class="chip" data-diff="easy"><span class="ico">🌱</span><b data-i="df_easy"></b></button>
-      <button class="chip" data-diff="medium"><span class="ico">🌿</span><b data-i="df_medium"></b></button>
-      <button class="chip" data-diff="difficult"><span class="ico">🔥</span><b data-i="df_difficult"></b></button>
-      <button class="chip" data-diff="hardcore"><span class="ico">🌋</span><b data-i="df_hardcore"></b></button>
-    </div>
-    <p class="cap" id="diffCap"></p>
-
-    <h2 class="sec" data-i="mistTitle"></h2>
-    <div class="mists" id="mists">
-      <button class="chip" data-mist="inf">∞</button>
-      <button class="chip" data-mist="3">🍊 3</button>
-      <button class="chip" data-mist="0">⚡ 0</button>
-    </div>
-    <p class="cap" id="mistCap"></p>
-
-    <h2 class="sec" data-i="timeTitle"></h2>
-    <div class="times" id="times"></div>
-    <p class="cap" id="timeCap"></p>
-
-    <div class="start-wrap home-start"><button class="big-btn start" id="startBtn"><span data-i="start"></span></button><button class="big-btn alt mine hidden" id="mineBtn"><span class="ico">🎯</span><span data-i="mistBtn"></span><small id="mineCnt"></small></button></div>
-    <button class="chip hist-link" id="histBtn"><span>📒 <span data-i="history"></span></span><small id="lastRes"></small></button>
     <p class="ver"><button id="ver" type="button"></button></p>
+    <div class="sheet hidden" id="setSheet" role="dialog" aria-modal="true">
+      <div class="sheet-box">
+        <i class="sheet-grip"></i>
+        <h2 class="sec" data-i="whatPractice"></h2>
+        <div class="ops" id="ops">
+          <button class="chip" data-op="add" aria-label="+">+</button>
+          <button class="chip" data-op="sub" aria-label="−">−</button>
+          <button class="chip" data-op="mul" aria-label="×">×</button>
+          <button class="chip" data-op="div" aria-label="÷">÷</button>
+          <button class="chip" data-op="mix" aria-label="mix"><span class="mix">+&thinsp;−<br>×&thinsp;÷</span></button>
+        </div>
+        <p class="cap" id="opCap"></p>
+
+        <h2 class="sec" data-i="level"></h2>
+        <div class="diffs" id="diffs">
+          <button class="chip" data-diff="beginner"><span class="ico">🐣</span><b data-i="df_beginner"></b></button>
+          <button class="chip" data-diff="easy"><span class="ico">🌱</span><b data-i="df_easy"></b></button>
+          <button class="chip" data-diff="medium"><span class="ico">🌿</span><b data-i="df_medium"></b></button>
+          <button class="chip" data-diff="difficult"><span class="ico">🔥</span><b data-i="df_difficult"></b></button>
+          <button class="chip" data-diff="hardcore"><span class="ico">🌋</span><b data-i="df_hardcore"></b></button>
+        </div>
+        <p class="cap" id="diffCap"></p>
+
+        <h2 class="sec" data-i="mistTitle"></h2>
+        <div class="mists" id="mists">
+          <button class="chip" data-mist="inf">∞</button>
+          <button class="chip" data-mist="3">❤️ 3</button>
+          <button class="chip" data-mist="0">⚡ 0</button>
+        </div>
+        <p class="cap" id="mistCap"></p>
+
+        <h2 class="sec" data-i="timeTitle"></h2>
+        <div class="times" id="times"></div>
+        <p class="cap" id="timeCap"></p>
+        <button class="big-btn sheet-done" id="setDone"><span data-i="done"></span></button>
+      </div>
+    </div>
   </section>
 
   <!-- ===== GAME ===== -->
@@ -788,7 +837,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
       <button class="icon-btn" id="quitBtn" aria-label="Quit">✕</button>
       <div class="g-prog">
         <div class="g-prog-txt" id="gProgTxt">1 / 10</div>
-        <div class="bar"><i id="gProg"></i></div>
+        <div class="segs" id="gSegs"></div>
       </div>
       <div class="lives" id="lives"></div>
     </header>
@@ -819,12 +868,14 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     <h1 class="r-title" id="rTitle"></h1>
     <p class="r-sub" id="rSub"></p>
     <div class="stars" id="rStars"></div>
+    <div class="r-gift hidden" id="rGift"></div>
     <div class="r-stats" id="rStats"></div>
+    <p class="r-best hidden" id="rBest"></p>
     <div class="r-review" id="rReview"></div>
     <div class="r-btns">
       <button class="big-btn hidden" id="rNext"></button>
-      <button class="big-btn" id="againBtn" data-i="playAgain"></button>
-      <button class="big-btn alt" id="menuBtn" data-i="menu"></button>
+      <button class="big-btn" id="againBtn"></button>
+      <button class="big-btn soft" id="menuBtn" data-i="menu"></button>
     </div>
   </section>
 
@@ -852,7 +903,7 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     <h2 class="sec" data-i="pMists"></h2>
     <div class="mists" id="pMists">
       <button class="chip" data-mist="inf">∞</button>
-      <button class="chip" data-mist="3">🍊 3</button>
+      <button class="chip" data-mist="3">❤️ 3</button>
       <button class="chip" data-mist="0">⚡ 0</button>
     </div>
     <h2 class="sec" data-i="pTimes"></h2>
@@ -908,11 +959,11 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
         <button class="chip" data-tab="acc">🎀 <span data-i="tabAcc"></span></button>
         <button class="chip" data-tab="home">🏠 <span data-i="tabHome"></span></button>
       </div>
-      <div class="sh-pal hidden" id="shPal"></div>
       <div class="fact hidden" id="shTip"></div>
       <div class="sh-grid" id="shGrid"></div>
       <p class="cap sh-hint" data-i="shopHint"></p>
     </div>
+    <div class="sheet hidden" id="itSheet" role="dialog" aria-modal="true"><div class="sheet-box"><i class="sheet-grip"></i><div id="itBody"></div></div></div>
   </section>
 
   <!-- ===== HISTORY ===== -->
@@ -1481,6 +1532,17 @@ Object.assign(I18N.fr, {"grp_under": "Sous-vêtements", "grp_top": "Pulls, chemi
 Object.assign(I18N.pt, {"grp_under": "Roupa íntima", "grp_top": "Blusas, camisas, vestidos", "grp_bottom": "Calças, jeans, shorts", "grp_outer": "Casacos", "grp_feet": "Meias e sapatos", "grp_head": "Cabeça", "grp_eyes": "Óculos", "grp_neck": "Pescoço", "takeOff": "Tirar", "shopHint": "Cada lição terminada = 1 🍊. Toque numa coisa para comprar ou vestir e escolha uma cor."});
 Object.assign(I18N.uk, {"grp_under": "Білизна", "grp_top": "Кофти, сорочки, сукні", "grp_bottom": "Штани, джинси, шорти", "grp_outer": "Верхній одяг", "grp_feet": "Шкарпетки і взуття", "grp_head": "Голова", "grp_eyes": "Окуляри", "grp_neck": "Шия", "takeOff": "Зняти", "shopHint": "Кожен пройдений урок = 1 🍊. Натисни на річ, щоб купити чи вдягнути, і вибери колір."});
 Object.assign(I18N.zh, {"grp_under": "内衣", "grp_top": "上衣和裙装", "grp_bottom": "裤子和短裤", "grp_outer": "外套", "grp_feet": "袜子和鞋", "grp_head": "头部", "grp_eyes": "眼镜", "grp_neck": "脖子", "takeOff": "脱下", "shopHint": "每完成一课 = 1 🍊。点一下物品就能买或穿上，再选个颜色。"});
+// 1.18.0: quick start, item sheet in the shop, reward on the result screen
+Object.assign(I18N.en, {"chg": "Change", "done": "Done ✓", "orHave": "You have 🍊 {n} now", "buyFor": "Buy for 🍊 {n}"});
+Object.assign(I18N.ru, {"chg": "Изменить", "done": "Готово ✓", "orHave": "Теперь у тебя 🍊 {n}", "buyFor": "Купить за 🍊 {n}"});
+Object.assign(I18N.pl, {"chg": "Zmień", "done": "Gotowe ✓", "orHave": "Masz teraz 🍊 {n}", "buyFor": "Kup za 🍊 {n}"});
+Object.assign(I18N.be, {"chg": "Змяніць", "done": "Гатова ✓", "orHave": "Цяпер у цябе 🍊 {n}", "buyFor": "Купіць за 🍊 {n}"});
+Object.assign(I18N.de, {"chg": "Ändern", "done": "Fertig ✓", "orHave": "Du hast jetzt 🍊 {n}", "buyFor": "Kaufen für 🍊 {n}"});
+Object.assign(I18N.es, {"chg": "Cambiar", "done": "Listo ✓", "orHave": "Ahora tienes 🍊 {n}", "buyFor": "Comprar por 🍊 {n}"});
+Object.assign(I18N.fr, {"chg": "Changer", "done": "C'est bon ✓", "orHave": "Tu as maintenant 🍊 {n}", "buyFor": "Acheter pour 🍊 {n}"});
+Object.assign(I18N.pt, {"chg": "Mudar", "done": "Pronto ✓", "orHave": "Agora você tem 🍊 {n}", "buyFor": "Comprar por 🍊 {n}"});
+Object.assign(I18N.uk, {"chg": "Змінити", "done": "Готово ✓", "orHave": "Тепер у тебе 🍊 {n}", "buyFor": "Купити за 🍊 {n}"});
+Object.assign(I18N.zh, {"chg": "更改", "done": "好了 ✓", "orHave": "你现在有 🍊 {n}", "buyFor": "用 🍊 {n} 购买"});
 const LOCALE = { en: 'en-GB', ru: 'ru-RU', pl: 'pl-PL', be: 'be-BY', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', uk: 'uk-UA', zh: 'zh-CN' };
 // the language picklist, sorted by the code shown on the button
 const LANGS = [['be', 'BY', 'Беларуская'], ['de', 'DE', 'Deutsch'], ['en', 'EN', 'English'], ['es', 'ES', 'Español'], ['fr', 'FR', 'Français'],
@@ -1507,13 +1569,15 @@ const ALL = {
   ops: ['add', 'sub', 'mul', 'div', 'mix'],
   diffs: ['beginner', 'easy', 'medium', 'difficult', 'hardcore'],
   mists: ['inf', '3', '0'],
-  times: [0, 30, 45, 60, 75, 90, 105, 120, 135, 150] // 0 = no limit
+  times: [0, 30, 60, 90, 120] // 0 = no limit (1.18.0: was 10 options, 30…150 every 15 s)
 };
 const REST_OPTS = [0, 10, 30, 60, 180, 360, 720, 1440]; // minutes of rest after 3 wrong answers in a row (0 = off)
 const SHOP_MINS = [5, 10, 15, 30, 0]; // minutes a day in the capybara shop (0 = no limit)
 const defParent = () => ({ ops: ALL.ops.slice(), diffs: ALL.diffs.slice(), mists: ALL.mists.slice(), times: ALL.times.slice(), rest: 30, shop: true, shopMin: 15 });
 const defDaily = () => ({ days: [], filled: [], food: 0, foodDay: '', perfRow: 0 });
 const defShop = () => ({ n: 0, own: [], wear: {}, col: {}, home: [], day: '', used: 0 });
+// old time limits (45, 75, 105, 135, 150 s) → the next allowed one, so a child never gets less time
+function snapTime(s) { s = +s || 0; return s ? ([30, 60, 90, 120].find(x => x >= s) || 120) : 0; }
 function load() {
   const def = { settings: { op: 'add', diff: 'easy', mist: '3', time: 0, lang: detectLang(), sound: true }, history: [], weak: {},
     parent: defParent(), daily: defDaily(), shop: defShop(), wrongRow: 0, lockUntil: 0 };
@@ -1528,8 +1592,7 @@ function load() {
     if (!ALL.diffs.includes(st.diff)) st.diff = def.settings.diff;
     if (!['inf', '3', '0'].includes(String(st.mist))) st.mist = def.settings.mist;
     st.mist = String(st.mist);
-    if (![0, 30, 45, 60, 75, 90, 105, 120, 135, 150].includes(+st.time)) st.time = 0;
-    st.time = +st.time;
+    st.time = snapTime(st.time);
     if (!I18N[st.lang]) st.lang = def.settings.lang;
     const weak = d.weak && typeof d.weak === 'object' && !Array.isArray(d.weak) ? d.weak : {};
     for (const k in weak) if (weak[k] && weak[k].diff === 'simple') weak[k].diff = 'beginner';
@@ -1538,6 +1601,7 @@ function load() {
     if (Array.isArray(p.diffs) && p.diffs.includes('simple')) { // the 4 old levels → the 5 new ones
       p.diffs = p.diffs.length === 4 ? ALL.diffs.slice() : p.diffs.map(x => x === 'simple' ? 'beginner' : x);
     }
+    if (Array.isArray(p.times)) p.times = [...new Set(p.times.map(snapTime))];
     for (const k in ALL) {
       const v = Array.isArray(p[k]) ? ALL[k].filter(x => p[k].map(String).includes(String(x))) : [];
       p[k] = v.length ? v : ALL[k].slice();
@@ -2045,7 +2109,7 @@ function plusOne(target) {
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
 const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
-const VERSION = '1.17.0'; // shown at the bottom of the start screen; raise it with every change
+const VERSION = '1.18.0'; // shown at the bottom of the start screen; raise it with every change
 const COUNT = 10; // exercises per game
 const TIMES = ALL.times;
 
@@ -2448,6 +2512,7 @@ function goHome() {
   else show('home');
 }
 window.addEventListener('popstate', () => {
+  if (!$('#setSheet').classList.contains('hidden')) { $('#setSheet').classList.add('hidden'); return; }
   if (!$('#gate').classList.contains('hidden')) closeGate();
   if (!$('#howto').classList.contains('hidden')) { try { history.pushState({ capy: 1 }, ''); } catch (e) {} closeHowto(); return; }
   if (cur === 'game' && G) { try { history.pushState({ capy: 1 }, ''); } catch (e) {} openModal(); return; }
@@ -2501,12 +2566,20 @@ function renderHome() {
     ? '⏱ ' + t('timeCap', { s: st.time, e: (st.time / COUNT).toLocaleString(numLocale(st.lang), { maximumFractionDigits: 1 }) })
     : t('noLimit');
   const last = S.history[0];
-  $('#lastRes').textContent = last ? `${opIcon(last.op)} ${last.correct}/${last.count} ${'⭐'.repeat(last.stars || 0)}` : t('noGames');
+  $('#lastRes').textContent = last ? `${last.correct}/${last.count} ${'⭐'.repeat(last.stars || 0)}` : t('noGames');
   $('#shopBtn').classList.toggle('hidden', !P.shop);
   $('#shopN').textContent = '🍊 ' + S.shop.n;
   const mine = lastMistakes().length;
   $('#mineBtn').classList.toggle('hidden', !mine);
   $('#mineCnt').textContent = mine ? `${mine} ✗` : '';
+  // the summary card of the chosen settings (they are changed in the bottom sheet)
+  const DICO = { beginner: '🐣', easy: '🌱', medium: '🌿', difficult: '🔥', hardcore: '🌋' };
+  $('#ssChips').innerHTML = [
+    (st.op === 'mix' ? '+−×÷ ' : SYM[st.op] + ' ') + t('op_' + st.op),
+    DICO[st.diff] + ' ' + t('df_' + st.diff),
+    st.mist === 'inf' ? '∞' : st.mist === '3' ? '❤️ 3' : '⚡ 0',
+    '⏱ ' + (st.time ? st.time + ' ' + t('sec') : '∞')
+  ].map(x => `<span>${x}</span>`).join('');
   if (!updBusy) $('#ver').textContent = 'Capy Math v' + VERSION + ' ↻';
   if (!heroDrawn) { $('#heroCapy').innerHTML = capy({ mood: 'happy', acc: ['orange'], water: true }); heroDrawn = true; }
 }
@@ -2530,6 +2603,20 @@ $('#soundBtn').addEventListener('click', () => { S.settings.sound = !S.settings.
 $('#startBtn').addEventListener('click', () => { sfx('ok'); startGame(); });
 $('#mineBtn').addEventListener('click', () => { sfx('ok'); startGame('mine'); });
 $('#histBtn').addEventListener('click', () => { sfx('tap'); show('history'); });
+function openSet() {
+  hideFact(); sfx('tap');
+  $('#setSheet').classList.remove('hidden');
+  requestAnimationFrame(fitLabels);
+  try { history.pushState({ capy: 1, sheet: 1 }, ''); } catch (e) {}
+}
+function closeSet() {
+  if ($('#setSheet').classList.contains('hidden')) return;
+  if (history.state && history.state.sheet) history.back(); // popstate hides the sheet
+  else $('#setSheet').classList.add('hidden');
+}
+$('#setSum').addEventListener('click', openSet);
+$('#setDone').addEventListener('click', () => { sfx('ok'); closeSet(); });
+$('#setSheet').addEventListener('click', e => { if (e.target.id === 'setSheet') closeSet(); });
 
 // tap the capybara → jump, squeak and a fun fact
 let factOrder = [], factTO = 0;
@@ -2568,7 +2655,7 @@ function startGame(mode = 'normal') {
   const { op, diff, mist, time } = mine ? { op: 'mistakes', diff: null, mist: undefined, time: 0 } : S.settings;
   G = {
     mode, op, diff, mist, time, count: list.length, lives: mine || mist === 'inf' ? Infinity : +mist,
-    list, tries: 0, mustSee: false,
+    list, tries: 0, mustSee: false, res: [], rres: [],
     i: 0, mistakes: 0, correct: 0, streak: 0, best: 0, wrongs: [], ops: {}, timeOver: false,
     failed: [], phase: 'main', cq: null, lastGiven: null, think: 0, input: '', locked: false, tLeft: 0, tLast: 0, raf: 0,
     pm: false, ph: false, pending: null, pendTO: 0, pendAt: 0, lastSec: -1, qStart: 0
@@ -2602,11 +2689,16 @@ function renderLives() {
   if (G.lives === Infinity) { el.innerHTML = ''; return; }
   if (!G.lives) { el.innerHTML = `<span class="badge" id="badge">${t('noMistakes')}</span>`; return; }
   el.innerHTML = Array.from({ length: G.lives }, () =>
-    `<svg class="life" viewBox="0 -8 40 40">${orangeSVG(18, 18, 13)}</svg>`).join('');
+    `<svg class="life" viewBox="0 0 40 34">${heartSVG(20, 21, 1, '#EF5148', 'stroke="#B8332C" stroke-width="2"')}<ellipse cx="12" cy="12" rx="3.5" ry="2.2" fill="#fff" opacity=".7" transform="rotate(-35 12 12)"/></svg>`).join('');
 }
 function renderProg() {
   $('#gProgTxt').textContent = (G.mode === 'mine' ? '🎯 ' : '') + `${G.i + 1} / ${G.count}`;
-  $('#gProg').style.width = (G.i / G.count * 100) + '%';
+  renderSegs();
+}
+// one segment per exercise: green = right, red = wrong, outlined = now (1.18.0)
+function renderSegs() {
+  const retry = G.phase === 'retry', n = retry ? G.rq.length : G.count, cur = retry ? G.ri : G.i, res = retry ? G.rres : G.res;
+  $('#gSegs').innerHTML = Array.from({ length: n }, (_, i) => `<i class="${res[i] || (i === cur ? 'cur' : '')}"></i>`).join('');
 }
 function renderInput() {
   const a = $('#ans'); if (!a) return;
@@ -2692,7 +2784,8 @@ function good() {
   if (scene || G.streak === 10 || (G.streak > 10 && G.streak % 5 === 0)) {
     say(t('inARow', { n: G.streak }), 'streaky', 1900); setTimeout(() => sfx('streak'), 180);
   } else say(pick(t('cheers')), 'good');
-  $('#gProg').style.width = ((G.i + 1) / G.count * 100) + '%';
+  if (!G.res[G.i]) G.res[G.i] = 'ok';
+  renderSegs();
   later(() => { G.i++; nextQ(); }, wait);
 }
 const wrongEntry = (q, given) => ({ q: qText(q), a: q.ans, g: given, op: q.op, x: q.a, y: q.b });
@@ -2700,6 +2793,7 @@ function bad(given) {
   const q = G.list[G.i];
   G.mistakes++; G.streak = 0; G.locked = true;
   G.wrongs.push(wrongEntry(q, given)); G.failed.push(q); G.lastGiven = given;
+  G.res[G.i] = 'bad'; renderSegs();
   const card = $('#qCard');
   card.classList.add('wrong'); anim(card, 'anim-shakex');
   if (given === null) { $('#ans').textContent = '⏰'; $('#ans').classList.remove('empty'); }
@@ -2707,7 +2801,7 @@ function bad(given) {
   playScene($('#gCapy'), 'bad', () => setCapy('sad'));
   say(pick(t('oops')), 'bad');
   sfx('bad'); buzz(140);
-  // lose an orange (life)
+  // lose a heart (life)
   const lives = $$('#lives .life:not(.lost)');
   if (lives.length) { const l = lives[lives.length - 1]; l.classList.add('lost'); }
   else { const bd = $('#badge'); if (bd) anim(bd, 'flash'); }
@@ -3024,7 +3118,7 @@ function retryQ(first) {
   $('#wrongPanel').classList.add('hidden'); $('#pad').classList.remove('hidden'); closeHowto();
   showQ(G.rq[G.ri]);
   $('#gProgTxt').textContent = `🔁 ${G.ri + 1} / ${G.rq.length}`;
-  $('#gProg').style.width = (G.ri / G.rq.length * 100) + '%';
+  renderSegs();
   if (first) say(t('retryIntro'), 'good');
 }
 function retrySubmit() {
@@ -3035,7 +3129,8 @@ function retrySubmit() {
     $('#qCard').classList.add('right'); setCapy('happy');
     const c = $('#gCapy'); anim(c, 'anim-jump'); sparks(c); plusOne($('#qCard'));
     say(pick(t('cheers')), 'good'); sfx('ok');
-    $('#gProg').style.width = ((G.ri + 1) / G.rq.length * 100) + '%';
+    if (!G.rres[G.ri]) G.rres[G.ri] = 'ok';
+    renderSegs();
     later(() => { G.ri++; retryQ(); }, 800);
     return;
   }
@@ -3046,6 +3141,8 @@ function retrySubmit() {
   if (last) $('#qFb').innerHTML = `${t('answer')} <b>${q.ans}</b>`;
   playScene($('#gCapy'), 'bad', () => setCapy('sad'));
   say(pick(t('oops')), 'bad'); sfx('bad'); buzz(140);
+  if (G.phase === 'retry') G.rres[G.ri] = 'bad'; else G.res[G.i] = 'bad';
+  renderSegs();
   $('#wpMsg').textContent = '🧐 ' + diagnose(q, G.input) + (last ? '' : ' · ' + t('triesLeft', { n: RETRIES - G.tries }));
   $('#nextBtn').textContent = last ? t('next') : t('tryAgain');
   $('#nextBtn').classList.toggle('hidden', last); $('#howBtn').classList.remove('hidden');
@@ -3074,7 +3171,7 @@ function mineSubmit() {
     $('#qCard').classList.add('right'); setCapy('happy');
     const c = $('#gCapy'); anim(c, 'anim-jump'); sparks(c); plusOne($('#qCard'));
     say(pick(t('cheers')), 'good'); sfx('ok');
-    $('#gProg').style.width = ((G.i + 1) / G.count * 100) + '%';
+    renderSegs();
     later(() => { G.i++; nextQ(); }, 800);
     return;
   }
@@ -3086,6 +3183,8 @@ function mineSubmit() {
   if (last) $('#qFb').innerHTML = `${t('answer')} <b>${q.ans}</b>`;
   playScene($('#gCapy'), 'bad', () => setCapy('sad'));
   say(pick(t('oops')), 'bad'); sfx('bad'); buzz(140);
+  if (G.phase === 'retry') G.rres[G.ri] = 'bad'; else G.res[G.i] = 'bad';
+  renderSegs();
   $('#wpMsg').textContent = '🧐 ' + diagnose(q, G.input) + (last ? '' : ' · ' + t('triesLeft', { n: RETRIES - G.tries }));
   $('#nextBtn').textContent = last ? t('next') : t('tryAgain');
   $('#nextBtn').classList.toggle('hidden', last); $('#howBtn').classList.remove('hidden'); // after the last try: first look at the explanation
@@ -3163,19 +3262,23 @@ function renderResult(e) {
   $('#rTitle').style.color = e.completed ? 'var(--ink)' : 'var(--red-d)';
   $('#rSub').textContent = !e.completed ? (e.reason === 'time' ? t('timeUpLine') : t('overLine')) : e.stars === 3 ? t('perfectLine') : pick(t('winLines'));
   $('#rNext').textContent = t('next');
+  $('#againBtn').textContent = '↻ ' + t('playAgain');
   $('#rNext').classList.toggle('hidden', !celQueue.length);
   $('#againBtn').classList.toggle('hidden', !!celQueue.length);
   $('#menuBtn').classList.toggle('hidden', !!celQueue.length);
   $('#rStars').innerHTML = [0, 1, 2].map(i => `<span class="${i < e.stars ? 'on' : ''}" style="animation-delay:${.35 + i * .3}s">⭐</span>`).join('');
   const avg = e.answered ? e.think / e.answered / 1000 : 0;
+  const gift = S.parent.shop && e.or;
+  $('#rGift').classList.toggle('hidden', !gift);
+  $('#rGift').innerHTML = gift ? `<span class="gi">🍊</span><span><b>+${e.or}</b><small>${t('orHave', { n: S.shop.n })}</small></span>` : '';
   $('#rStats').innerHTML = [
     [`${e.correct}/${e.count}`, t('stCorrect')],
     [e.mistakes, t('stMistakes')],
-    [fmtTime(e.think) + (e.time ? `<span style="font-size:15px;color:var(--muted)"> / ${fmtTime(e.time * 1000)}</span>` : ''), t('stTime')],
+    [fmtTime(e.think) + (e.time ? `<span>/ ${fmtTime(e.time * 1000)}</span>` : ''), t('stTime')],
     [avg.toFixed(1) + ' ' + t('sec'), t('stAvg')]
-  ].map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('')
-    + (e.best >= 3 ? `<div class="stat" style="grid-column:1/-1"><b>🔥 ${e.best}</b><small>${t('stStreak')}</small></div>` : '')
-    + (S.parent.shop && e.or ? `<div class="stat" style="grid-column:1/-1"><b>🍊 +${e.or}</b><small>${t('stOranges')}</small></div>` : '');
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('');
+  $('#rBest').classList.toggle('hidden', e.best < 3);
+  $('#rBest').textContent = `🔥 ${t('stStreak')}: ${e.best}`;
   $('#rReview').innerHTML = e.wrongs.length ? `<h3>📝 ${t('review')}</h3><ul>${e.wrongs.map(w =>
     `<li><span>${w.q} = <b style="color:var(--green-d)">${w.a}</b></span><small>${w.g === null ? '⏰ ' + t('timeout') : t('you') + ': ' + w.g}</small></li>`).join('')}</ul>` : '';
 }
@@ -3454,10 +3557,10 @@ function roomSVG(mood, sleeping) {
     ${cap}${L('front')}
   </svg>`;
 }
-function itemPreview(it) {
+function itemPreview(it, col = itemColor(it)) {
   const svg = (vb, inner) => `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
   if (it.slot === 'home') return svg(it.vb, it.svg);
-  const cl = 'pv' + (++wearN), o = it.draw(colorSet(itemColor(it)), cl);
+  const cl = 'pv' + (++wearN), o = it.draw(colorSet(col), cl);
   if (it.tab === 'clothes' && it.grp === 'feet') return svg(SHOP_VB.feet,
     bothFeet(x => `<ellipse cx="${x}" cy="199" rx="17" ry="9" fill="#8A5532"/>`) + o.feet);
   if (it.tab === 'clothes') return svg(SHOP_VB.torso, `<defs><clipPath id="${cl}"><rect x="30" y="96" width="140" height="104" rx="50"/></clipPath></defs>
@@ -3469,7 +3572,7 @@ const isWorn = it => it.slot === 'home' ? S.shop.home.includes(it.id) : S.shop.w
 const shopLimit = () => S.parent.shopMin * 60000;
 function shopDay() { if (S.shop.day !== today()) { S.shop.day = today(); S.shop.used = 0; } }
 const shopTired = () => { shopDay(); return !!S.parent.shopMin && S.shop.used >= shopLimit(); };
-let shopTab = 'clothes', shopTick = 0, shopLast = 0, shopWasTired = false, shopSel = null;
+let shopTab = 'clothes', shopTick = 0, shopLast = 0, shopWasTired = false, shopTry = null; // shopTry: { id, col } in the item sheet
 function shopCount() { // add the time since the last tick
   const now = Date.now();
   if (shopLast && cur === 'shop' && !document.hidden) { shopDay(); S.shop.used += Math.min(now - shopLast, 5000); }
@@ -3485,22 +3588,13 @@ function renderShop() {
   $('#room').innerHTML = roomSVG(tired ? 'sleep' : 'happy', tired);
   $('#shTired').classList.toggle('hidden', !tired);
   $('#shStore').classList.toggle('hidden', tired);
-  if (tired) return;
+  if (tired) { shopTry = null; $('#itSheet').classList.add('hidden'); return; }
   $$('#shTabs button').forEach(b => b.classList.toggle('sel', b.dataset.tab === shopTab));
-  // the colour palette (and "take off") for the thing that was tapped last
-  const sel = shopSel && ITEM[shopSel];
-  const showPal = sel && sel.slot !== 'home' && sel.tab === shopTab && S.shop.own.includes(sel.id) && isWorn(sel);
-  $('#shPal').classList.toggle('hidden', !showPal);
-  if (showPal) {
-    const c = itemColor(sel);
-    $('#shPal').innerHTML = (sel.col ? Object.keys(CLOTH).map(k => `<button class="sh-dot${k === c ? ' on' : ''}" data-col="${k}" style="background:${CLOTH[k]}" aria-label="${k}"></button>`).join('') : '')
-      + `<button class="chip sh-off" data-off="1">✕ ${t('takeOff')}</button>`;
-  }
   $('#shGrid').innerHTML = GROUPS[shopTab].map(g => (g ? `<h3 class="sh-grp">${t('grp_' + g)}</h3>` : '')
     + ITEMS.filter(it => it.tab === shopTab && (it.grp || '') === g).map(it => {
       const own = S.shop.own.includes(it.id), on = own && isWorn(it);
       const tag = own ? (on ? '<span class="sh-on">✓</span>' : '') : `<b class="sh-price${S.shop.n < it.price ? ' low' : ''}">🍊 ${it.price}</b>`;
-      return `<button class="chip sh-item${on ? ' sel' : ''}${own ? ' own' : ''}${on && showPal && it.id === shopSel ? ' edit' : ''}" data-id="${it.id}">${itemPreview(it)}${tag}</button>`;
+      return `<button class="chip sh-item${on ? ' sel' : ''}${own ? ' own' : ''}" data-id="${it.id}">${itemPreview(it)}${tag}</button>`;
     }).join('')).join('');
 }
 function renderShopTime() {
@@ -3512,7 +3606,7 @@ function renderShopTime() {
   el.classList.toggle('low', left < 60000);
 }
 function openShop() {
-  shopLast = Date.now(); shopSel = null;
+  shopLast = Date.now(); shopTry = null; $('#itSheet').classList.add('hidden');
   show('shop');
   clearInterval(shopTick);
   shopTick = setInterval(() => {
@@ -3533,28 +3627,60 @@ function shopHappy() {
   const c = $('#room .room-capy');
   if (c) { c.classList.remove('hop'); void c.getBoundingClientRect(); c.classList.add('hop'); }
 }
+// 1.18.0: a thing that is not bought yet (or was just put on) opens a sheet with a big picture,
+// the capybara trying it on, all colours and one clear button; tapping a worn thing again takes it off
 $('#shGrid').addEventListener('click', e => {
   const b = e.target.closest('.sh-item'); if (!b || shopTired()) return;
-  const it = ITEM[b.dataset.id];
-  if (!S.shop.own.includes(it.id)) { // buy it and put it on
-    if (S.shop.n < it.price) { sfx('bad'); anim(b, 'anim-shakex'); shopSay(t('needMore', { n: it.price - S.shop.n })); return; }
-    S.shop.n -= it.price; S.shop.own.push(it.id);
-    if (it.slot === 'home') S.shop.home.push(it.id); else { S.shop.wear[it.slot] = it.id; shopSel = it.id; }
-    track('shop-buy-' + it.id, 'Shop: bought ' + it.id);
-    save(); sfx('win'); confetti(40); renderShop(); shopHappy();
-    return;
-  }
+  const it = ITEM[b.dataset.id], own = S.shop.own.includes(it.id);
+  if (!own) { sfx('tap'); openItem(it); return; }
   if (it.slot === 'home') { const i = S.shop.home.indexOf(it.id); i >= 0 ? S.shop.home.splice(i, 1) : S.shop.home.push(it.id); }
-  else { S.shop.wear[it.slot] = it.id; shopSel = it.id; } // put on (a thing in the same slot comes off) and pick its colour
+  else if (isWorn(it)) delete S.shop.wear[it.slot]; // tap again = take off
+  else { S.shop.wear[it.slot] = it.id; save(); sfx('tap'); renderShop(); shopHappy(); openItem(it); return; } // put on (a thing in the same slot comes off), then pick a colour
   save(); sfx('tap'); renderShop(); if (isWorn(it)) shopHappy();
 });
-$('#shPal').addEventListener('click', e => {
-  const b = e.target.closest('button'), it = shopSel && ITEM[shopSel]; if (!b || !it) return;
-  if (b.dataset.off) { delete S.shop.wear[it.slot]; shopSel = null; }
-  else S.shop.col[it.id] = b.dataset.col;
-  save(); sfx('tap'); renderShop();
+function openItem(it) {
+  shopTry = { id: it.id, col: itemColor(it) };
+  renderItem();
+  $('#itSheet').classList.remove('hidden');
+}
+function closeItem() { shopTry = null; $('#itSheet').classList.add('hidden'); }
+function renderItem() {
+  const it = ITEM[shopTry.id], own = S.shop.own.includes(it.id), col = shopTry.col, home = it.slot === 'home';
+  const wear = Object.assign({}, outfit() || {});
+  if (!home) wear[it.slot] = [it.id, col];
+  const short = !own && S.shop.n < it.price;
+  $('#itBody').innerHTML = `<div class="it-top">
+      <div class="it-pv">${itemPreview(it, col)}</div>
+      <div><div class="it-name">${it.grp ? t('grp_' + it.grp) : t('tabHome')}</div>${own ? '' : `<div class="it-price">🍊 ${it.price}</div>`}</div>
+      ${home ? '' : `<div class="it-capy"><div class="capy">${capy({ mood: 'happy', acc: [], wear })}</div></div>`}
+    </div>
+    ${it.col ? `<div class="it-pal">${Object.keys(CLOTH).map(k => `<button class="sh-dot${k === col ? ' on' : ''}" data-col="${k}" style="background:${CLOTH[k]}" aria-label="${k}"></button>`).join('')}</div>` : ''}
+    ${short ? `<p class="it-need">${t('needMore', { n: it.price - S.shop.n })}</p>` : ''}
+    <div class="it-btns">${own
+      ? `<button class="big-btn soft" data-a="off">✕ ${t('takeOff')}</button><button class="big-btn" data-a="close">${t('done')}</button>`
+      : `<button class="big-btn soft" data-a="close">✕</button><button class="big-btn${short ? ' dim' : ''}" data-a="buy">${t('buyFor', { n: it.price })}</button>`}</div>`;
+}
+$('#itSheet').addEventListener('click', e => {
+  if (e.target.id === 'itSheet') { sfx('tap'); closeItem(); return; }
+  const b = e.target.closest('button'); if (!b || !shopTry) return;
+  const it = ITEM[shopTry.id];
+  if (b.dataset.col) {
+    shopTry.col = b.dataset.col;
+    if (S.shop.own.includes(it.id)) { S.shop.col[it.id] = shopTry.col; save(); renderShop(); }
+    sfx('tap'); renderItem(); return;
+  }
+  if (b.dataset.a === 'close') { sfx('tap'); closeItem(); return; }
+  if (b.dataset.a === 'off') { delete S.shop.wear[it.slot]; save(); sfx('tap'); closeItem(); renderShop(); return; }
+  if (b.dataset.a === 'buy') {
+    if (S.shop.n < it.price) { sfx('bad'); anim(b, 'anim-shakex'); return; }
+    S.shop.n -= it.price; S.shop.own.push(it.id);
+    if (it.col) S.shop.col[it.id] = shopTry.col;
+    if (it.slot === 'home') S.shop.home.push(it.id); else S.shop.wear[it.slot] = it.id;
+    track('shop-buy-' + it.id, 'Shop: bought ' + it.id);
+    save(); sfx('win'); confetti(40); closeItem(); renderShop(); shopHappy();
+  }
 });
-$('#shTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; shopTab = b.dataset.tab; shopSel = null; sfx('tap'); renderShop(); $('#shop').scrollTop = 0; });
+$('#shTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; shopTab = b.dataset.tab; sfx('tap'); renderShop(); $('#shop').scrollTop = 0; });
 $('#room').addEventListener('click', () => { if (shopTired()) { sfx('tap'); return; } sfx('boing'); shopHappy(); });
 $('#shBack').addEventListener('click', () => { sfx('tap'); goHome(); });
 $('#shopBtn').addEventListener('click', () => { sfx('tap'); hideFact(); openShop(); });
@@ -3603,7 +3729,7 @@ function renderHistory() {
     <li class="h-item ${e.completed ? '' : 'failed'}">
       <div class="op" style="background:${OP_COLOR[e.op]}">${opIcon(e.op)}</div>
       <div class="mid"><b>${t('op_' + e.op)}${e.diff ? ' · ' + t('df_' + (e.diff === 'simple' ? 'beginner' : e.diff)) : e.level ? ' · ' + t('lv_' + e.level) : ''}</b>
-        <small>${df.format(new Date(e.t))} · ⏱ ${fmtTime(e.think)}${e.time ? ' / ' + fmtTime(e.time * 1000) : ''}${e.mist === undefined ? '' : e.mist === 'inf' ? ' · ∞' : e.mist === '3' ? ' · 🍊3' : ' · ⚡0'}${e.completed ? '' : ' · ' + (e.reason === 'time' ? t('timeout') : e.reason === 'rest' ? '🧘 ' + t('restShort') : t('notFinished'))}</small></div>
+        <small>${df.format(new Date(e.t))} · ⏱ ${fmtTime(e.think)}${e.time ? ' / ' + fmtTime(e.time * 1000) : ''}${e.mist === undefined ? '' : e.mist === 'inf' ? ' · ∞' : e.mist === '3' ? ' · ❤️3' : ' · ⚡0'}${e.completed ? '' : ' · ' + (e.reason === 'time' ? t('timeout') : e.reason === 'rest' ? '🧘 ' + t('restShort') : t('notFinished'))}</small></div>
       <div class="right">${e.correct}/${e.count}<small>${e.completed ? '⭐'.repeat(e.stars) || '—' : '💤'}</small></div>
     </li>`).join('');
   body.innerHTML = warn + `

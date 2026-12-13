@@ -9,8 +9,15 @@ Otherwise it shows "Latest version ✓" or "No internet" for 2.5 s.
 
 ## Practice settings
 
-Chosen on the start screen and remembered between visits. Options a parent
-has switched off are greyed out and cannot be picked.
+The start screen ("quick start") shows, under the streak cards, one summary
+card of the chosen settings (operation, level, mistakes ❤️, time ⏱) with
+"✎ Change", then the big **Let's go! 🚀** button and a row of tiles: 🛍️ Shop
+(🍊 N; hidden when the shop is off), 🎯 My mistakes (N ✗; only when there are
+some) and 📒 My results (last result). Everything fits a 390 × 844 phone
+without scrolling. Tapping the summary card opens the settings in a bottom
+sheet ("Done ✓", a tap outside or the phone's Back button closes it).
+Settings are remembered between visits. Options a parent has switched off are
+greyed out and cannot be picked.
 
 - **Operation:** addition, subtraction, multiplication, division, or a mix of all four.
 - **Level** (5 levels; harder levels leave out too-easy exercises such as round
@@ -29,8 +36,11 @@ has switched off are greyed out and cannot be picked.
     three-digit result (125 × 5, 47 × 20, 7 × 100, 840 ÷ 20)
   - The caption under the levels describes the chosen level for the chosen
     operation (both lines for "Everything mixed").
-- **Mistakes allowed:** unlimited (∞), 3 (🍊 3), or none (⚡ 0).
-- **Time for the whole game:** unlimited, or 30 to 150 seconds. One clock for
+- **Mistakes allowed:** unlimited (∞), 3 (❤️ 3), or none (⚡ 0). In the game
+  the lives are red hearts (oranges are only the shop money).
+- **Time for the whole game:** unlimited, 30, 60, 90 or 120 seconds (before
+  1.18.0: 30 to 150 every 15 s; an old choice moves to the next longer one,
+  e.g. 45 → 60, 150 → 120). One clock for
   the game, paused while a mistake is explained or a capybara scene plays.
 - A live sample exercise on the start screen shows what the level looks like.
 
@@ -64,9 +74,10 @@ Every game has 10 exercises.
   finished lesson (all exercises done), with or without mistakes, in a normal
   game and in "My mistakes". A lesson lost on mistakes or time, or quit,
   gives nothing; the retry round gives nothing extra. With the shop on, the
-  result screen shows "🍊 +1".
-- **Shop button** (🛍️ Shop 🍊 N) under the title on the start screen. Hidden
-  when the parent switches the shop off.
+  result screen shows a reward card "🍊 +1 · You have 🍊 N now" right under
+  the stars.
+- **Shop tile** (🛍️ Shop 🍊 N) under the Let's go button on the start screen.
+  Hidden when the parent switches the shop off.
 - **Shop screen:** the capybara's room (tall: 360 × 540, about 1.8 times the
   first version) with a window, a pool, the things she bought and a big
   capybara wearing her clothes; the balance 🍊 and (with a time limit) the
@@ -88,11 +99,16 @@ Every game has 10 exercises.
   olive, forest green, sky blue, navy, terracotta, mustard, dusty rose,
   charcoal. They come in families that go together (for example beige, olive,
   forest green and brown). Each thing remembers its colour.
-- **Buying and wearing:** tapping a thing that is not bought buys it (if
-  there are enough oranges; otherwise "You need N more 🍊") and puts it on.
-  Tapping a bought thing puts it on (replacing the thing in the same layer)
-  and opens the colour row under the tabs, with "✕ Take off". Home things
-  are put in the room or taken away with a tap; they can all be out at once.
+- **Buying and wearing (item sheet, 1.18.0):** tapping a thing that is not
+  bought opens a bottom sheet: a big picture of it, its group name and price,
+  the capybara trying it on, all 14 colours (tapping one changes the picture
+  and the try-on) and "Buy for 🍊 N" (with too few oranges the button is grey
+  and "You need N more 🍊" is shown). "✕" or a tap outside closes it without
+  buying. Tapping a bought thing that is not worn puts it on (replacing the
+  thing in the same layer) and opens the sheet with the colours, "✕ Take off"
+  and "Done ✓". **Tapping a worn thing again takes it off.** Home things open
+  the sheet to buy; bought ones are put in the room or taken away with a tap.
+  The child does not set goals: oranges are just collected and spent later.
   Tapping the capybara makes her hop.
 - **Clothes in the game:** the capybara in the game screen wears what was
   chosen in the shop. Her own head and eye things win over the streak extras
@@ -154,8 +170,11 @@ Every game has 10 exercises.
    future days just show their number). Below: a reminder to come back
    tomorrow and how many watermelons are left.
 
-While more screens follow, the result screen shows **Next** instead of
-"Play again" / "Menu"; the last screen has "Play again" and "Menu".
+Result screen layout (1.18.0): capybara, title, stars, the orange reward
+card, then 4 numbers in one row (right, mistakes, time, per exercise), "🔥
+Best streak: N" (from 3), the mistakes list, and "↻ Play again" next to
+"Menu". While more screens follow, it shows **Next** instead; the last screen
+has "Play again" and "Menu".
 
 ## Help with mistakes
 
@@ -204,6 +223,9 @@ While more screens follow, the result screen shows **Next** instead of
 
 - Result screen with stars, accuracy, time, average time per answer, best
   streak, and a list of the mistakes with the right answers.
+- Game screen: a row of 10 segments instead of a progress bar (green = right,
+  red = wrong, orange outline = now; in the retry round and "My mistakes"
+  one segment per exercise), a bigger exercise, a bigger capybara.
 - History screen: games played, exercises solved, perfect games, accuracy per
   operation, the most-missed exercises ("🧠 Tricky ones"), the exercises still
   being practised more often ("🔁 Still practising"), and the last 60 games.
