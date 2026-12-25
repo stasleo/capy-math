@@ -1,5 +1,16 @@
 # Capy Math: release notes
 
+## 1.21.0 (25 Dec 2026)
+
+- **Copy progress for the app:** a new button at the bottom of Parent
+  settings copies the games, streak, watermelons, oranges and settings as one
+  link. In the Google Play app the parent pastes it under Parent settings →
+  Restore progress. If the browser blocks copying, the text is shown to copy
+  by hand.
+- The link is compressed (about 7,000 characters for 200 games), and nothing
+  is sent to a server.
+- New texts in all 10 languages.
+
 ## 1.20.0 (25 Dec 2026)
 
 - **Mixed exercises first:** "Everything mixed" (+ − × ÷ together) is now the

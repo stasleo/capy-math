@@ -720,6 +720,10 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+.cp-btn{width:100%;padding:13px 14px;font-size:17px;font-weight:900}
+.copied{background:var(--green);border-color:var(--green-d);box-shadow:0 4px 0 var(--green-d);color:#fff}
+#cpBox{z-index:9999}
+#cpOut{height:150px;min-height:0;resize:none;font-size:13px;word-break:break-all;margin-bottom:14px}
 #moveCard{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(58,38,24,.45)}
 #moveCard .mv-box{background:var(--card);border-radius:28px;padding:28px 22px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 0 var(--line)}
 #moveCard .mv-capy{font-size:64px;line-height:1.1}
@@ -994,6 +998,9 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     <div class="p-food"><button class="chip" id="pFoodMinus">−</button><b id="pFoodN">0</b><button class="chip" id="pFoodPlus">+</button></div>
     <p class="cap" data-i="pFoodCap"></p>
     <p class="cap" id="pDaily"></p>
+    <h2 class="sec">📲 <span data-i="cpT"></span></h2>
+    <button class="chip cp-btn" id="cpBtn">📋 <span data-i="copyProg"></span></button>
+    <p class="cap" id="cpCap"></p>
   </section>
 
   <!-- ===== CELEBRATION (after a game: magic watermelon, then the day streak) ===== -->
@@ -1054,6 +1061,15 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
       <button class="big-btn" id="mNo" data-i="no"></button>
       <button class="big-btn red" id="mYes" data-i="yes"></button>
     </div>
+  </div>
+</div>
+
+<!-- the browser blocked copying: the progress as text, to copy by hand -->
+<div class="modal hidden" id="cpBox" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <p data-i="cpManual"></p>
+    <textarea class="ct-text" id="cpOut" readonly></textarea>
+    <button class="big-btn" id="cpOk" data-i="done"></button>
   </div>
 </div>
 
@@ -1634,6 +1650,17 @@ Object.assign(I18N.fr, {"mAbout": "À propos", "mContact": "Nous écrire", "abou
 Object.assign(I18N.pt, {"mAbout": "Sobre o app", "mContact": "Fale conosco", "aboutLine": "O Capy Math ajuda as crianças a praticar contas com uma capivara simpática. É grátis, sem anúncios, e o progresso fica neste aparelho.", "aboutMail": "Dúvida, ideia ou erro? Escreva para nós:", "cReason": "Sobre o que é?", "cBug": "Erro", "cIdea": "Ideia", "cOther": "Outro", "cMsg": "Sua mensagem", "cMsgPh": "Conte o que aconteceu ou o que você gostaria…", "cPics": "Imagens (capturas de tela)", "cAddPic": "📷 Adicionar imagem", "cPicWarn": "Confira se as imagens não mostram nomes nem rostos.", "cSys": "Adicionar informações do sistema", "cSend": "Enviar ✉️", "cNoteMail": "Abre seu app de e-mail com tudo preenchido, para você conferir antes de enviar.", "cNotePics": "Anexe as imagens no seu app de e-mail, por favor.", "cEmpty": "Escreva algumas palavras primeiro."});
 Object.assign(I18N.uk, {"mAbout": "Про застосунок", "mContact": "Написати нам", "aboutLine": "Capy Math допомагає дітям тренувати лічбу разом із доброю капібарою. Застосунок безкоштовний, без реклами, прогрес зберігається лише на цьому пристрої.", "aboutMail": "Питання, ідея чи помилка? Напишіть нам:", "cReason": "Про що лист?", "cBug": "Помилка", "cIdea": "Ідея", "cOther": "Інше", "cMsg": "Ваше повідомлення", "cMsgPh": "Розкажіть, що сталося або чого б вам хотілося…", "cPics": "Зображення (скриншоти)", "cAddPic": "📷 Додати зображення", "cPicWarn": "Перевірте, що на зображеннях немає імен та облич.", "cSys": "Додати дані про систему", "cSend": "Надіслати ✉️", "cNoteMail": "Відкриється ваша пошта з готовим листом, його можна перевірити перед надсиланням.", "cNotePics": "Зображення додайте, будь ласка, у пошті.", "cEmpty": "Спершу напишіть кілька слів."});
 Object.assign(I18N.zh, {"mAbout": "关于应用", "mContact": "联系我们", "aboutLine": "Capy Math 让孩子和可爱的水豚一起练习计算。免费、无广告，进度只保存在这台设备上。", "aboutMail": "有问题、想法或发现错误？请写信给我们：", "cReason": "关于什么？", "cBug": "错误", "cIdea": "想法", "cOther": "其他", "cMsg": "你的留言", "cMsgPh": "告诉我们发生了什么，或你希望有什么…", "cPics": "图片（截图）", "cAddPic": "📷 添加图片", "cPicWarn": "请确认图片中没有姓名或面孔。", "cSys": "附上系统信息", "cSend": "发送 ✉️", "cNoteMail": "会打开你的邮件应用并填好内容，发送前可以检查。", "cNotePics": "图片请在邮件应用中添加附件。", "cEmpty": "请先写几句话。"});
+// 1.21.0: copy the progress for the Android app
+Object.assign(I18N.en, {"cpT": "Capy Math for Android", "copyProg": "Copy progress for the app", "cpCap": "Then open the app from Google Play: ⚙️ → {p} → {r}, and paste.", "cpDone": "Copied ✓", "cpManual": "It did not copy by itself. Select all of this text and copy it:", "rsRow": "Restore progress"});
+Object.assign(I18N.ru, {"cpT": "Capy Math для Android", "copyProg": "Скопировать прогресс для приложения", "cpCap": "Затем откройте приложение из Google Play: ⚙️ → {p} → {r} и вставьте.", "cpDone": "Скопировано ✓", "cpManual": "Само не скопировалось. Выделите весь этот текст и скопируйте:", "rsRow": "Восстановить прогресс"});
+Object.assign(I18N.pl, {"cpT": "Capy Math na Androida", "copyProg": "Skopiuj postępy do aplikacji", "cpCap": "Potem otwórz aplikację z Google Play: ⚙️ → {p} → {r} i wklej.", "cpDone": "Skopiowano ✓", "cpManual": "Nie udało się skopiować. Zaznacz cały ten tekst i skopiuj go:", "rsRow": "Przywróć postępy"});
+Object.assign(I18N.be, {"cpT": "Capy Math для Android", "copyProg": "Скапіяваць прагрэс для праграмы", "cpCap": "Потым адкрыйце праграму з Google Play: ⚙️ → {p} → {r} і ўстаўце.", "cpDone": "Скапіявана ✓", "cpManual": "Само не скапіявалася. Вылучыце ўвесь гэты тэкст і скапіруйце:", "rsRow": "Аднавіць прагрэс"});
+Object.assign(I18N.de, {"cpT": "Capy Math für Android", "copyProg": "Fortschritt für die App kopieren", "cpCap": "Öffnen Sie dann die App aus Google Play: ⚙️ → {p} → {r} und fügen Sie ihn ein.", "cpDone": "Kopiert ✓", "cpManual": "Das Kopieren hat nicht geklappt. Markieren Sie den ganzen Text und kopieren Sie ihn:", "rsRow": "Fortschritt wiederherstellen"});
+Object.assign(I18N.es, {"cpT": "Capy Math para Android", "copyProg": "Copiar el progreso para la app", "cpCap": "Después abra la app de Google Play: ⚙️ → {p} → {r} y péguelo.", "cpDone": "Copiado ✓", "cpManual": "No se pudo copiar solo. Seleccione todo este texto y cópielo:", "rsRow": "Restaurar el progreso"});
+Object.assign(I18N.fr, {"cpT": "Capy Math pour Android", "copyProg": "Copier la progression pour l'appli", "cpCap": "Ouvrez ensuite l'appli de Google Play : ⚙️ → {p} → {r}, puis collez.", "cpDone": "Copié ✓", "cpManual": "La copie n'a pas marché. Sélectionnez tout ce texte et copiez-le :", "rsRow": "Restaurer la progression"});
+Object.assign(I18N.pt, {"cpT": "Capy Math para Android", "copyProg": "Copiar o progresso para o app", "cpCap": "Depois abra o app do Google Play: ⚙️ → {p} → {r} e cole.", "cpDone": "Copiado ✓", "cpManual": "Não foi possível copiar. Selecione todo este texto e copie:", "rsRow": "Restaurar o progresso"});
+Object.assign(I18N.uk, {"cpT": "Capy Math для Android", "copyProg": "Скопіювати прогрес для застосунку", "cpCap": "Потім відкрийте застосунок із Google Play: ⚙️ → {p} → {r} і вставте.", "cpDone": "Скопійовано ✓", "cpManual": "Само не скопіювалося. Виділіть увесь цей текст і скопіюйте:", "rsRow": "Відновити прогрес"});
+Object.assign(I18N.zh, {"cpT": "Capy Math 安卓版", "copyProg": "复制进度到应用", "cpCap": "然后打开从 Google Play 安装的应用：⚙️ → {p} → {r}，再粘贴。", "cpDone": "已复制 ✓", "cpManual": "自动复制失败。请全选这段文字并复制：", "rsRow": "恢复进度"});
 const LOCALE = { en: 'en-GB', ru: 'ru-RU', pl: 'pl-PL', be: 'be-BY', de: 'de-DE', es: 'es-ES', fr: 'fr-FR', pt: 'pt-BR', uk: 'uk-UA', zh: 'zh-CN' };
 // the language picklist, sorted by the code shown on the button
 const LANGS = [['be', 'BY', 'Беларуская'], ['de', 'DE', 'Deutsch'], ['en', 'EN', 'English'], ['es', 'ES', 'Español'], ['fr', 'FR', 'Français'],
@@ -2200,7 +2227,7 @@ function plusOne(target) {
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
 const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
-const VERSION = '1.20.0'; // shown at the bottom of the start screen; raise it with every change
+const VERSION = '1.21.0'; // shown at the bottom of the start screen; raise it with every change
 const COUNT = 10; // exercises per game
 const TIMES = ALL.times;
 
@@ -2471,6 +2498,8 @@ function renderParent() {
   $('#pOrN').textContent = '🍊 ' + S.shop.n;
   $('#pShopCap').textContent = !P.shop ? t('pShopOffCap') : P.shopMin ? t('pShopCap', { t: fmtRest(P.shopMin) }) : t('pShopNoLimit');
   $('#pDaily').textContent = t('pDaily', { n: streakInfo().streak });
+  $('#cpCap').textContent = t('cpCap', { p: t('parentTitle'), r: t('rsRow') });
+  prepareCopy();
 }
 function toggleAllowed(key, v) {
   const list = S.parent[key], i = list.indexOf(v);
@@ -2495,6 +2524,46 @@ const setOranges = d => { S.shop.n = Math.max(0, Math.min(99999, S.shop.n + d));
 $('#pOrMinus').addEventListener('click', () => setOranges(-1));
 $('#pOrPlus').addEventListener('click', () => setOranges(1));
 $('#pBack').addEventListener('click', () => { sfx('tap'); goHome(); });
+
+/* ---- copy the progress for the Android app (1.21.0) ----
+   The Google Play app cannot read this browser's data, so the parent carries it over by hand:
+   this button copies NEW_HOME#move=z.<gzip, base64url>, and "Restore progress" in the app reads it.
+   Browsers without CompressionStream copy the longer #move=<encoded JSON> of 1.15.0 (the app reads both). */
+async function moveLink(raw) {
+  try {
+    const gz = new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'));
+    const bytes = new Uint8Array(await new Response(gz).arrayBuffer());
+    let bin = ''; for (const b of bytes) bin += String.fromCharCode(b);
+    return NEW_HOME + '#move=z.' + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  } catch (e) { return NEW_HOME + '#move=' + encodeURIComponent(raw); }
+}
+let copyRaw = '', copyLink = ''; // the link is made in advance: iPhone allows copying only right in the tap
+function prepareCopy() {
+  const raw = JSON.stringify(S);
+  if (raw === copyRaw) return;
+  copyRaw = raw; copyLink = '';
+  moveLink(raw).then(l => { if (raw === copyRaw) copyLink = l; });
+}
+// copies the progress and shows "Copied ✓" on the button that was tapped
+async function copyProgress(btn) {
+  const raw = JSON.stringify(S);
+  const link = raw === copyRaw && copyLink ? copyLink : await moveLink(raw);
+  try { await navigator.clipboard.writeText(link); }
+  catch (e) { // copying is blocked: show the text, so it can be copied by hand
+    sfx('bad'); applyTexts();
+    $('#cpOut').value = link; $('#cpBox').classList.remove('hidden');
+    $('#cpOut').focus(); $('#cpOut').select();
+    return;
+  }
+  sfx('ok');
+  if (btn.classList.contains('copied')) return; // tapped again while it still says "Copied ✓"
+  const label = btn.innerHTML;
+  btn.style.minHeight = btn.offsetHeight + 'px'; // a two-line label must not make the page jump
+  btn.classList.add('copied'); btn.textContent = t('cpDone');
+  setTimeout(() => { btn.classList.remove('copied'); btn.innerHTML = label; btn.style.minHeight = ''; }, 3000);
+}
+$('#cpBtn').addEventListener('click', e => copyProgress(e.currentTarget));
+$('#cpOk').addEventListener('click', () => { sfx('tap'); $('#cpBox').classList.add('hidden'); });
 
 /* =====================================================================
    GROWN-UPS MENU (1.19.0): the gear → the grown-ups check → ⚙️ Settings, ✉️ Contact us, ℹ️ About.
@@ -2703,6 +2772,7 @@ function goHome() {
 window.addEventListener('popstate', () => {
   if (!$('#setSheet').classList.contains('hidden')) { $('#setSheet').classList.add('hidden'); return; }
   if (!$('#menuSheet').classList.contains('hidden')) { $('#menuSheet').classList.add('hidden'); return; }
+  $('#cpBox').classList.add('hidden');
   if (!$('#gate').classList.contains('hidden')) closeGate();
   if (!$('#howto').classList.contains('hidden')) { try { history.pushState({ capy: 1 }, ''); } catch (e) {} closeHowto(); return; }
   if (cur === 'game' && G) { try { history.pushState({ capy: 1 }, ''); } catch (e) {} openModal(); return; }

@@ -265,6 +265,13 @@ has "Play again" and "Menu".
   with the saved data in the link (`#move=…`, not sent to any server). The new
   address saves it unless it already has more games, removes it from the
   address bar and shows "Progress moved ✓" for 4 seconds.
+- **Copy progress for the app (1.21.0):** Parent settings → 📲 Capy Math for
+  Android → "Copy progress for the app" copies
+  `https://capy-math.stasleo1987.workers.dev/#move=z.<data>` (all saved data as
+  JSON, gzip, base64url) and shows "Copied ✓" for 3 seconds. Browsers without
+  `CompressionStream` copy the longer `#move=<encoded JSON>`. If copying is
+  blocked, a window shows the text to copy by hand. Code: `copyProgress(btn)`,
+  usable for any button. The web version itself ignores a `z.` link.
 - Works offline (service worker `sw.js`) and installs as an app (`manifest.webmanifest`).
   The installed web app is called **Capy Math (Web)** (manifest name, page
   title, iOS home-screen title), so it is easy to tell apart from the Google
