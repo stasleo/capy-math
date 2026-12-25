@@ -1,5 +1,12 @@
 # Capy Math: release notes
 
+## 1.20.0 (25 Dec 2026)
+
+- **Mixed exercises first:** "Everything mixed" (+ − × ÷ together) is now the
+  first button in the operation row and the choice new players start with
+  (before: addition). It is also first in Parent settings.
+- Players who already have settings on their device keep their operation.
+
 ## 1.19.0 (13 Dec 2026)
 
 - **Grown-ups menu:** the ⚙️ gear (start screen and rest screen) still asks

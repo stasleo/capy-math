@@ -19,7 +19,8 @@ sheet ("Done ✓", a tap outside or the phone's Back button closes it).
 Settings are remembered between visits. Options a parent has switched off are
 greyed out and cannot be picked.
 
-- **Operation:** addition, subtraction, multiplication, division, or a mix of all four.
+- **Operation:** a mix of all four (first in the row and the default for new
+  players), addition, subtraction, multiplication, or division.
 - **Level** (5 levels; harder levels leave out too-easy exercises such as round
   numbers and ±1–2):
   - 🐣 Beginner: + − with numbers up to 30; × ÷ tables of 2, 3, 4, 5 and 10

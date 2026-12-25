@@ -834,11 +834,11 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
         <i class="sheet-grip"></i>
         <h2 class="sec" data-i="whatPractice"></h2>
         <div class="ops" id="ops">
+          <button class="chip" data-op="mix" aria-label="mix"><span class="mix">+&thinsp;−<br>×&thinsp;÷</span></button>
           <button class="chip" data-op="add" aria-label="+">+</button>
           <button class="chip" data-op="sub" aria-label="−">−</button>
           <button class="chip" data-op="mul" aria-label="×">×</button>
           <button class="chip" data-op="div" aria-label="÷">÷</button>
-          <button class="chip" data-op="mix" aria-label="mix"><span class="mix">+&thinsp;−<br>×&thinsp;÷</span></button>
         </div>
         <p class="cap" id="opCap"></p>
 
@@ -956,11 +956,11 @@ h2.sec{font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.8
     <div id="pLock"></div>
     <h2 class="sec" data-i="pOps"></h2>
     <div class="ops" id="pOps">
+      <button class="chip" data-op="mix"><span class="mix">+&thinsp;−<br>×&thinsp;÷</span></button>
       <button class="chip" data-op="add">+</button>
       <button class="chip" data-op="sub">−</button>
       <button class="chip" data-op="mul">×</button>
       <button class="chip" data-op="div">÷</button>
-      <button class="chip" data-op="mix"><span class="mix">+&thinsp;−<br>×&thinsp;÷</span></button>
     </div>
     <h2 class="sec" data-i="pDiffs"></h2>
     <div class="diffs" id="pDiffs">
@@ -1657,7 +1657,7 @@ const KEY = 'capymath.v1';
 let storageOK = true;
 function detectLang() { return 'en'; } // English is the default for new players (1.9.0); they pick another in the language list
 const ALL = {
-  ops: ['add', 'sub', 'mul', 'div', 'mix'],
+  ops: ['mix', 'add', 'sub', 'mul', 'div'],
   diffs: ['beginner', 'easy', 'medium', 'difficult', 'hardcore'],
   mists: ['inf', '3', '0'],
   times: [0, 30, 60, 90, 120] // 0 = no limit (1.18.0: was 10 options, 30…150 every 15 s)
@@ -1670,7 +1670,7 @@ const defShop = () => ({ n: 0, own: [], wear: {}, col: {}, home: [], day: '', us
 // old time limits (45, 75, 105, 135, 150 s) → the next allowed one, so a child never gets less time
 function snapTime(s) { s = +s || 0; return s ? ([30, 60, 90, 120].find(x => x >= s) || 120) : 0; }
 function load() {
-  const def = { settings: { op: 'add', diff: 'easy', mist: '3', time: 0, lang: detectLang(), sound: true }, history: [], weak: {},
+  const def = { settings: { op: 'mix', diff: 'easy', mist: '3', time: 0, lang: detectLang(), sound: true }, history: [], weak: {},
     parent: defParent(), daily: defDaily(), shop: defShop(), wrongRow: 0, lockUntil: 0 };
   try {
     localStorage.setItem(KEY + '.test', '1'); localStorage.removeItem(KEY + '.test');
@@ -2200,7 +2200,7 @@ function plusOne(target) {
 const SYM = { add: '+', sub: '−', mul: '×', div: '÷' };
 const OP_COLOR = { add: '#2DB86A', sub: '#22A6B3', mul: '#7C5CFF', div: '#FF9A1F', mix: '#EF5148', mistakes: '#E25C9B' };
 const opIcon = op => SYM[op] || (op === 'mistakes' ? '🎯' : '±');
-const VERSION = '1.19.0'; // shown at the bottom of the start screen; raise it with every change
+const VERSION = '1.20.0'; // shown at the bottom of the start screen; raise it with every change
 const COUNT = 10; // exercises per game
 const TIMES = ALL.times;
 
